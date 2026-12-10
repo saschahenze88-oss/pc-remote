@@ -111,7 +111,14 @@ try {
     $whl = Join-Path $Data $PipWhl
     Invoke-WebRequest -Uri $PipUrl -OutFile $whl -UseBasicParsing
     if ((Get-FileHash -Algorithm SHA256 $whl).Hash -ne $PipSha) { throw 'pip: Pruefsumme falsch' }
-    & $Py "$whl\pip" install --disable-pip-version-check --no-warn-script-location -q $whl
+    # pip ist ein ZIP: direkt nach Lib\site-packages entpacken (der alte Weg "pip installiert pip" wird von neuem pip abgelehnt)
+    $sp = Join-Path $PyDir 'Lib\site-packages'
+    New-Item -ItemType Directory -Force -Path $sp | Out-Null
+    $whlZip = Join-Path $Data 'pip.zip'
+    Copy-Item -Force $whl $whlZip
+    Expand-Archive -Path $whlZip -DestinationPath $sp -Force
+    Remove-Item -Force $whlZip
+    & $Py -m pip --version | Out-Null
     if ($LASTEXITCODE -ne 0) { throw 'pip konnte nicht eingerichtet werden' }
     Remove-Item -Force $whl
   } else { Step '[1/5] Python ist schon da' }

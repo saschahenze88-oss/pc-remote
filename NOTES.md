@@ -1,1 +1,1 @@
-Version 2.12.1: Windows-Installer (PCRemote-Setup.exe) verbessert: nutzt die 64-Bit-PowerShell und zeigt bei einem Fehler sofort eine Textdatei mit dem Grund. Noch nicht auf einem echten Windows-PC bestätigt.
+Version 2.12.2: Windows-Installer repariert: pip wird jetzt direkt entpackt (die alte Methode wurde von neuem pip abgelehnt: „To modify pip, please run the following command“).
