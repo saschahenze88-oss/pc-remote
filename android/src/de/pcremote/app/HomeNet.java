@@ -1,6 +1,22 @@
 package de.pcremote.app;
 
+import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothGatt;
+import android.bluetooth.BluetoothGattCallback;
+import android.bluetooth.BluetoothGattCharacteristic;
+import android.bluetooth.BluetoothGattDescriptor;
+import android.bluetooth.BluetoothGattService;
+import android.bluetooth.le.BluetoothLeScanner;
+import android.bluetooth.le.ScanCallback;
+import android.bluetooth.le.ScanResult;
 import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.os.ParcelUuid;
+import android.util.SparseArray;
+import java.util.UUID;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.TimeUnit;
 import android.hardware.ConsumerIrManager;
 import android.net.nsd.NsdManager;
 import android.net.nsd.NsdServiceInfo;
@@ -366,6 +382,176 @@ public class HomeNet {
             return "ok";
         } catch (Exception e) {
             return "Fehler: " + e.getMessage();
+        }
+    }
+
+
+    // ------------------------------------------------------------ Bluetooth LE (Lampen, SwitchBot ...)
+    Runnable blePending;
+    String blePendingId;
+
+    void needBle(final String id, boolean scan, Runnable r) {
+        final List<String> need = new ArrayList<>();
+        if (Build.VERSION.SDK_INT >= 31) {
+            for (String p : new String[]{"android.permission.BLUETOOTH_SCAN", "android.permission.BLUETOOTH_CONNECT"})
+                if (act.checkSelfPermission(p) != PackageManager.PERMISSION_GRANTED) need.add(p);
+        } else if (scan && act.checkSelfPermission("android.permission.ACCESS_FINE_LOCATION") != PackageManager.PERMISSION_GRANTED) {
+            need.add("android.permission.ACCESS_FINE_LOCATION");
+        }
+        if (need.isEmpty()) { r.run(); return; }
+        blePending = r;
+        blePendingId = id;
+        act.runOnUiThread(new Runnable() {
+            public void run() { act.requestPermissions(need.toArray(new String[0]), MainActivity.REQ_BLE); }
+        });
+    }
+
+    void bleGranted(boolean ok) {
+        Runnable r = blePending;
+        String id = blePendingId;
+        blePending = null;
+        if (ok && r != null) r.run();
+        else if (id != null) cb("nativeBle", id, MainActivity.err("Bluetooth-Berechtigung fehlt – bitte in den Android-Einstellungen erlauben"), "");
+    }
+
+    static String uuidShort(UUID u) { return u.toString().toLowerCase(Locale.ROOT); }
+
+    void bleScan(final String id, final int ms) {
+        needBle(id, true, new Runnable() {
+            public void run() {
+                try {
+                    BluetoothAdapter ad = BluetoothAdapter.getDefaultAdapter();
+                    if (ad == null || !ad.isEnabled()) { cb("nativeBle", id, MainActivity.err("Bluetooth ist ausgeschaltet"), ""); return; }
+                    final BluetoothLeScanner sc = ad.getBluetoothLeScanner();
+                    final Map<String, JSONObject> found = new java.util.LinkedHashMap<>();
+                    final ScanCallback c = new ScanCallback() {
+                        public void onScanResult(int type, ScanResult r) {
+                            try {
+                                JSONObject o = new JSONObject();
+                                String addr = r.getDevice().getAddress();
+                                o.put("addr", addr).put("rssi", r.getRssi());
+                                android.bluetooth.le.ScanRecord rec = r.getScanRecord();
+                                String name = rec != null ? rec.getDeviceName() : null;
+                                if (name == null) name = r.getDevice().getName();
+                                o.put("name", name == null ? "" : name);
+                                JSONArray sv = new JSONArray();
+                                JSONObject sd = new JSONObject();
+                                JSONObject mf = new JSONObject();
+                                if (rec != null) {
+                                    if (rec.getServiceUuids() != null) for (ParcelUuid u : rec.getServiceUuids()) sv.put(uuidShort(u.getUuid()));
+                                    if (rec.getServiceData() != null) for (Map.Entry<ParcelUuid, byte[]> e : rec.getServiceData().entrySet()) sd.put(uuidShort(e.getKey().getUuid()), hex(e.getValue()));
+                                    SparseArray<byte[]> m = rec.getManufacturerSpecificData();
+                                    if (m != null) for (int i = 0; i < m.size(); i++) mf.put(String.valueOf(m.keyAt(i)), hex(m.valueAt(i)));
+                                }
+                                o.put("svc", sv).put("sd", sd).put("mfr", mf);
+                                synchronized (found) { found.put(addr, o); }
+                            } catch (Exception ignored) {
+                            }
+                        }
+                    };
+                    sc.startScan(c);
+                    new Thread(new Runnable() {
+                        public void run() {
+                            try { Thread.sleep(Math.min(Math.max(ms, 1000), 12000)); } catch (InterruptedException ignored) {}
+                            try { sc.stopScan(c); } catch (Exception ignored) {}
+                            JSONArray a = new JSONArray();
+                            synchronized (found) { for (JSONObject o : found.values()) a.put(o); }
+                            cb("nativeBle", id, a.toString(), "");
+                        }
+                    }).start();
+                } catch (Exception e) {
+                    cb("nativeBle", id, MainActivity.err(e.getClass().getSimpleName() + ": " + e.getMessage()), "");
+                }
+            }
+        });
+    }
+
+    /** Verbindet, fuehrt die Schritte nacheinander aus (w=schreiben, n=Meldungen einschalten, g=auf Meldung warten, r=lesen) und trennt wieder. */
+    void bleTx(final String id, final String addr, final String steps) {
+        needBle(id, false, new Runnable() {
+            public void run() {
+                new Thread(new Runnable() {
+                    public void run() { bleTxRun(id, addr, steps); }
+                }).start();
+            }
+        });
+    }
+
+    void bleTxRun(String id, String addr, String stepsJson) {
+        BluetoothGatt gatt = null;
+        final LinkedBlockingQueue<Object[]> ev = new LinkedBlockingQueue<>();
+        final LinkedBlockingQueue<byte[]> notes = new LinkedBlockingQueue<>();
+        try {
+            if (!addr.matches("(?i)[0-9a-f]{2}(:[0-9a-f]{2}){5}")) throw new IllegalArgumentException("Ungueltige Bluetooth-Adresse");
+            BluetoothAdapter ad = BluetoothAdapter.getDefaultAdapter();
+            if (ad == null || !ad.isEnabled()) throw new IllegalStateException("Bluetooth ist ausgeschaltet");
+            JSONArray steps = new JSONArray(stepsJson);
+            gatt = ad.getRemoteDevice(addr.toUpperCase(Locale.ROOT)).connectGatt(act, false, new BluetoothGattCallback() {
+                public void onConnectionStateChange(BluetoothGatt g, int st, int ns) {
+                    ev.add(new Object[]{ns == 2 ? "conn" : "disc", st, null});
+                }
+                public void onServicesDiscovered(BluetoothGatt g, int st) { ev.add(new Object[]{"svc", st, null}); }
+                public void onCharacteristicWrite(BluetoothGatt g, BluetoothGattCharacteristic c, int st) { ev.add(new Object[]{"wr", st, null}); }
+                public void onDescriptorWrite(BluetoothGatt g, BluetoothGattDescriptor d, int st) { ev.add(new Object[]{"dw", st, null}); }
+                public void onCharacteristicRead(BluetoothGatt g, BluetoothGattCharacteristic c, int st) { ev.add(new Object[]{"rd", st, c.getValue()}); }
+                public void onCharacteristicChanged(BluetoothGatt g, BluetoothGattCharacteristic c) { notes.add(c.getValue()); }
+            }, android.bluetooth.BluetoothDevice.TRANSPORT_LE);
+            bleWait(ev, "conn", 12000);
+            gatt.discoverServices();
+            bleWait(ev, "svc", 10000);
+            JSONArray got = new JSONArray();
+            for (int i = 0; i < steps.length(); i++) {
+                JSONObject s = steps.getJSONObject(i);
+                String op = s.getString("op");
+                if (op.equals("g")) {
+                    byte[] n = notes.poll(s.optInt("ms", 2000), TimeUnit.MILLISECONDS);
+                    got.put(n == null ? "" : Base64.encodeToString(n, Base64.NO_WRAP));
+                    continue;
+                }
+                BluetoothGattService svc = gatt.getService(UUID.fromString(s.getString("s")));
+                if (svc == null) throw new IllegalStateException("Dienst am Geraet nicht gefunden – ist es das richtige Geraet?");
+                BluetoothGattCharacteristic ch = svc.getCharacteristic(UUID.fromString(s.getString("c")));
+                if (ch == null) throw new IllegalStateException("Funktion am Geraet nicht gefunden");
+                if (op.equals("w")) {
+                    ch.setWriteType(s.optBoolean("nr") ? BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE : BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT);
+                    ch.setValue(Base64.decode(s.getString("d"), Base64.DEFAULT));
+                    if (!gatt.writeCharacteristic(ch)) throw new IllegalStateException("Senden fehlgeschlagen");
+                    bleWait(ev, "wr", 6000);
+                } else if (op.equals("n")) {
+                    gatt.setCharacteristicNotification(ch, true);
+                    BluetoothGattDescriptor d = ch.getDescriptor(UUID.fromString("00002902-0000-1000-8000-00805f9b34fb"));
+                    if (d != null) {
+                        d.setValue(BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE);
+                        gatt.writeDescriptor(d);
+                        bleWait(ev, "dw", 6000);
+                    }
+                } else if (op.equals("r")) {
+                    if (!gatt.readCharacteristic(ch)) throw new IllegalStateException("Lesen fehlgeschlagen");
+                    Object[] r = bleWait(ev, "rd", 6000);
+                    got.put(Base64.encodeToString((byte[]) r[2], Base64.NO_WRAP));
+                }
+            }
+            cb("nativeBle", id, new JSONObject().put("ok", true).put("got", got).toString(), "");
+        } catch (Exception e) {
+            cb("nativeBle", id, MainActivity.err(e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage()), "");
+        } finally {
+            if (gatt != null) {
+                try { gatt.disconnect(); } catch (Exception ignored) {}
+                try { gatt.close(); } catch (Exception ignored) {}
+            }
+        }
+    }
+
+    static Object[] bleWait(LinkedBlockingQueue<Object[]> ev, String want, int ms) throws Exception {
+        long end = System.currentTimeMillis() + ms;
+        for (;;) {
+            Object[] e = ev.poll(Math.max(1, end - System.currentTimeMillis()), TimeUnit.MILLISECONDS);
+            if (e == null) throw new IllegalStateException("Keine Antwort vom Bluetooth-Geraet (zu weit weg oder von der Hersteller-App belegt?)");
+            if (e[0].equals("disc")) throw new IllegalStateException("Bluetooth-Verbindung abgebrochen (Geraet in Reichweite? Hersteller-App geschlossen?)");
+            if (e[0].equals(want)) {
+                if ((Integer) e[1] != 0) throw new IllegalStateException("Bluetooth-Fehler " + e[1]);
+                return e;
+            }
         }
     }
 

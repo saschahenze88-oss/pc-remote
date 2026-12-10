@@ -24,7 +24,7 @@ const Home = (() => {
     const id = 'q' + (++seq); pend[id] = res; N[fn](id, ...args);
   });
   const done = (id, json) => { const f = pend[id]; delete pend[id]; if (f) { try { f(JSON.parse(json)); } catch { f(null); } } };
-  window.nativeHttp = done; window.nativeUdp = done; window.nativeMdns = done;
+  window.nativeHttp = done; window.nativeUdp = done; window.nativeMdns = done; window.nativeBle = done;
 
   async function http(method, url, opt = {}) {
     const body = opt.body == null ? '' : b64e(typeof opt.body === 'string' ? utf8(opt.body) : opt.body);
@@ -35,6 +35,9 @@ const Home = (() => {
   }
   const udp = (host, port, data, wait = 2500) => call('udp', host, port, b64e(typeof data === 'string' ? utf8(data) : data), wait).then(r => (r || []).filter(x => !x.error));
   const mdns = (type, wait = 3500) => call('mdns', type, wait).then(r => r || []);
+  // Bluetooth LE: Suche und kurze Verbindung (verbinden, Befehl senden, trennen)
+  const bleScan = (ms = 6000) => call('bleScan', ms).then(r => { if (r && r.error) throw new Error(r.error); return r || []; });
+  const bleTx = async (addr, steps) => { const r = await call('bleTx', addr, JSON.stringify(steps)); if (!r) throw new Error('Keine Antwort'); if (r.error) throw new Error(r.error); return (r.got || []).map(b64d); };
   const irInfo = () => { try { return hasN('irInfo') ? JSON.parse(N.irInfo()) : { has: false }; } catch { return { has: false }; } };
 
   /* ---------- Sockets (TCP/TLS) ---------- */
@@ -631,6 +634,68 @@ const Home = (() => {
     },
   };
 
+  /* ---------- Bluetooth: SwitchBot (Knopfdrücker, Vorhang, Steckdose) ---------- */
+  const SB = { svc: 'cba20d00-224d-11e6-9fb8-0002a5d5c51b', wr: 'cba20002-224d-11e6-9fb8-0002a5d5c51b', nt: 'cba20003-224d-11e6-9fb8-0002a5d5c51b' };
+  const hexb = h => hex2b(h.replace(/\s/g, ''));
+  drivers.switchbot = {
+    title: 'SwitchBot (Bluetooth)', ui: true,
+    keys() { return new Set(); },
+    models: { bot: 'Knopfdrücker', curtain: 'Vorhang', plug: 'Steckdose' },
+    // Typ aus den Werbedaten des Geräts (erstes Byte = Modellbuchstabe)
+    typeOf(dev) {
+      const sd = dev.sd || {}; const v = sd['0000fd3d-0000-1000-8000-00805f9b34fb'] || sd['00000d00-0000-1000-8000-00805f9b34fb'];
+      const t = v ? String.fromCharCode(parseInt(v.slice(0, 2), 16) & 0x7f) : '';
+      return { H: 'bot', c: 'curtain', '{': 'curtain', g: 'plug', j: 'plug' }[t] || (/wohand/i.test(dev.name) ? 'bot' : /wocurtain/i.test(dev.name) ? 'curtain' : null);
+    },
+    cmd(d, what, arg) {
+      const C = {
+        bot: { press: '570100', on: '570101', off: '570102' },
+        plug: { on: '570f50010180', off: '570f50010100' },
+        curtain: { open: '570f450105ff00', close: '570f450105ff64', pause: '570f45010001', pos: '570f450105ff' + (arg != null ? (arg & 255).toString(16).padStart(2, '0') : '00') },
+      };
+      return (C[d.model] || {})[what];
+    },
+    async send(d, what, arg) {
+      const c = this.cmd(d, what, arg); if (!c) throw new Error('Das kann dieses Gerät nicht');
+      const got = await bleTx(d.addr, [{ op: 'n', s: SB.svc, c: SB.nt }, { op: 'w', s: SB.svc, c: SB.wr, d: b64e(hexb(c)) }, { op: 'g', ms: 2500 }]);
+      const r = got[0];
+      if (r && r.length && r[0] !== 1) throw new Error(r[0] === 5 ? 'Das Gerät verlangt ein Passwort/Schlüssel (in der SwitchBot-App deaktivieren) – dieses wird noch nicht unterstützt.' : 'Gerät hat den Befehl abgelehnt (Code ' + r[0] + ')');
+      if (!r || !r.length) return 'Gesendet (keine Bestätigung vom Gerät)';
+    },
+    ui(d, body) {
+      const m = d.model;
+      const B = (k, txt, a) => `<button class="tile" data-w="${k}" ${a != null ? `data-a="${a}"` : ''}>${txt}</button>`;
+      let h = '<div class="robot"><div class="rbig">' + (m === 'curtain' ? '🪟' : m === 'plug' ? '🔌' : '🔘') + '</div><div class="mut">Bluetooth – Handy muss in der Nähe sein</div></div>';
+      if (m === 'bot') h += '<div class="grid g3">' + B('press', '👆<span>Drücken</span>') + B('on', '🟢<span>An</span>') + B('off', '⚪<span>Aus</span>') + '</div>';
+      else if (m === 'plug') h += '<div class="grid g2">' + B('on', '🟢<span>An</span>') + B('off', '⚪<span>Aus</span>') + '</div>';
+      else h += '<div class="grid g3">' + B('open', '⬆<span>Öffnen</span>') + B('pause', '⏸<span>Stopp</span>') + B('close', '⬇<span>Schließen</span>') + '</div>' + '<input type="range" id="sbPos" min="0" max="100" value="0" class="wide"><p class="hint">Schieberegler: 0 % = offen, 100 % = geschlossen</p>';
+      h += '<p class="hint">Die SwitchBot-App sollte beim Benutzen geschlossen sein. Geräte mit aktivem Passwort/Schlüssel werden noch nicht unterstützt.</p><div class="rrow foot"><button class="btn" data-ren>✏️ Umbenennen</button><button class="btn" data-del>🗑 Entfernen</button></div>';
+      body.innerHTML = h; footer(d, body);
+      const run = async (w, a, el) => { if (el) el.disabled = true; say('Verbinde…'); try { const msg = await drivers.switchbot.send(d, w, a); say(msg || 'Gesendet ✓'); } catch (e) { say(e.message, true); } if (el) el.disabled = false; };
+      body.querySelectorAll('[data-w]').forEach(b => b.onclick = () => run(b.dataset.w, null, b));
+      const pos = body.querySelector('#sbPos'); if (pos) pos.onchange = () => run('pos', +pos.value);
+    },
+  };
+
+  /* ---------- Bluetooth: Govee-Lampen/-Streifen ---------- */
+  const GV = { svc: '00010203-0405-0607-0809-0a0b0c0d1910', wr: '00010203-0405-0607-0809-0a0b0c0d2b11' };
+  const goveePkt = (type, ...payload) => { const p = new Uint8Array(20); p[0] = 0x33; p[1] = type; payload.forEach((b, i) => { p[2 + i] = b & 255; }); let x = 0; for (let i = 0; i < 19; i++) x ^= p[i]; p[19] = x; return p; };
+  drivers.govee = {
+    title: 'Govee (Bluetooth)', lights: true,
+    keys() { return new Set(); },
+    pkt: goveePkt,
+    async list(d) { return [{ id: 0, name: d.name, on: !!d.on, bri: d.bri != null ? d.bri : 100 }]; },
+    async set(d, id, st) {
+      const w = p => ({ op: 'w', s: GV.svc, c: GV.wr, d: b64e(p), nr: true });
+      const steps = [];
+      if (st.on != null) { steps.push(w(goveePkt(0x01, st.on ? 1 : 0))); d.on = !!st.on; }
+      if (st.bri != null) { steps.push(w(goveePkt(0x04, Math.max(1, Math.round(st.bri * 2.54))))); d.bri = st.bri; d.on = true; }
+      if (st.rgb) { const [r, g, b] = st.rgb; steps.push(w(goveePkt(0x05, 0x02, r, g, b))); d.on = true; }
+      save(d);
+      await bleTx(d.addr, steps);
+    },
+  };
+
   function wake(mac) { try { if (hasN('wol')) N.wol(mac); } catch {} }
 
   /* ================================================================ Speicher ================================================================ */
@@ -645,7 +710,7 @@ const Home = (() => {
 
   const ICON = { tv: '📺', projector: '📽', soundbar: '🔊', receiver: '🎚', speaker: '🔈', streaming: '📡', settop: '📡', bluray: '💿', console: '🎮', monitor: '🖥',
     ac: '❄️', fan: '🌀', purifier: '🍃', heater: '🔥', humidifier: '💧', light: '💡', fireplace: '🔥', vacuum: '🤖', audio: '📻',
-    samsung: '📺', lg: '📺', atv: '📺', roku: '📺', roomba: '🤖', hue: '💡', shelly: '🔌', tasmota: '🔌', wled: '🌈' };
+    samsung: '📺', lg: '📺', atv: '📺', roku: '📺', roomba: '🤖', hue: '💡', govee: '💡', switchbot: '🔘', shelly: '🔌', tasmota: '🔌', wled: '🌈' };
   const iconOf = d => d.icon || ICON[d.kind === 'ir' ? d.cat : d.kind] || '📦';
 
   /* ================================================================ Oberfläche ================================================================ */
@@ -658,7 +723,7 @@ const Home = (() => {
     const l = store.list;
     box.innerHTML = l.length ? l.map(d => `<div class="hcard" data-id="${d.id}"><span class="hi">${iconOf(d)}</span><div class="hn">${escH(d.name)}</div>
       <div class="hs">${escH(d.kind === 'ir' ? 'Infrarot · ' + d.brand : (drivers[d.kind] || {}).title || '')}</div>
-      ${drivers[d.kind] && drivers[d.kind].lights || drivers[d.kind] && drivers[d.kind].robot ? '' : '<button class="hp" data-p>⏻</button>'}</div>`).join('')
+      ${drivers[d.kind] && (drivers[d.kind].lights || drivers[d.kind].robot || drivers[d.kind].ui) ? '' : '<button class="hp" data-p>⏻</button>'}</div>`).join('')
       : '<p class="hint">Noch keine Geräte. Tippe auf „+ Gerät hinzufügen“ – Fernseher, Konsole, Saugroboter, Licht, Klimaanlage …</p>';
     box.querySelectorAll('.hcard').forEach(c => {
       c.onclick = e => { if (e.target.closest('[data-p]')) return; open(c.dataset.id); };
@@ -684,9 +749,10 @@ const Home = (() => {
     const ov = $h('#rcOv'); ov.classList.remove('hidden');
     const drv = drivers[d.kind];
     $h('#rcName').textContent = d.name;
-    $h('#rcState').textContent = drv.title + (d.model ? ' · ' + d.model : '') + (d.kind === 'ir' ? ' · ' + d.brand + ' ' + d.model : '');
+    $h('#rcState').textContent = drv.title + (d.kind === 'switchbot' ? '' : d.model ? ' · ' + d.model : '');
     if (d.kind === 'ir') $h('#rcState').textContent = 'Infrarot · ' + d.brand + ' · ' + d.model;
     const body = $h('#rcBody');
+    if (drv.ui) return drv.ui(d, body);
     if (drv.robot) return robotUi(d, body);
     if (drv.lights) return lightsUi(d, body);
     const k = drv.keys(d);
@@ -770,6 +836,7 @@ const Home = (() => {
     const ir = irInfo();
     menu('Gerät hinzufügen', [
       { label: '🔎 Im WLAN suchen <small class="mut">(Smart-TV, Roboter, Licht)</small>', fn: scan },
+      { label: '🔵 Bluetooth <small class="mut">(Govee, SwitchBot)</small>', fn: btScan },
       { label: '📡 Per Infrarot <small class="mut">' + (ir.has ? '(jedes Gerät mit Fernbedienung)' : '(dein Handy hat keinen IR-Sender)') + '</small>', fn: irWizard },
       { label: '⌨️ Per IP-Adresse', fn: manual },
     ]);
@@ -814,6 +881,29 @@ const Home = (() => {
     const h = $h('#scHint'); if (!h) return;
     h.textContent = found.length ? 'Fertig. Nicht dabei? „Per IP-Adresse“ oder „Per Infrarot“ probieren.' : 'Nichts gefunden. Ist das Handy im selben WLAN? Sonst „Per Infrarot“ oder „Per IP-Adresse“ probieren.';
     const t = document.querySelector('#sheetBox h3'); if (t) t.textContent = '🔎 Gefundene Geräte';
+  }
+
+  // Bluetooth-Suche: zeigt unterstützte Geräte in der Nähe
+  const isGovee = d => /^(ihoment_)?H6\d{3}|^Govee_/i.test(d.name || '') || (d.svc || []).includes(GV.svc);
+  async function btScan() {
+    if (!N) return say('Bluetooth geht nur in der PC-Remote-App auf dem Handy.', true);
+    sheet('<h3>🔵 Suche per Bluetooth…</h3><div id="scList" class="list"></div><p class="hint" id="scHint">Gerät einschalten und nah ans Handy halten. Hersteller-App sollte geschlossen sein.</p><button class="btn" data-x>Schließen</button>', box => { box.querySelector('[data-x]').onclick = closeSheet; });
+    let list;
+    try { list = await bleScan(7000); } catch (e) { closeSheet(); return say(e.message, true); }
+    const el = $h('#scList'); if (!el) return;
+    const mine = new Set(store.list.filter(d => d.addr).map(d => d.addr));
+    const found = [];
+    for (const dv of list) {
+      if (mine.has(dv.addr)) continue;
+      const sb = drivers.switchbot.typeOf(dv);
+      if (sb || (dv.svc || []).includes(SB.svc)) found.push({ kind: 'switchbot', model: sb || 'bot', addr: dv.addr, name: 'SwitchBot ' + (drivers.switchbot.models[sb || 'bot']), rssi: dv.rssi });
+      else if (isGovee(dv)) found.push({ kind: 'govee', addr: dv.addr, name: (dv.name || 'Govee').replace(/^ihoment_/, ''), rssi: dv.rssi });
+    }
+    found.sort((a, b) => b.rssi - a.rssi);
+    el.innerHTML = found.map((f, i) => `<div class="item"><span class="ic">${ICON[f.kind]}</span><div class="tx"><div class="t1">${escH(f.name)}</div><div class="t2">${escH(drivers[f.kind].title)} · Signal ${f.rssi} dBm</div></div><div class="acts"><button data-i="${i}">Hinzufügen</button></div></div>`).join('');
+    el.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const f = found[+b.dataset.i]; closeSheet(); const d = Object.assign({ id: newId() }, f); delete d.rssi; save(d); render(); say('„' + d.name + '“ hinzugefügt ✓'); open(d.id); });
+    const t = document.querySelector('#sheetBox h3'); if (t) t.textContent = '🔵 Bluetooth-Geräte';
+    $h('#scHint').textContent = found.length ? `Gefunden: ${found.length}. (${list.length - found.length} andere Bluetooth-Geräte in der Nähe werden noch nicht unterstützt.)` : `Kein unterstütztes Gerät gefunden (${list.length} andere Bluetooth-Geräte in der Nähe). Näher ran, einschalten, Hersteller-App schließen.`;
   }
 
   function manual() {
@@ -941,5 +1031,5 @@ const Home = (() => {
     render();
   }
 
-  return { init, render, open, close, isOpen: () => !$h('#rcOv').classList.contains('hidden'), press, list: () => store.list, _t: { IR, canon, PB, drivers, discover, adopt, Sock, wsOpen } };
+  return { init, render, open, close, isOpen: () => !$h('#rcOv').classList.contains('hidden'), press, list: () => store.list, _t: { IR, canon, PB, drivers, discover, adopt, Sock, wsOpen, goveePkt } };
 })();

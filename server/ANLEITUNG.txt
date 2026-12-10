@@ -84,6 +84,10 @@ ZUHAUSE (ab 2.4) - Fernbedienung fuers ganze Zuhause, ohne PC
    - "Per Infrarot" (Handy mit IR-Sender, z. B. Honor): Typ waehlen,
      Marke waehlen, Taste testen, "Ja" - fertig. Geht fuer Fernseher, Beamer,
      Soundbar, Receiver, Klimaanlage, Ventilator, Licht u. v. m.
+   - "Bluetooth": SwitchBot (Knopfdruecker, Vorhang, Steckdose) und Govee-Lampen.
+     Geraet einschalten, Handy nah ran, Hersteller-App schliessen. Der
+     SwitchBot-Knopfdruecker kann jeden Knopf druecken (auch ohne Fernbedienung).
+     SwitchBot-Geraete mit aktivem Passwort/Schluessel gehen noch nicht.
    - Infrarot-Codes: Flipper-IRDB (CC0, frei nutzbar).
 
 PROBLEME?

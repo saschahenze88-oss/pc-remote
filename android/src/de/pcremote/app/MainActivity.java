@@ -69,7 +69,7 @@ import javax.net.ssl.X509TrustManager;
  * durch einen TLS-Tunnel, der ausschliesslich das gekoppelte Zertifikat akzeptiert.
  */
 public class MainActivity extends Activity {
-    static final int REQ_UNLOCK = 1, REQ_FILE = 2, REQ_MIC = 3, REQ_CONFIRM = 4, REQ_NOTIFY = 5;
+    static final int REQ_UNLOCK = 1, REQ_FILE = 2, REQ_MIC = 3, REQ_CONFIRM = 4, REQ_NOTIFY = 5, REQ_BLE = 6;
     static final int UI_PORT = 47831;
 
     WebView web;
@@ -247,6 +247,11 @@ public class MainActivity extends Activity {
         boolean ok = res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED;
         if (req == REQ_NOTIFY) {
             try { NotifyService.update(this); } catch (Exception ignored) {}
+            return;
+        }
+        if (req == REQ_BLE) {
+            for (int g : res) ok = ok && g == PackageManager.PERMISSION_GRANTED;
+            home().bleGranted(ok);
             return;
         }
         if (req == REQ_MIC && pendingPerm != null) {
@@ -719,6 +724,12 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void mdns(String id, String type, int waitMs) { home().mdns(id, type, waitMs); }
+
+        @JavascriptInterface
+        public void bleScan(String id, int ms) { home().bleScan(id, ms); }
+
+        @JavascriptInterface
+        public void bleTx(String id, String addr, String steps) { home().bleTx(id, addr, steps); }
 
         @JavascriptInterface
         public String irInfo() { return home().irInfo(); }
