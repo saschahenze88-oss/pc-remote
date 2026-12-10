@@ -64,5 +64,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           V="${{ steps.v.outputs.version }}"
-          gh release create "v$V" dist/PCRemote.apk dist/pcremote-server.zip dist/PCRemote-Installation.zip dist/manifest.json dist/manifest.sig \
+          gh release create "v$V" dist/PCRemote.apk dist/pcremote-server.zip dist/webbundle.zip dist/PCRemote-Installation.zip dist/manifest.json dist/manifest.sig \
             --title "PC Remote $V" --notes-file NOTES.md --latest

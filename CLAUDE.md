@@ -29,3 +29,7 @@ Nutzer: spricht Deutsch, kein Entwickler. Antworten einfach und auf Deutsch halt
 - Lokal bauen/testen: `bash tools/build.sh` (braucht die Schlüssel als Umgebungsvariablen) – für Tests reicht meist `python3 server/server.py --data /tmp/test` (am besten aus einer Kopie des Ordners) + Playwright gegen `server/web/`.
 - `UPDATE_PUBKEY` nie ändern, sonst nehmen installierte PCs keine Updates mehr an.
 - Sicherheit beibehalten: TLS + Zertifikats-Pinning, Kopplung nur über Freigabe am PC, nur Heimnetz + Tailscale (100.64.0.0/10). Gefährliche Aktionen in der App über `guard()` (Fingerabdruck).
+
+## App-Updates ohne PC (ab 2.6)
+- Jedes Release enthält `webbundle.zip` (Oberfläche). Die App (`startUiUpdate` in MainActivity) lädt `manifest.json` + `manifest.sig`, prüft die Ed25519-Signatur selbst (`Ed25519.java`, Schlüssel = `UPDATE_PUBKEY`), vergleicht `web_sha256` und aktiviert die Oberfläche. `web_needs_apk` = VERSION_CODE des Releases: ist die installierte App älter, wird nur das APK-Update angeboten.
+- Wer neue Handy-Funktionen (Native-Brücke) braucht, MUSS `android/VERSION_CODE` erhöhen.

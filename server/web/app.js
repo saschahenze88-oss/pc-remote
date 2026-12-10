@@ -1113,12 +1113,25 @@ function autoUiUpdate() {
   if (!NATIVE || UI_VERSION.startsWith('__')) return;
   const cands = devs().filter(d => d.token && status[d.id]?.online && newer(status[d.id].version, UI_VERSION))
     .sort((a, b) => newer(status[a.id].version, status[b.id].version) ? -1 : 1);
-  const d = cands[0]; if (!d) return;
+  const d = cands[0]; if (!d) return repoUiUpdate(false);
   const v = status[d.id].version;
   if (sessionStorage['uiTried'] === v) return;
   sessionStorage['uiTried'] = v;
   const r = NATIVE.installUi(base(d) + '/webbundle.zip');
   if (r === 'ok') { localStorage.uiUpdated = v; location.reload(); }
+}
+// Oberfläche direkt von GitHub holen (ohne PC). Die App prüft die digitale Signatur selbst.
+window.onUiUpdate = (state, v, msg) => {
+  const manual = window._uiManual; window._uiManual = false;
+  if (state === 'ok') { localStorage.uiUpdated = v; location.reload(); }
+  else if (manual) toast(state === 'current' ? 'Oberfläche ist aktuell ✓' : (msg || 'Fehler'), state === 'error');
+  else if (state === 'error') console.warn('UI-Update:', msg);
+};
+function repoUiUpdate(manual) {
+  if (!NATIVE || !NATIVE.startUiUpdate || UI_VERSION.startsWith('__')) return;
+  if (!manual && Date.now() - (+localStorage.uiChecked || 0) < 6 * 3600e3) return;
+  localStorage.uiChecked = Date.now(); window._uiManual = !!manual;
+  NATIVE.startUiUpdate(REPO, UI_VERSION);
 }
 function appUpdateInfo() { try { return NATIVE ? JSON.parse(NATIVE.checkAppUpdate(REPO)) : null; } catch { return null; } }
 async function autoAppUpdateCheck() {
@@ -1145,12 +1158,12 @@ async function showUpdates() {
     <div class="t2">${u.error && !u.version ? esc(u.error) : u.available ? '⬆ Version ' + esc(u.latest) + ' verfügbar' : u.state === 'installing' ? 'Installiert gerade…' : '✓ aktuell' + (u.error ? ' (' + esc(u.error) + ')' : '')}</div>
     ${u.version ? `<label class="t2"><input type="checkbox" data-auto="${i}" ${u.auto ? 'checked' : ''} style="width:auto"> automatisch aktualisieren</label>` : ''}</div>
     ${u.version ? `<div class="acts"><button data-chk="${i}">Prüfen</button>${u.available ? `<button data-inst="${i}">Jetzt</button>` : ''}</div>` : ''}</div>`).join('');
-  h += `<p class="hint" style="margin:4px">Updates kommen von GitHub und sind digital signiert. PCs aktualisieren sich automatisch (alle 6 Std.), die App übernimmt neue Oberflächen dann selbst.</p><button class="btn" onclick="closeSheet()">Schließen</button>`;
+  h += `<p class="hint" style="margin:4px">Updates kommen von GitHub und sind digital signiert (die App prüft das selbst). PCs aktualisieren sich automatisch (alle 6 Std.). Die App prüft ebenfalls regelmäßig – auch ohne PC.</p><button class="btn" onclick="closeSheet()">Schließen</button>`;
   sheet(h, box => {
     box.querySelector('#uApp') && (box.querySelector('#uApp').onclick = () => {
       const u = appUpdateInfo();
       if (!u || u.error) return toast(u ? u.error : 'Fehler', true);
-      if (u.latest > u.current) { closeSheet(); NATIVE.installAppUpdate(u.url); } else toast('App ist aktuell ✓');
+      if (u.latest > u.current) { closeSheet(); NATIVE.installAppUpdate(u.url); } else { toast('App ist aktuell ✓'); repoUiUpdate(true); }
     });
     box.querySelectorAll('[data-auto]').forEach(c => c.onchange = act(() => api('/api/update', { auto: c.checked }, { dev: rows[c.dataset.auto][0] }), 'Gespeichert'));
     box.querySelectorAll('[data-chk]').forEach(b => b.onclick = act(async () => { await api('/api/update', { action: 'check' }, { dev: rows[b.dataset.chk][0], timeout: 30000 }); showUpdates(); }));
@@ -1163,6 +1176,7 @@ async function showUpdates() {
   });
 }
 $('#updBtn').onclick = showUpdates;
+if ($('#homeUpd')) $('#homeUpd').onclick = showUpdates;
 
 /* ---------- Protokoll ---------- */
 const tm = t => new Date(t * 1000).toLocaleString('de', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });

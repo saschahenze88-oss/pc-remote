@@ -575,37 +575,54 @@ public class MainActivity extends Activity {
         /** Neue Oberflaeche vom PC laden (ueber den gesicherten Tunnel) und aktivieren. */
         @JavascriptInterface
         public String installUi(String url) {
-            java.io.File tmp = new java.io.File(getFilesDir(), "web_new");
             try {
-                deleteRec(tmp);
-                tmp.mkdirs();
                 HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
                 c.setReadTimeout(30000);
-                java.util.zip.ZipInputStream z = new java.util.zip.ZipInputStream(c.getInputStream());
-                java.util.zip.ZipEntry e;
-                int count = 0;
-                while ((e = z.getNextEntry()) != null) {
-                    String n = e.getName();
-                    if (e.isDirectory() || n.contains("..") || n.startsWith("/")) continue;
-                    java.io.File f = new java.io.File(tmp, n);
-                    f.getParentFile().mkdirs();
-                    OutputStream o = new java.io.FileOutputStream(f);
-                    copy(z, o);
-                    o.close();
-                    count++;
-                }
-                z.close();
-                if (count < 3 || !new java.io.File(tmp, "index.html").isFile() || !new java.io.File(tmp, "app.js").isFile())
-                    throw new Exception("Paket unvollstaendig");
-                java.io.File cur = new java.io.File(getFilesDir(), "web");
-                deleteRec(cur);
-                if (!tmp.renameTo(cur)) throw new Exception("Konnte nicht aktivieren");
-                runOnUiThread(new Runnable() { public void run() { watchUi(); } });
-                return "ok";
+                return installUiZip(c.getInputStream());
             } catch (Exception ex) {
-                deleteRec(tmp);
                 return "Fehler: " + ex.getMessage();
             }
+        }
+
+        /**
+         * Neueste Oberflaeche direkt von GitHub holen (ohne PC). Das Update-Manifest ist digital signiert und wird hier
+         * geprueft; das Paket muss zur Pruefsumme im Manifest passen. Ergebnis kommt als onUiUpdate(zustand, version, text).
+         */
+        @JavascriptInterface
+        public void startUiUpdate(final String repo, final String curVersion) {
+            new Thread(new Runnable() {
+                public void run() {
+                    String state = "error", ver = "", msg = "";
+                    try {
+                        JSONObject m = fetchManifest(repo);
+                        ver = m.getString("version");
+                        int mine = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
+                        if (!m.has("web") || !newerVersion(ver, curVersion)) { state = "current"; }
+                        else if (mine < m.optInt("web_needs_apk", 0)) { state = "needs_app"; msg = "Bitte zuerst die App aktualisieren (Version " + ver + ")"; }
+                        else {
+                            HttpURLConnection c = (HttpURLConnection) new URL("https://github.com/" + repo + "/releases/download/v" + ver + "/" + m.getString("web")).openConnection();
+                            c.setConnectTimeout(10000);
+                            c.setReadTimeout(60000);
+                            ByteArrayOutputStream bo = new ByteArrayOutputStream();
+                            InputStream in = c.getInputStream();
+                            byte[] buf = new byte[65536];
+                            int n;
+                            while ((n = in.read(buf)) > 0) {
+                                bo.write(buf, 0, n);
+                                if (bo.size() > 30 * 1024 * 1024) throw new Exception("Paket zu gross");
+                            }
+                            byte[] zip = bo.toByteArray();
+                            if (!sha256(zip).equalsIgnoreCase(m.getString("web_sha256"))) throw new Exception("Pruefsumme stimmt nicht – Update abgelehnt");
+                            String r = installUiZip(new java.io.ByteArrayInputStream(zip));
+                            if ("ok".equals(r)) state = "ok"; else throw new Exception(r);
+                        }
+                    } catch (Exception e) {
+                        state = "error";
+                        msg = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
+                    }
+                    js("window.onUiUpdate&&onUiUpdate(" + JSONObject.quote(state) + "," + JSONObject.quote(ver) + "," + JSONObject.quote(msg) + ")");
+                }
+            }).start();
         }
 
         @JavascriptInterface
@@ -613,21 +630,16 @@ public class MainActivity extends Activity {
             deleteRec(new java.io.File(getFilesDir(), "web"));
         }
 
-        /** Neueste App-Version auf GitHub nachsehen. */
+        /** Neueste App-Version auf GitHub nachsehen (Manifest ist digital signiert). */
         @JavascriptInterface
         public String checkAppUpdate(String repo) {
             try {
-                HttpURLConnection c = (HttpURLConnection) new URL("https://github.com/" + repo + "/releases/latest/download/manifest.json").openConnection();
-                c.setConnectTimeout(8000);
-                c.setReadTimeout(15000);
-                ByteArrayOutputStream bo = new ByteArrayOutputStream();
-                copy(c.getInputStream(), bo);
-                JSONObject m = new JSONObject(bo.toString("UTF-8"));
+                JSONObject m = fetchManifest(repo);
                 int mine = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
                 return new JSONObject().put("current", mine).put("latest", m.getInt("apk_code")).put("name", m.getString("version"))
                         .put("notes", m.optString("notes")).put("url", "https://github.com/" + repo + "/releases/download/v" + m.getString("version") + "/" + m.getString("apk")).toString();
             } catch (Exception e) {
-                return err("Keine Verbindung zu GitHub");
+                return err(e.getMessage() != null && e.getMessage().contains("Signatur") ? e.getMessage() : "Keine Verbindung zu GitHub");
             }
         }
 
@@ -874,6 +886,79 @@ public class MainActivity extends Activity {
                 closeQ(from);
                 closeQ(to);
             }
+        }
+    }
+
+    static final byte[] UPDATE_PUBKEY = Base64.decode("aGOIOakSiRwmK5zC9S5B0cSqJ9U0cH3BNrI3sQW1iMA=", Base64.DEFAULT);
+
+    /** Manifest von GitHub holen und die Ed25519-Signatur pruefen. */
+    static JSONObject fetchManifest(String repo) throws Exception {
+        if (!repo.matches("[A-Za-z0-9_][\\w.-]*/[A-Za-z0-9_][\\w.-]*") || repo.contains("..")) throw new Exception("Ungueltiges Repository");
+        byte[] man = httpGetBytes("https://github.com/" + repo + "/releases/latest/download/manifest.json", 512 * 1024);
+        byte[] sig = Base64.decode(new String(httpGetBytes("https://github.com/" + repo + "/releases/latest/download/manifest.sig", 4096), "UTF-8").trim(), Base64.DEFAULT);
+        if (!Ed25519.verify(UPDATE_PUBKEY, man, sig)) throw new Exception("Signatur des Updates ist ungueltig – abgelehnt");
+        return new JSONObject(new String(man, "UTF-8"));
+    }
+
+    static byte[] httpGetBytes(String url, int max) throws Exception {
+        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+        c.setConnectTimeout(8000);
+        c.setReadTimeout(20000);
+        InputStream in = c.getInputStream();
+        ByteArrayOutputStream bo = new ByteArrayOutputStream();
+        byte[] buf = new byte[8192];
+        int n;
+        while ((n = in.read(buf)) > 0) {
+            bo.write(buf, 0, n);
+            if (bo.size() > max) throw new Exception("Antwort zu gross");
+        }
+        in.close();
+        return bo.toByteArray();
+    }
+
+    static boolean newerVersion(String a, String b) {
+        String[] x = a.split("\\."), y = b.split("\\.");
+        for (int i = 0; i < 3; i++) {
+            int p = i < x.length ? safeInt(x[i]) : 0, q = i < y.length ? safeInt(y[i]) : 0;
+            if (p != q) return p > q;
+        }
+        return false;
+    }
+
+    static int safeInt(String s) {
+        try { return Integer.parseInt(s.replaceAll("[^0-9]", "")); } catch (Exception e) { return 0; }
+    }
+
+    /** Oberflaechen-Paket (ZIP) entpacken und aktivieren. */
+    String installUiZip(InputStream raw) {
+        java.io.File tmp = new java.io.File(getFilesDir(), "web_new");
+        try {
+            deleteRec(tmp);
+            tmp.mkdirs();
+            java.util.zip.ZipInputStream z = new java.util.zip.ZipInputStream(raw);
+            java.util.zip.ZipEntry e;
+            int count = 0;
+            while ((e = z.getNextEntry()) != null) {
+                String n = e.getName();
+                if (e.isDirectory() || n.contains("..") || n.startsWith("/")) continue;
+                java.io.File f = new java.io.File(tmp, n);
+                f.getParentFile().mkdirs();
+                OutputStream o = new java.io.FileOutputStream(f);
+                copy(z, o);
+                o.close();
+                count++;
+            }
+            z.close();
+            if (count < 3 || !new java.io.File(tmp, "index.html").isFile() || !new java.io.File(tmp, "app.js").isFile())
+                throw new Exception("Paket unvollstaendig");
+            java.io.File cur = new java.io.File(getFilesDir(), "web");
+            deleteRec(cur);
+            if (!tmp.renameTo(cur)) throw new Exception("Konnte nicht aktivieren");
+            runOnUiThread(new Runnable() { public void run() { watchUi(); } });
+            return "ok";
+        } catch (Exception ex) {
+            deleteRec(tmp);
+            return "Fehler: " + ex.getMessage();
         }
     }
 

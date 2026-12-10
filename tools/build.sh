@@ -21,6 +21,9 @@ sed -i "s/__VERSION__/$VERSION/g" "$W/server/web/app.js"
 sed -i "s/pcremote-v[0-9a-z.]*/pcremote-$VERSION/" "$W/server/web/sw.js"
 (cd "$W/server" && find . -name '__pycache__' -prune -o -type f -print | sed 's|^\./||' | sort | zip -q -X "$D/pcremote-server.zip" -@)
 
+# ---- Oberflaeche als eigenes Paket (die App holt sie direkt von GitHub, Signatur steht im Manifest)
+(cd "$W/server/web" && find . -type f | sed 's|^\./||' | sort | zip -q -X "$D/webbundle.zip" -@)
+
 # ---- Handy-App
 A="$W/apk"; mkdir -p "$A/cls"; cp -r android/app "$A/app"
 rm -rf "$A/app/assets/web"; mkdir -p "$A/app/assets"; cp -r "$W/server/web" "$A/app/assets/web"

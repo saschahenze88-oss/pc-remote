@@ -8,7 +8,8 @@ notes_file = Path(__file__).resolve().parent.parent / "NOTES.md"
 notes = notes_file.read_text(encoding="utf-8").strip() if notes_file.exists() else ""
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 m = {"version": version, "apk_code": code, "apk": "PCRemote.apk", "apk_sha256": sha(dist / "PCRemote.apk"),
-     "server_zip": "pcremote-server.zip", "server_sha256": sha(dist / "pcremote-server.zip"), "notes": notes}
+     "server_zip": "pcremote-server.zip", "server_sha256": sha(dist / "pcremote-server.zip"),
+     "web": "webbundle.zip", "web_sha256": sha(dist / "webbundle.zip"), "web_needs_apk": code, "notes": notes}
 data = json.dumps(m, ensure_ascii=False, indent=1).encode("utf-8")
 key = Ed25519PrivateKey.from_private_bytes(base64.b64decode(os.environ["UPDATE_SIGNING_KEY"]))
 (dist / "manifest.json").write_bytes(data)
