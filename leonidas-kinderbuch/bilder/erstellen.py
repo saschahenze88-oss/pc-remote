@@ -697,8 +697,8 @@ def buch_43_html(titel, kapitel):
           display:flex; background:#FFFDF8; }}
   .cover img {{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }}
   .cover .titel {{ position:absolute; left:0; right:0; top:36px; text-align:center; }}
-  .cover .titel h1 {{ display:inline-block; background:rgba(255,255,255,.72); padding:4px 40px 0; margin:0; font-size:72px; color:#3D4F66; border-radius:24px; }}
-  .cover .titel p {{ display:inline-block; background:rgba(255,255,255,.72); padding:0 28px 6px; margin:6px 0 0; font-size:28px; font-style:italic; color:#3D4F66; border-radius:14px; }}
+  .cover .titel h1 {{ display:block; width:fit-content; margin:0 auto; background:rgba(255,255,255,.72); padding:4px 40px 0; margin:0; font-size:72px; color:#3D4F66; border-radius:24px; }}
+  .cover .titel p {{ display:block; width:fit-content; margin:6px auto 0; background:rgba(255,255,255,.72); padding:0 28px 6px; margin:6px 0 0; font-size:28px; font-style:italic; color:#3D4F66; border-radius:14px; }}
   .bild {{ width:540px; height:768px; flex:none; }}
   .bild img {{ width:100%; height:100%; object-fit:cover; display:block; }}
   .text {{ flex:1; padding:30px 38px; font-size:16px; line-height:1.5; overflow:hidden; }}
