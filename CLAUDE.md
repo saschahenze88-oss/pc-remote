@@ -52,3 +52,6 @@ Nutzer: spricht Deutsch, kein Entwickler. Antworten einfach und auf Deutsch halt
 
 ## Infrarot automatisch finden (2.13)
 - `autoFind`/`autoConfirm` in home.js: Infrarot hat keinen Rückkanal, daher sendet die App das Ein/Aus-Signal jeder Marke nacheinander (2,2 s Abstand), der Nutzer meldet die Reaktion, die letzten 4 Signale werden einzeln bestätigt, dann wird das Gerät benannt und gespeichert. UI-only, nicht auf echter Hardware getestet.
+
+## Kaffeemaschine (2.14)
+- `drivers.coffee` in home.js: Gerät = Verweis (`plug`, `ch`) auf eine Shelly-/Tasmota-Steckdose; eigenes Layout (Kaffee kochen, Auto-Aus 15–60 Min per `toggle_after`/`timer` der Shelly-Steckdose, nur Shelly), Automations-Aktionen `on`, `on15/30/60`, `off`. Vollautomaten mit eigener App (Jura, De'Longhi, Thermomix …) sind NICHT unterstützt (kein offener Zugang). PlayStation: nur Bluetooth-Controller-Modus + manuelles Hinzufügen per IP, Sony erlaubt nichts weiter.

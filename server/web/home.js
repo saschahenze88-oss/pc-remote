@@ -608,6 +608,11 @@ const Home = (() => {
         if (j.lights) return j.lights.map((l, i) => ({ id: 'l' + i, name: 'Licht ' + (i + 1), on: l.ison, bri: l.brightness ?? null }));
         return (j.relays || []).map((r, i) => ({ id: i, name: 'Schalter ' + (i + 1), on: r.ison, bri: null }));
       },
+      // Einschalten mit Auto-Aus (Timer läuft in der Steckdose selbst, auch wenn die App zu ist)
+      async setTimed(d, id, secs) {
+        if (d.gen >= 2) return http('GET', `http://${d.host}/rpc/Switch.Set?id=${id}&on=true&toggle_after=${secs}`);
+        return http('GET', `http://${d.host}/relay/${id}?turn=on&timer=${secs}`);
+      },
       async set(d, id, st) {
         if (d.gen >= 2) return http('GET', `http://${d.host}/rpc/Switch.Set?id=${id}&on=${!!st.on}`);
         if (String(id).startsWith('l')) return http('GET', `http://${d.host}/light/${String(id).slice(1)}?` + (st.bri != null ? 'turn=on&brightness=' + st.bri : 'turn=' + (st.on ? 'on' : 'off')));
@@ -710,7 +715,7 @@ const Home = (() => {
 
   const ICON = { tv: '📺', projector: '📽', soundbar: '🔊', receiver: '🎚', speaker: '🔈', streaming: '📡', settop: '📡', bluray: '💿', console: '🎮', monitor: '🖥',
     ac: '❄️', fan: '🌀', purifier: '🍃', heater: '🔥', humidifier: '💧', light: '💡', fireplace: '🔥', vacuum: '🤖', audio: '📻',
-    samsung: '📺', lg: '📺', atv: '📺', roku: '📺', roomba: '🤖', hue: '💡', govee: '💡', ps: '🎮', btpad: '🎮', switchbot: '🔘', shelly: '🔌', tasmota: '🔌', wled: '🌈' };
+    samsung: '📺', lg: '📺', atv: '📺', roku: '📺', roomba: '🤖', hue: '💡', govee: '💡', ps: '🎮', btpad: '🎮', switchbot: '🔘', shelly: '🔌', tasmota: '🔌', wled: '🌈', coffee: '☕' };
   const iconOf = d => d.icon || ICON[d.kind === 'ir' ? d.cat : d.kind] || '📦';
 
   /* ================================================================ Handy als Tastatur & Controller (Bluetooth) ================================================================ */
@@ -799,6 +804,52 @@ const Home = (() => {
     xbox: 'Microsoft nimmt über Bluetooth nur Original-Xbox-Controller an. Der Controller-Modus funktioniert hier deshalb meist nicht.',
     switch: 'Nintendo nimmt über Bluetooth nur eigene Controller an. Der Controller-Modus funktioniert hier meist nicht.',
   };
+
+  /* ---------- Kaffeemaschine (an einer Shelly-/Tasmota-Steckdose) ---------- */
+  drivers.coffee = {
+    title: 'Kaffeemaschine', ui: true, keys() { return new Set(); },
+    plug(d) { const p = get(d.plug); if (!p) throw new Error('Die Steckdose gibt es nicht mehr'); return p; },
+    canTimer(d) { try { return this.plug(d).kind === 'shelly'; } catch { return false; } },
+    async status(d) { const p = this.plug(d); const l = await drivers[p.kind].list(p); const x = l.find(y => String(y.id) === String(d.ch)) || l[0]; return !!(x && x.on); },
+    async on(d, mins) {
+      const p = this.plug(d);
+      if (mins && p.kind === 'shelly') return void await drivers.shelly.setTimed(p, d.ch, mins * 60);
+      await drivers[p.kind].set(p, d.ch, { on: true });
+    },
+    async off(d) { const p = this.plug(d); await drivers[p.kind].set(p, d.ch, { on: false }); },
+    ui(d, body) {
+      const drv = this; let mins = d.cfMin == null ? 30 : d.cfMin;
+      const tm = drv.canTimer(d);
+      body.innerHTML = `<div class="robot"><div class="rbig">☕</div><div id="cfSt" class="mut">Prüfe…</div></div>
+        <button class="btn primary big" id="cfOn">☕ Kaffee kochen</button>
+        ${tm ? `<p class="hint">Automatisch ausschalten nach:</p><div class="seg" id="cfT">${[[15, '15 Min'], [30, '30 Min'], [45, '45 Min'], [60, '60 Min'], [0, 'nie']].map(([m, t]) => `<button data-m="${m}" class="${m === mins ? 'on' : ''}">${t}</button>`).join('')}</div>` : '<p class="hint">Auto-Aus gibt es nur mit einer Shelly-Steckdose. Mit Tasmota bitte selbst ausschalten.</p>'}
+        <button class="btn" id="cfOff">⏹ Ausschalten</button>
+        <p class="hint">Gilt für Maschinen, die beim Einschalten sofort loslegen (Filter-, Pad-, Kapselmaschinen). Wasser und Kaffee vorher einfüllen. Lass Heizgeräte nicht ohne Auto-Aus unbeaufsichtigt laufen.</p>
+        <div class="rrow foot"><button class="btn" data-ren>✏️ Umbenennen</button><button class="btn" data-del>🗑 Entfernen</button></div>`;
+      footer(d, body);
+      const st = body.querySelector('#cfSt');
+      const refresh = async () => { try { st.textContent = (await drv.status(d)) ? '🟢 Läuft' : '⚪ Aus'; } catch (e) { st.textContent = '⚠ ' + e.message; } };
+      body.querySelectorAll('#cfT [data-m]').forEach(b => b.onclick = () => { mins = +b.dataset.m; d.cfMin = mins; save(d); body.querySelectorAll('#cfT [data-m]').forEach(x => x.classList.toggle('on', x === b)); });
+      body.querySelector('#cfOn').onclick = async () => { try { await drv.on(d, tm ? mins : 0); say(tm && mins ? 'Kaffee läuft, aus nach ' + mins + ' Min' : 'Kaffee läuft'); } catch (e) { say(e.message, true); } refresh(); };
+      body.querySelector('#cfOff').onclick = async () => { try { await drv.off(d); say('Ausgeschaltet'); } catch (e) { say(e.message, true); } refresh(); };
+      refresh();
+    }
+  };
+  async function addCoffee() {
+    const plugs = store.list.filter(x => (x.kind === 'shelly' || x.kind === 'tasmota'));
+    if (!plugs.length) return say('Füge zuerst eine Shelly- oder Tasmota-Steckdose hinzu („Im WLAN suchen“), an der die Maschine hängt.', true);
+    const items = [];
+    for (const p of plugs) {
+      let l = []; try { l = (await drivers[p.kind].list(p)).filter(x => !String(x.id).startsWith('l')); } catch {}
+      for (const x of l) items.push(['🔌 ' + p.name + (l.length > 1 ? ' · ' + x.name : ''), p.id + '|' + x.id]);
+    }
+    if (!items.length) return say('Keine Steckdose erreichbar. Ist sie im WLAN?', true);
+    const v = await choose('Welche Steckdose?', items); if (!v) return;
+    const [pid, ch] = v.split('|');
+    const name = await ask('Wie soll das Gerät heißen?', 'Kaffeemaschine'); if (name == null) return;
+    const d = { id: newId(), kind: 'coffee', plug: pid, ch: isNaN(+ch) ? ch : +ch, name: name || 'Kaffeemaschine', type: 'tv' };
+    save(d); render(); open(d.id);
+  }
 
   drivers.ps = { title: 'PlayStation', console: true, keys() { return new Set(); } };
   drivers.btpad = {
@@ -1099,6 +1150,7 @@ const Home = (() => {
       { label: '🔵 Bluetooth <small class="mut">(Govee, SwitchBot)</small>', fn: btScan },
       { label: '🎮 Controller / Tastatur <small class="mut">(Konsole, TV-Box, PC)</small>', fn: btPadSetup },
       { label: '📡 Per Infrarot <small class="mut">' + (ir.has ? '(jedes Gerät mit Fernbedienung)' : '(dein Handy hat keinen IR-Sender)') + '</small>', fn: irWizard },
+      { label: '☕ Kaffeemaschine <small class="mut">(an einer Steckdose)</small>', fn: addCoffee },
       { label: '⌨️ Per IP-Adresse', fn: manual },
     ]);
   }
@@ -1175,7 +1227,7 @@ const Home = (() => {
   }
 
   function manual() {
-    const kinds = ['samsung', 'lg', 'atv', 'roku', 'roomba', 'hue', 'shelly', 'tasmota', 'wled'];
+    const kinds = ['samsung', 'lg', 'atv', 'roku', 'roomba', 'hue', 'shelly', 'tasmota', 'wled', 'ps'];
     sheet(`<h3>⌨️ Per IP-Adresse</h3><select id="mKind">${kinds.map(k => `<option value="${k}">${ICON[k]} ${drivers[k].title}</option>`).join('')}</select>
       <input id="mHost" placeholder="IP-Adresse, z. B. 192.168.178.40" inputmode="decimal">
       <p class="hint">Die IP-Adresse steht meist in den Netzwerk-Einstellungen des Geräts oder in deinem Router.</p>
@@ -1189,7 +1241,7 @@ const Home = (() => {
           const rs = await udp(host, 5678, 'irobotmcs', 2500).catch(() => []);
           try { const j = JSON.parse(unutf8(b64d(rs[0].data))); extra = { blid: j.hostname.split('-')[1], name: j.robotname }; } catch { return say('Kein Roomba unter dieser Adresse gefunden', true); }
         }
-        adopt(Object.assign({ kind, host, name: extra.name || drivers[kind].title }, extra));
+        adopt(Object.assign({ kind, host, name: extra.name || drivers[kind].title }, kind === 'ps' ? { type: 'console', brandKey: 'ps' } : {}, extra));
       };
     });
   }
@@ -1391,6 +1443,7 @@ const Home = (() => {
     const drv = drivers[d.kind]; if (!drv) return [];
     if (drv.lights) return d.kind === 'govee' || d.kind === 'tasmota' || d.kind === 'wled' || d.kind === 'shelly' || d.kind === 'hue'
       ? [['on', '💡 Einschalten'], ['off', '💡 Ausschalten'], ['bri:20', '🔅 Dimmen auf 20 %'], ['bri:50', '🔅 Dimmen auf 50 %'], ['bri:100', '🔆 Helligkeit 100 %']] : [];
+    if (d.kind === 'coffee') return [['on', '☕ Kaffee kochen'], ...(drv.canTimer(d) ? [['on15', '☕ Kaffee kochen, nach 15 Min aus'], ['on30', '☕ Kaffee kochen, nach 30 Min aus'], ['on60', '☕ Kaffee kochen, nach 60 Min aus']] : []), ['off', '⏹ Ausschalten']];
     if (drv.robot) return [['start', '🤖 Putzen starten'], ['dock', '🔌 Zurück zur Station'], ['pause', '⏸ Pause']];
     if (d.kind === 'switchbot') {
       const L = { press: '👆 Drücken', on: 'Einschalten', off: 'Ausschalten', open: 'Öffnen', close: 'Schließen' };
@@ -1409,6 +1462,7 @@ const Home = (() => {
       for (const l of await drv.list(d)) await drv.set(d, l.id, st);
       return;
     }
+    if (d.kind === 'coffee') return void (id === 'off' ? await drv.off(d) : await drv.on(d, id.startsWith('on') ? +id.slice(2) || 0 : 0));
     if (drv.robot) return void await drv.cmd(d, id);
     if (d.kind === 'switchbot') return void await drv.send(d, id);
     throw new Error('Das kann dieses Gerät nicht');

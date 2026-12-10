@@ -1,1 +1,1 @@
-Version 2.13.1: Automatische Infrarot-Suche langsamer (2,2 Sekunden pro Marke), damit du genug Zeit zum Tippen hast. Bei „Hat reagiert“ werden die letzten vier Signale zur Auswahl angeboten.
+Version 2.14.0: Neu: Kaffeemaschine mit eigenem Layout (an einer Shelly- oder Tasmota-Steckdose): „Kaffee kochen“, Auto-Aus nach 15 bis 60 Minuten, auch in den Automationen. PlayStation kann jetzt auch per IP-Adresse hinzugefügt werden. Nicht an echten Geräten getestet.
