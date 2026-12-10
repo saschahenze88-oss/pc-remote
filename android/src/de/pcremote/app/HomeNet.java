@@ -1,0 +1,491 @@
+package de.pcremote.app;
+
+import android.content.Context;
+import android.hardware.ConsumerIrManager;
+import android.net.nsd.NsdManager;
+import android.net.nsd.NsdServiceInfo;
+import android.net.wifi.WifiManager;
+import android.util.Base64;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.math.BigInteger;
+import java.net.DatagramPacket;
+import java.net.DatagramSocket;
+import java.net.HttpURLConnection;
+import java.net.Inet4Address;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.Socket;
+import java.net.SocketTimeoutException;
+import java.net.URL;
+import java.security.KeyFactory;
+import java.security.KeyPair;
+import java.security.KeyPairGenerator;
+import java.security.PrivateKey;
+import java.security.Signature;
+import java.security.cert.CertificateFactory;
+import java.security.cert.X509Certificate;
+import java.security.interfaces.RSAPublicKey;
+import java.security.spec.PKCS8EncodedKeySpec;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.TimeZone;
+
+import javax.net.ssl.HostnameVerifier;
+import javax.net.ssl.HttpsURLConnection;
+import javax.net.ssl.SSLContext;
+import javax.net.ssl.SSLSession;
+import javax.net.ssl.SSLSocket;
+import javax.net.ssl.TrustManager;
+import javax.net.ssl.X509TrustManager;
+
+/**
+ * "Zuhause": Bausteine, mit denen die Oberflaeche direkt vom Handy aus mit Geraeten im Heimnetz spricht
+ * (Fernseher, Konsolen, Saugroboter) und den Infrarot-Sender nutzt. Die Geraete-"Sprachen" selbst
+ * stecken in der Oberflaeche (home.js) und kommen so per Update ohne neue App.
+ *
+ * Sicherheit: Verbindungen sind nur zu Adressen im eigenen Netz erlaubt (privat, link-local, Tailscale).
+ */
+public class HomeNet {
+    final MainActivity act;
+    final Map<String, Socket> socks = new HashMap<>();
+    WifiManager.MulticastLock mlock;
+
+    HomeNet(MainActivity a) { act = a; }
+
+    // ------------------------------------------------------------ Hilfen
+    static boolean localAddr(InetAddress a) {
+        if (a.isSiteLocalAddress() || a.isLinkLocalAddress()) return true;
+        byte[] b = a.getAddress();
+        if (a instanceof Inet4Address) {
+            int b0 = b[0] & 255, b1 = b[1] & 255;
+            if (b0 == 100 && b1 >= 64 && b1 < 128) return true;      // Tailscale / CGNAT
+            if (b0 == 255 && (b[1] & 255) == 255) return true;       // Broadcast
+            if (b0 == 239 && b1 == 255) return true;                  // SSDP-Multicast
+            if (b0 == 224 && b1 == 0 && (b[2] & 255) == 0 && (b[3] & 255) == 251) return true;  // mDNS
+            return false;
+        }
+        return (b[0] & 0xfe) == 0xfc;  // IPv6 ULA
+    }
+
+    static InetAddress checked(String host) throws Exception {
+        InetAddress a = InetAddress.getByName(host);
+        if (!localAddr(a)) throw new SecurityException("Nur Geraete im eigenen Netz erlaubt");
+        return a;
+    }
+
+    void cb(String fn, String id, String a, String b) {
+        act.js("window." + fn + "&&" + fn + "(" + JSONObject.quote(id) + "," + JSONObject.quote(a) + "," + JSONObject.quote(b == null ? "" : b) + ")");
+    }
+
+    static final TrustManager TRUST_ALL = new X509TrustManager() {
+        public void checkClientTrusted(X509Certificate[] c, String a) {}
+        public void checkServerTrusted(X509Certificate[] c, String a) {}
+        public X509Certificate[] getAcceptedIssuers() { return new X509Certificate[0]; }
+    };
+
+    static String hex(byte[] b) {
+        StringBuilder sb = new StringBuilder();
+        for (byte x : b) sb.append(String.format("%02X", x));
+        return sb.toString();
+    }
+
+    static String bigHex(BigInteger v) {
+        byte[] b = v.toByteArray();
+        int s = 0;
+        while (s < b.length - 1 && b[s] == 0) s++;  // Vorzeichen-Null entfernen
+        byte[] r = new byte[b.length - s];
+        System.arraycopy(b, s, r, 0, r.length);
+        return hex(r);
+    }
+
+    // ------------------------------------------------------------ TCP / TLS
+    /** mode: tcp | tls | tlsc (TLS mit eigenem Client-Zertifikat, z. B. Android TV). Antwort ueber nativeSock(id, art, daten). */
+    void open(final String id, final String host, final int port, final String mode) {
+        new Thread(new Runnable() {
+            public void run() {
+                Socket s = null;
+                try {
+                    InetAddress addr = checked(host);
+                    Socket raw = new Socket();
+                    raw.connect(new InetSocketAddress(addr, port), 6000);
+                    raw.setTcpNoDelay(true);
+                    s = raw;
+                    JSONObject info = new JSONObject();
+                    if (mode.startsWith("tls")) {
+                        SSLContext ctx = SSLContext.getInstance("TLS");
+                        ctx.init("tlsc".equals(mode) ? clientKeyManagers() : null, new TrustManager[]{TRUST_ALL}, null);
+                        SSLSocket ss = (SSLSocket) ctx.getSocketFactory().createSocket(raw, host, port, true);
+                        ss.startHandshake();
+                        X509Certificate c = (X509Certificate) ss.getSession().getPeerCertificates()[0];
+                        info.put("fp", MainActivity.sha256(c.getEncoded()));
+                        if (c.getPublicKey() instanceof RSAPublicKey) {
+                            RSAPublicKey k = (RSAPublicKey) c.getPublicKey();
+                            info.put("mod", bigHex(k.getModulus())).put("exp", bigHex(k.getPublicExponent()));
+                        }
+                        s = ss;
+                    }
+                    synchronized (socks) { socks.put(id, s); }
+                    cb("nativeSock", id, "open", info.toString());
+                    InputStream in = s.getInputStream();
+                    byte[] buf = new byte[16384];
+                    int n;
+                    while ((n = in.read(buf)) > 0) {
+                        byte[] d = new byte[n];
+                        System.arraycopy(buf, 0, d, 0, n);
+                        cb("nativeSock", id, "data", Base64.encodeToString(d, Base64.NO_WRAP));
+                    }
+                    cb("nativeSock", id, "close", "");
+                } catch (Exception e) {
+                    cb("nativeSock", id, "error", e.getClass().getSimpleName() + ": " + e.getMessage());
+                } finally {
+                    synchronized (socks) { socks.remove(id); }
+                    MainActivity.closeQ(s);
+                }
+            }
+        }).start();
+    }
+
+    void write(String id, String b64) {
+        Socket s;
+        synchronized (socks) { s = socks.get(id); }
+        if (s == null) { cb("nativeSock", id, "error", "nicht verbunden"); return; }
+        try {
+            OutputStream o = s.getOutputStream();
+            synchronized (s) {
+                o.write(Base64.decode(b64, Base64.DEFAULT));
+                o.flush();
+            }
+        } catch (Exception e) {
+            cb("nativeSock", id, "error", e.getMessage());
+            MainActivity.closeQ(s);
+        }
+    }
+
+    void close(String id) {
+        Socket s;
+        synchronized (socks) { s = socks.remove(id); }
+        MainActivity.closeQ(s);
+    }
+
+    // ------------------------------------------------------------ HTTP (Geraete-Schnittstellen im Heimnetz)
+    void http(final String id, final String method, final String url, final String headers, final String bodyB64, final int timeout) {
+        new Thread(new Runnable() {
+            public void run() {
+                JSONObject r = new JSONObject();
+                try {
+                    URL u = new URL(url);
+                    checked(u.getHost());
+                    HttpURLConnection c = (HttpURLConnection) u.openConnection();
+                    if (c instanceof HttpsURLConnection) {
+                        SSLContext ctx = SSLContext.getInstance("TLS");
+                        ctx.init(null, new TrustManager[]{TRUST_ALL}, null);
+                        ((HttpsURLConnection) c).setSSLSocketFactory(ctx.getSocketFactory());
+                        ((HttpsURLConnection) c).setHostnameVerifier(new HostnameVerifier() {
+                            public boolean verify(String h, SSLSession s) { return true; }
+                        });
+                    }
+                    c.setInstanceFollowRedirects(false);
+                    c.setConnectTimeout(Math.min(timeout, 8000));
+                    c.setReadTimeout(timeout);
+                    c.setRequestMethod(method);
+                    if (headers != null && headers.length() > 2) {
+                        JSONObject h = new JSONObject(headers);
+                        Iterator<String> it = h.keys();
+                        while (it.hasNext()) { String k = it.next(); c.setRequestProperty(k, h.getString(k)); }
+                    }
+                    if (bodyB64 != null && bodyB64.length() > 0) {
+                        c.setDoOutput(true);
+                        OutputStream o = c.getOutputStream();
+                        o.write(Base64.decode(bodyB64, Base64.DEFAULT));
+                        o.close();
+                    }
+                    int st = c.getResponseCode();
+                    InputStream in = st >= 400 ? c.getErrorStream() : c.getInputStream();
+                    ByteArrayOutputStream bo = new ByteArrayOutputStream();
+                    if (in != null) { MainActivity.copy(in, bo); in.close(); }
+                    r.put("status", st).put("body", Base64.encodeToString(bo.toByteArray(), Base64.NO_WRAP));
+                    JSONObject hh = new JSONObject();
+                    for (Map.Entry<String, List<String>> e : c.getHeaderFields().entrySet())
+                        if (e.getKey() != null) hh.put(e.getKey().toLowerCase(Locale.ROOT), e.getValue().get(0));
+                    r.put("headers", hh);
+                } catch (Exception e) {
+                    try { r.put("status", 0).put("error", e.getClass().getSimpleName() + ": " + e.getMessage()); } catch (Exception ignored) {}
+                }
+                cb("nativeHttp", id, r.toString(), "");
+            }
+        }).start();
+    }
+
+    // ------------------------------------------------------------ UDP (Suche: SSDP, PlayStation, Roomba, Xbox ...)
+    void udp(final String id, final String host, final int port, final String b64, final int waitMs) {
+        new Thread(new Runnable() {
+            public void run() {
+                JSONArray res = new JSONArray();
+                DatagramSocket ds = null;
+                try {
+                    lockMulticast(true);
+                    InetAddress a = checked(host);
+                    ds = new DatagramSocket();
+                    ds.setBroadcast(true);
+                    byte[] data = Base64.decode(b64, Base64.DEFAULT);
+                    List<InetAddress> targets = new ArrayList<>();
+                    targets.add(a);
+                    if ("255.255.255.255".equals(host))
+                        for (java.net.InterfaceAddress ia : MainActivity.Net.lanAddrs()) if (ia.getBroadcast() != null) targets.add(ia.getBroadcast());
+                    for (int k = 0; k < 2; k++)
+                        for (InetAddress t : targets) ds.send(new DatagramPacket(data, data.length, t, port));
+                    long end = System.currentTimeMillis() + Math.min(waitMs, 10000);
+                    byte[] buf = new byte[8192];
+                    while (System.currentTimeMillis() < end) {
+                        ds.setSoTimeout((int) Math.max(1, end - System.currentTimeMillis()));
+                        DatagramPacket p = new DatagramPacket(buf, buf.length);
+                        try { ds.receive(p); } catch (SocketTimeoutException e) { break; }
+                        byte[] d = new byte[p.getLength()];
+                        System.arraycopy(p.getData(), p.getOffset(), d, 0, d.length);
+                        res.put(new JSONObject().put("from", p.getAddress().getHostAddress()).put("port", p.getPort())
+                                .put("data", Base64.encodeToString(d, Base64.NO_WRAP)));
+                    }
+                } catch (Exception e) {
+                    try { res.put(new JSONObject().put("error", e.getMessage())); } catch (Exception ignored) {}
+                } finally {
+                    if (ds != null) ds.close();
+                    lockMulticast(false);
+                }
+                cb("nativeUdp", id, res.toString(), "");
+            }
+        }).start();
+    }
+
+    synchronized void lockMulticast(boolean on) {
+        try {
+            if (mlock == null) {
+                WifiManager wm = (WifiManager) act.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+                mlock = wm.createMulticastLock("pcremote");
+                mlock.setReferenceCounted(true);
+            }
+            if (on) mlock.acquire(); else if (mlock.isHeld()) mlock.release();
+        } catch (Exception ignored) {
+        }
+    }
+
+    // ------------------------------------------------------------ mDNS (z. B. _androidtvremote2._tcp, _googlecast._tcp)
+    void mdns(final String id, final String type, final int waitMs) {
+        final NsdManager nsd = (NsdManager) act.getSystemService(Context.NSD_SERVICE);
+        final JSONArray res = new JSONArray();
+        final List<NsdServiceInfo> found = new ArrayList<>();
+        final NsdManager.DiscoveryListener dl = new NsdManager.DiscoveryListener() {
+            public void onStartDiscoveryFailed(String t, int e) {}
+            public void onStopDiscoveryFailed(String t, int e) {}
+            public void onDiscoveryStarted(String t) {}
+            public void onDiscoveryStopped(String t) {}
+            public void onServiceFound(NsdServiceInfo s) { synchronized (found) { found.add(s); } }
+            public void onServiceLost(NsdServiceInfo s) {}
+        };
+        lockMulticast(true);
+        try {
+            nsd.discoverServices(type, NsdManager.PROTOCOL_DNS_SD, dl);
+        } catch (Exception e) {
+            lockMulticast(false);
+            cb("nativeMdns", id, "[]", "");
+            return;
+        }
+        new Thread(new Runnable() {
+            public void run() {
+                try { Thread.sleep(Math.min(waitMs, 8000)); } catch (InterruptedException ignored) {}
+                try { nsd.stopServiceDiscovery(dl); } catch (Exception ignored) {}
+                List<NsdServiceInfo> l;
+                synchronized (found) { l = new ArrayList<>(found); }
+                for (NsdServiceInfo s : l) {  // nacheinander aufloesen (aeltere Android-Versionen koennen nur eins gleichzeitig)
+                    final Object done = new Object();
+                    final NsdServiceInfo[] out = new NsdServiceInfo[1];
+                    try {
+                        nsd.resolveService(s, new NsdManager.ResolveListener() {
+                            public void onResolveFailed(NsdServiceInfo si, int e) { synchronized (done) { done.notify(); } }
+                            public void onServiceResolved(NsdServiceInfo si) { out[0] = si; synchronized (done) { done.notify(); } }
+                        });
+                        synchronized (done) { done.wait(3000); }
+                    } catch (Exception ignored) {
+                    }
+                    NsdServiceInfo r = out[0];
+                    if (r == null || r.getHost() == null) continue;
+                    try {
+                        JSONObject attrs = new JSONObject();
+                        for (Map.Entry<String, byte[]> e : r.getAttributes().entrySet())
+                            attrs.put(e.getKey(), e.getValue() == null ? "" : new String(e.getValue(), "UTF-8"));
+                        res.put(new JSONObject().put("name", r.getServiceName()).put("host", r.getHost().getHostAddress())
+                                .put("port", r.getPort()).put("attrs", attrs));
+                    } catch (Exception ignored) {
+                    }
+                }
+                lockMulticast(false);
+                cb("nativeMdns", id, res.toString(), "");
+            }
+        }).start();
+    }
+
+    // ------------------------------------------------------------ Infrarot (wie eine echte Fernbedienung)
+    String irInfo() {
+        try {
+            ConsumerIrManager ir = (ConsumerIrManager) act.getSystemService(Context.CONSUMER_IR_SERVICE);
+            JSONObject r = new JSONObject().put("has", ir != null && ir.hasIrEmitter());
+            if (ir != null && ir.hasIrEmitter()) {
+                JSONArray f = new JSONArray();
+                ConsumerIrManager.CarrierFrequencyRange[] rs = ir.getCarrierFrequencies();
+                if (rs != null) for (ConsumerIrManager.CarrierFrequencyRange x : rs) f.put(x.getMinFrequency() + "-" + x.getMaxFrequency());
+                r.put("freqs", f);
+            }
+            return r.toString();
+        } catch (Exception e) {
+            return "{\"has\":false}";
+        }
+    }
+
+    String irSend(int freq, String pattern) {
+        try {
+            ConsumerIrManager ir = (ConsumerIrManager) act.getSystemService(Context.CONSUMER_IR_SERVICE);
+            if (ir == null || !ir.hasIrEmitter()) return "Kein Infrarot-Sender in diesem Handy";
+            String[] p = pattern.split(",");
+            int[] d = new int[p.length];
+            for (int i = 0; i < p.length; i++) d[i] = Math.max(1, Integer.parseInt(p[i].trim()));
+            ir.transmit(freq, d);
+            return "ok";
+        } catch (Exception e) {
+            return "Fehler: " + e.getMessage();
+        }
+    }
+
+    // ------------------------------------------------------------ eigenes Client-Zertifikat (Android TV verlangt eins)
+    KeyPair kp;
+    X509Certificate cert;
+
+    synchronized void ensureCert() throws Exception {
+        if (cert != null) return;
+        File kf = new File(act.getFilesDir(), "client.key"), cf = new File(act.getFilesDir(), "client.crt");
+        if (kf.isFile() && cf.isFile()) {
+            PrivateKey pk = KeyFactory.getInstance("RSA").generatePrivate(new PKCS8EncodedKeySpec(readAll(kf)));
+            cert = (X509Certificate) CertificateFactory.getInstance("X.509").generateCertificate(new FileInputStream(cf));
+            kp = new KeyPair(cert.getPublicKey(), pk);
+            return;
+        }
+        KeyPairGenerator g = KeyPairGenerator.getInstance("RSA");
+        g.initialize(2048);
+        kp = g.generateKeyPair();
+        byte[] der = selfSigned(kp, "CN=PC Remote");
+        cert = (X509Certificate) CertificateFactory.getInstance("X.509").generateCertificate(new java.io.ByteArrayInputStream(der));
+        FileOutputStream o = new FileOutputStream(kf);
+        o.write(kp.getPrivate().getEncoded());
+        o.close();
+        o = new FileOutputStream(cf);
+        o.write(der);
+        o.close();
+    }
+
+    String clientCertInfo() {
+        try {
+            ensureCert();
+            RSAPublicKey k = (RSAPublicKey) cert.getPublicKey();
+            return new JSONObject().put("mod", bigHex(k.getModulus())).put("exp", bigHex(k.getPublicExponent())).toString();
+        } catch (Exception e) {
+            return MainActivity.err(e.getMessage());
+        }
+    }
+
+    javax.net.ssl.KeyManager[] clientKeyManagers() throws Exception {
+        ensureCert();
+        final PrivateKey pk = kp.getPrivate();
+        final X509Certificate[] chain = new X509Certificate[]{cert};
+        return new javax.net.ssl.KeyManager[]{new javax.net.ssl.X509ExtendedKeyManager() {
+            public String[] getClientAliases(String t, java.security.Principal[] i) { return new String[]{"c"}; }
+            public String chooseClientAlias(String[] t, java.security.Principal[] i, Socket s) { return "c"; }
+            public String chooseEngineClientAlias(String[] t, java.security.Principal[] i, javax.net.ssl.SSLEngine e) { return "c"; }
+            public String[] getServerAliases(String t, java.security.Principal[] i) { return null; }
+            public String chooseServerAlias(String t, java.security.Principal[] i, Socket s) { return null; }
+            public X509Certificate[] getCertificateChain(String a) { return chain; }
+            public PrivateKey getPrivateKey(String a) { return pk; }
+        }};
+    }
+
+    static byte[] readAll(File f) throws Exception {
+        FileInputStream in = new FileInputStream(f);
+        ByteArrayOutputStream bo = new ByteArrayOutputStream();
+        MainActivity.copy(in, bo);
+        in.close();
+        return bo.toByteArray();
+    }
+
+    // --- minimales DER/X.509 (selbst signiert), ohne Zusatzbibliothek
+    static byte[] der(int tag, byte[]... parts) {
+        ByteArrayOutputStream c = new ByteArrayOutputStream();
+        for (byte[] p : parts) c.write(p, 0, p.length);
+        byte[] body = c.toByteArray();
+        ByteArrayOutputStream o = new ByteArrayOutputStream();
+        o.write(tag);
+        int n = body.length;
+        if (n < 128) o.write(n);
+        else if (n < 256) { o.write(0x81); o.write(n); }
+        else if (n < 65536) { o.write(0x82); o.write(n >> 8); o.write(n & 255); }
+        else { o.write(0x83); o.write(n >> 16); o.write((n >> 8) & 255); o.write(n & 255); }
+        o.write(body, 0, n);
+        return o.toByteArray();
+    }
+
+    static byte[] seq(byte[]... p) { return der(0x30, p); }
+
+    static byte[] oid(int... v) {
+        ByteArrayOutputStream o = new ByteArrayOutputStream();
+        o.write(v[0] * 40 + v[1]);
+        for (int i = 2; i < v.length; i++) {
+            int x = v[i];
+            byte[] tmp = new byte[5];
+            int k = 0;
+            do { tmp[k++] = (byte) (x & 0x7f); x >>>= 7; } while (x > 0);
+            for (int j = k - 1; j >= 0; j--) o.write(tmp[j] | (j > 0 ? 0x80 : 0));
+        }
+        return der(0x06, o.toByteArray());
+    }
+
+    static byte[] name(String cn) throws Exception {
+        return seq(der(0x31, seq(oid(2, 5, 4, 3), der(0x0c, cn.getBytes("UTF-8")))));
+    }
+
+    static byte[] time(Date d) throws Exception {
+        SimpleDateFormat f = new SimpleDateFormat("yyyyMMddHHmmss'Z'", Locale.ROOT);
+        f.setTimeZone(TimeZone.getTimeZone("UTC"));
+        return der(0x18, f.format(d).getBytes("US-ASCII"));  // GeneralizedTime
+    }
+
+    static byte[] selfSigned(KeyPair kp, String subject) throws Exception {
+        String cn = subject.replace("CN=", "");
+        byte[] algo = seq(oid(1, 2, 840, 113549, 1, 1, 11), new byte[]{0x05, 0x00});  // sha256WithRSAEncryption
+        long now = System.currentTimeMillis();
+        byte[] tbs = seq(
+                der(0xa0, der(0x02, new byte[]{2})),                                   // Version 3
+                der(0x02, BigInteger.valueOf(now).toByteArray()),                      // Seriennummer
+                algo, name(cn),
+                seq(time(new Date(now - 86400000L)), time(new Date(now + 20L * 365 * 86400000L))),
+                name(cn),
+                kp.getPublic().getEncoded());                                          // SubjectPublicKeyInfo
+        Signature s = Signature.getInstance("SHA256withRSA");
+        s.initSign(kp.getPrivate());
+        s.update(tbs);
+        byte[] sig = s.sign();
+        byte[] bits = new byte[sig.length + 1];
+        System.arraycopy(sig, 0, bits, 1, sig.length);
+        return seq(tbs, algo, der(0x03, bits));
+    }
+}

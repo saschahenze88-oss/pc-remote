@@ -75,6 +75,17 @@ TEILEN -> PC REMOTE
      Dateien landen am PC unter Downloads\PC Remote, Links oeffnen sich
      auf Wunsch direkt im Browser des PCs.
 
+ZUHAUSE (ab 2.4) - Fernbedienung fuers ganze Zuhause, ohne PC
+   - In der App unten "Zuhause" -> "+ Geraet hinzufuegen".
+   - "Im WLAN suchen": Smart-TVs (Samsung, LG, Android/Google TV wie Sony,
+     Philips, TCL, Hisense, Roku), iRobot-Roboter, Philips Hue, Shelly, WLED.
+     Am Fernseher die Anfrage mit "Zulassen" bestaetigen bzw. den Code
+     eintippen. Roomba: Home-Taste 2 Sek. halten. Hue: Knopf auf der Bridge.
+   - "Per Infrarot" (Handy mit IR-Sender, z. B. Honor): Typ waehlen,
+     Marke waehlen, Taste testen, "Ja" - fertig. Geht fuer Fernseher, Beamer,
+     Soundbar, Receiver, Klimaanlage, Ventilator, Licht u. v. m.
+   - Infrarot-Codes: Flipper-IRDB (CC0, frei nutzbar).
+
 PROBLEME?
    - App -> System -> "Selbsttest" -> "Fehlerbericht teilen".
 

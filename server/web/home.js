@@ -1,0 +1,945 @@
+'use strict';
+/* PC Remote – „Zuhause“: Fernseher, Konsolen, Saugroboter, Licht & Co. direkt vom Handy steuern.
+ * Alles läuft auf dem Handy (kein PC, keine Zusatz-Hardware): WLAN-Geräte über ihre eigenen Schnittstellen,
+ * alles andere über den Infrarot-Sender des Handys (wie bei Honor AI Space).
+ * Sicherheit: Verbindungen nur ins eigene Netz (prüft die App), TLS-Zertifikate werden beim Koppeln gemerkt (TOFU). */
+const Home = (() => {
+  const N = window.Native || null;
+  const hasN = f => !!(N && typeof N[f] === 'function');
+
+  /* ---------- Bytes ---------- */
+  const b64e = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+  const b64d = s => Uint8Array.from(atob(s || ''), c => c.charCodeAt(0));
+  const utf8 = s => new TextEncoder().encode(s);
+  const unutf8 = b => new TextDecoder().decode(b);
+  const cat = (...a) => { const r = new Uint8Array(a.reduce((x, y) => x + y.length, 0)); let o = 0; for (const x of a) { r.set(x, o); o += x.length; } return r; };
+  const find = (b, pat) => { outer: for (let i = 0; i <= b.length - pat.length; i++) { for (let j = 0; j < pat.length; j++) if (b[i + j] !== pat[j]) continue outer; return i; } return -1; };
+  const hex2b = h => Uint8Array.from((h.length % 2 ? '0' + h : h).match(/../g) || [], x => parseInt(x, 16));
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  /* ---------- Brücke zur App: HTTP, UDP, mDNS ---------- */
+  let seq = 0; const pend = {};
+  const call = (fn, ...args) => new Promise((res, rej) => {
+    if (!hasN(fn)) return rej(new Error('Das geht nur in der PC-Remote-App auf dem Handy.'));
+    const id = 'q' + (++seq); pend[id] = res; N[fn](id, ...args);
+  });
+  const done = (id, json) => { const f = pend[id]; delete pend[id]; if (f) { try { f(JSON.parse(json)); } catch { f(null); } } };
+  window.nativeHttp = done; window.nativeUdp = done; window.nativeMdns = done;
+
+  async function http(method, url, opt = {}) {
+    const body = opt.body == null ? '' : b64e(typeof opt.body === 'string' ? utf8(opt.body) : opt.body);
+    const r = await call('http', method, url, JSON.stringify(opt.headers || {}), body, opt.timeout || 6000);
+    if (!r || r.status === 0) throw new Error('Gerät nicht erreichbar' + (r && r.error ? ' (' + r.error + ')' : ''));
+    const bytes = b64d(r.body); const text = unutf8(bytes);
+    return { status: r.status, headers: r.headers || {}, text, json() { return JSON.parse(text); } };
+  }
+  const udp = (host, port, data, wait = 2500) => call('udp', host, port, b64e(typeof data === 'string' ? utf8(data) : data), wait).then(r => (r || []).filter(x => !x.error));
+  const mdns = (type, wait = 3500) => call('mdns', type, wait).then(r => r || []);
+  const irInfo = () => { try { return hasN('irInfo') ? JSON.parse(N.irInfo()) : { has: false }; } catch { return { has: false }; } };
+
+  /* ---------- Sockets (TCP/TLS) ---------- */
+  let sid = 0; const socks = {};
+  window.nativeSock = (id, kind, data) => { const s = socks[id]; if (s) s._ev(kind, data); };
+  class Sock {
+    constructor(host, port, mode, fp) {
+      this.id = 's' + (++sid); this.buf = new Uint8Array(0); this.waiters = []; this.closed = false; this.fp = fp;
+      this.ready = new Promise((res, rej) => { this._res = res; this._rej = rej; });
+      this.ready.catch(() => {});
+      socks[this.id] = this;
+      if (!hasN('sockOpen')) { setTimeout(() => this._ev('error', 'Das geht nur in der PC-Remote-App auf dem Handy.')); return; }
+      this._t = setTimeout(() => this._ev('error', 'Zeitüberschreitung'), 12000);
+      N.sockOpen(this.id, host, port, mode);
+    }
+    _ev(kind, data) {
+      if (this.ended) return;
+      if (kind === 'open') {
+        clearTimeout(this._t); this.info = JSON.parse(data || '{}');
+        if (this.fp && this.info.fp && this.fp !== this.info.fp) {
+          this._fail('⚠ Sicherheitswarnung: Das Gerät meldet sich mit einem anderen Zertifikat als beim Koppeln. Wenn du es nicht zurückgesetzt hast, könnte jemand dazwischen sitzen. Lösche das Gerät und füge es neu hinzu.');
+          return;
+        }
+        this._res(this.info);
+      } else if (kind === 'data') {
+        const d = b64d(data);
+        if (this.ondata) this.ondata(d); else { this.buf = cat(this.buf, d); this._wake(); }
+      } else this._fail(kind === 'error' ? (data || 'Verbindungsfehler') : 'Verbindung beendet');
+    }
+    _fail(msg) {
+      if (this.ended) return;
+      this.ended = this.closed = true; clearTimeout(this._t); delete socks[this.id];
+      try { if (hasN('sockClose')) N.sockClose(this.id); } catch {}
+      const e = new Error(msg); this._rej(e); this._wake(e); if (this.onclose) this.onclose(e);
+    }
+    _wake(e) { const w = this.waiters; this.waiters = []; w.forEach(f => f(e)); }
+    waitFor(pred, timeout = 8000) {
+      return new Promise((res, rej) => {
+        let t;
+        const check = e => {
+          const v = pred(); if (v !== undefined) { clearTimeout(t); res(v); return; }
+          if (e || this.closed) { clearTimeout(t); rej(e || new Error('Verbindung beendet')); return; }
+          this.waiters.push(check);
+        };
+        t = setTimeout(() => { this.waiters = this.waiters.filter(f => f !== check); rej(new Error('Keine Antwort vom Gerät')); }, timeout);
+        check();
+      });
+    }
+    take(n) { const r = this.buf.slice(0, n); this.buf = this.buf.slice(n); return r; }
+    send(u8) { if (this.closed) throw new Error('Verbindung beendet'); N.sockWrite(this.id, b64e(u8)); }
+    close() { this._fail('geschlossen'); }
+  }
+
+  /* ---------- WebSocket über den Socket (eigene Zertifikate der Geräte sind selbst signiert) ---------- */
+  async function wsOpen(host, port, tls, path, fp) {
+    const s = new Sock(host, port, tls ? 'tls' : 'tcp', fp);
+    const info = await s.ready;
+    const key = b64e(crypto.getRandomValues(new Uint8Array(16)));
+    s.send(utf8(`GET ${path} HTTP/1.1\r\nHost: ${host}:${port}\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: ${key}\r\nSec-WebSocket-Version: 13\r\n\r\n`));
+    const end = await s.waitFor(() => { const i = find(s.buf, [13, 10, 13, 10]); return i >= 0 ? i : undefined; }, 10000);
+    const head = unutf8(s.take(end + 4));
+    if (!/^HTTP\/1\.\d 101/.test(head)) { s.close(); throw new Error('Gerät lehnt ab: ' + head.split('\r\n')[0]); }
+    const ws = {
+      info, sock: s, onmessage: null, onclose: null,
+      frame(op, payload) {
+        const mask = crypto.getRandomValues(new Uint8Array(4)); const n = payload.length;
+        const h = n < 126 ? [0x80 | op, 0x80 | n] : n < 65536 ? [0x80 | op, 0xfe, n >> 8, n & 255] : [0x80 | op, 0xff, 0, 0, 0, 0, (n >>> 24) & 255, (n >> 16) & 255, (n >> 8) & 255, n & 255];
+        const m = new Uint8Array(n); for (let i = 0; i < n; i++) m[i] = payload[i] ^ mask[i & 3];
+        s.send(cat(new Uint8Array(h), mask, m));
+      },
+      send(text) { this.frame(1, utf8(text)); },
+      close() { try { this.frame(8, new Uint8Array(0)); } catch {} s.close(); },
+    };
+    let frag = [];
+    const pump = () => {
+      for (;;) {
+        const b = s.buf; if (b.length < 2) return;
+        let n = b[1] & 127, o = 2;
+        if (n === 126) { if (b.length < 4) return; n = (b[2] << 8) | b[3]; o = 4; }
+        else if (n === 127) { if (b.length < 10) return; n = ((b[6] << 24) >>> 0) + (b[7] << 16) + (b[8] << 8) + b[9]; o = 10; }
+        const masked = b[1] & 128; const mk = masked ? b.slice(o, o + 4) : null; if (masked) o += 4;
+        if (b.length < o + n) return;
+        let p = b.slice(o, o + n); s.buf = b.slice(o + n);
+        if (mk) p = p.map((x, i) => x ^ mk[i & 3]);
+        const op = b[0] & 15, fin = b[0] & 128;
+        if (op === 9) { ws.frame(10, p); continue; }
+        if (op === 8) { s.close(); return; }
+        if (op === 10) continue;
+        frag.push(p);
+        if (fin) { const msg = cat(...frag); frag = []; if (ws.onmessage) { try { ws.onmessage(unutf8(msg)); } catch (e) { console.error(e); } } }
+      }
+    };
+    s.ondata = d => { s.buf = cat(s.buf, d); pump(); };
+    s.onclose = e => { if (ws.onclose) ws.onclose(e); };
+    pump();
+    return ws;
+  }
+
+  /* ---------- Protobuf (für Android/Google TV) ---------- */
+  const PB = {
+    vint(n) { const o = []; while (n > 127) { o.push((n & 127) | 128); n = Math.floor(n / 128); } o.push(n); return o; },
+    enc(fields) {
+      const parts = [];
+      for (const [f, v] of fields) {
+        if (v == null) continue;
+        if (typeof v === 'number') parts.push(new Uint8Array([...PB.vint(f * 8), ...PB.vint(v)]));
+        else { const b = typeof v === 'string' ? utf8(v) : v; parts.push(cat(new Uint8Array([...PB.vint(f * 8 + 2), ...PB.vint(b.length)]), b)); }
+      }
+      return cat(...parts);
+    },
+    dec(b) {
+      const r = {}; let i = 0;
+      const rv = () => { let x = 0, m = 1, c; do { c = b[i++]; x += (c & 127) * m; m *= 128; } while (c & 128 && i < b.length); return x; };
+      while (i < b.length) {
+        const k = rv(), f = Math.floor(k / 8), t = k & 7; let v;
+        if (t === 0) v = rv(); else if (t === 2) { const n = rv(); v = b.subarray(i, i + n); i += n; }
+        else if (t === 5) { v = b.subarray(i, i + 4); i += 4; } else if (t === 1) { v = b.subarray(i, i + 8); i += 8; } else break;
+        (r[f] = r[f] || []).push(v);
+      }
+      return r;
+    },
+    frame(msg) { return cat(new Uint8Array(PB.vint(msg.length)), msg); },
+    // liest längen-präfixierte Nachrichten aus einem Socket
+    reader(s, onMsg) {
+      s.ondata = d => {
+        s.buf = cat(s.buf, d);
+        for (;;) {
+          let n = 0, m = 1, i = 0, c;
+          do { if (i >= s.buf.length) return; c = s.buf[i++]; n += (c & 127) * m; m *= 128; } while (c & 128);
+          if (s.buf.length < i + n) return;
+          const msg = s.buf.slice(i, i + n); s.buf = s.buf.slice(i + n);
+          try { onMsg(PB.dec(msg)); } catch (e) { console.error(e); }
+        }
+      };
+    },
+  };
+
+  /* ================================================================ Infrarot ================================================================ */
+  const IR = {
+    // Code ("P:Protokoll:Adresse:Befehl" oder "R:Frequenz:Dauern") -> {freq, pattern}
+    encode(code) {
+      const [t, a, b, c] = code.split(':');
+      if (t === 'R') return { freq: +a || 38000, pattern: b.split(',').map(Number) };
+      return IR.proto(a, parseInt(b, 16) || 0, parseInt(c, 16) || 0);
+    },
+    bytesBits(bytes) { const r = []; for (const x of bytes) for (let i = 0; i < 8; i++) r.push((x >> i) & 1); return r; },
+    fieldBits(fields) { const r = []; for (const [v, n] of fields) for (let i = 0; i < n; i++) r.push(Math.floor(v / 2 ** i) & 1); return r; },  // LSB zuerst
+    msb(v, n) { const r = []; for (let i = n - 1; i >= 0; i--) r.push((v >> i) & 1); return r; },
+    // Pulsabstand-Kodierung: Kopf, Bits, Stopp-Puls, Pause bis zur Rahmenlänge
+    pd(t, bits) {
+      const d = [t.hdr[0], t.hdr[1]];
+      for (const x of bits) d.push(...(x ? t.one : t.zero));
+      if (t.stop) d.push(t.stop); else d.pop();
+      const sum = d.reduce((x, y) => x + y, 0);
+      d.push(t.period ? Math.max(t.period - sum, 4000) : t.gap);
+      return d;
+    },
+    // Manchester (RC5/RC6): Liste aus [an?, Dauer] zusammenfassen
+    levels(items, gapTo) {
+      const d = []; let lvl = null, sum = 0;
+      for (const [on, dur] of items) {
+        if (!d.length && !on) continue;
+        if (on === lvl) d[d.length - 1] += dur; else { d.push(dur); lvl = on; }
+        sum += dur;
+      }
+      if (lvl) d.push(Math.max(gapTo - sum, 4000)); else d[d.length - 1] += Math.max(gapTo - sum, 0);
+      return d;
+    },
+    proto(p, a, c) {
+      const NEC = { hdr: [9000, 4500], one: [560, 1690], zero: [560, 560], stop: 560, period: 110000 };
+      const inv = x => (~x) & 255;
+      let f = 38000, frame, times = 1;
+      switch (p) {
+        case 'NEC': frame = IR.pd(NEC, IR.bytesBits([a & 255, inv(a), c & 255, inv(c)])); break;
+        case 'NECext': frame = IR.pd(NEC, IR.bytesBits([a & 255, (a >> 8) & 255, c & 255, (c >> 8) & 255])); break;
+        case 'NEC42': frame = IR.pd(NEC, IR.fieldBits([[a & 0x1fff, 13], [(~a) & 0x1fff, 13], [c & 255, 8], [inv(c), 8]])); break;
+        case 'NEC42ext': frame = IR.pd(NEC, IR.fieldBits([[a & 0x3ffffff, 26], [c & 0xffff, 16]])); break;
+        case 'Samsung32': frame = IR.pd({ hdr: [4500, 4500], one: [550, 1650], zero: [550, 550], stop: 550, gap: 46000 }, IR.bytesBits([a & 255, a & 255, c & 255, inv(c)])); break;
+        case 'Pioneer': f = 40000; times = 2; frame = IR.pd({ hdr: [8500, 4225], one: [500, 1500], zero: [500, 500], stop: 500, gap: 26000 }, IR.bytesBits([a & 255, inv(a), c & 255, inv(c)])); break;
+        case 'RCA': times = 2; frame = IR.pd({ hdr: [4000, 4000], one: [500, 2000], zero: [500, 1000], stop: 500, gap: 8000 }, IR.fieldBits([[a & 15, 4], [c & 255, 8], [(~a) & 15, 4], [inv(c), 8]])); break;
+        case 'Kaseikyo': {
+          const id = (a >>> 24) & 3, vendor = (a >>> 8) & 0xffff, g1 = (a >> 4) & 15, g2 = a & 15;
+          const d = [vendor & 255, vendor >> 8]; let par = d[0] ^ d[1]; par = (par & 15) ^ (par >> 4);
+          d.push((par & 15) | (g1 << 4), (g2 & 15) | ((c & 15) << 4), ((id << 6) | (c >> 4)) & 255);
+          d.push(d[2] ^ d[3] ^ d[4]);
+          frame = IR.pd({ hdr: [3456, 1728], one: [432, 1296], zero: [432, 432], stop: 432, period: 130000 }, IR.bytesBits(d));
+          break;
+        }
+        case 'SIRC': case 'SIRC15': case 'SIRC20': {
+          f = 40000; times = 3;
+          const n = p === 'SIRC' ? 5 : p === 'SIRC15' ? 8 : 13;
+          frame = IR.pd({ hdr: [2400, 600], one: [1200, 600], zero: [600, 600], period: 45000 }, IR.fieldBits([[c & 127, 7], [a & (2 ** n - 1), n]]));
+          break;
+        }
+        case 'RC5': case 'RC5X': {
+          f = 36000; const T = 889;
+          const bits = [1, p === 'RC5X' ? 0 : 1, 0, ...IR.msb(a & 31, 5), ...IR.msb(c & 63, 6)];
+          const items = []; for (const x of bits) items.push(...(x ? [[false, T], [true, T]] : [[true, T], [false, T]]));
+          frame = IR.levels(items, 114000); break;
+        }
+        case 'RC6': {
+          f = 36000; const T = 444;
+          const items = [[true, 2666], [false, 889]];
+          const bit = (x, k = 1) => items.push(...(x ? [[true, T * k], [false, T * k]] : [[false, T * k], [true, T * k]]));
+          bit(1); bit(0); bit(0); bit(0); bit(0, 2);
+          IR.msb(a & 255, 8).forEach(x => bit(x)); IR.msb(c & 255, 8).forEach(x => bit(x));
+          frame = IR.levels(items, 107000); break;
+        }
+        default: throw new Error('Unbekanntes Infrarot-Protokoll: ' + p);
+      }
+      let pattern = []; for (let i = 0; i < times; i++) pattern = pattern.concat(frame);
+      return { freq: f, pattern };
+    },
+    send(code) {
+      if (!hasN('irSend')) throw new Error('Das geht nur in der PC-Remote-App auf dem Handy.');
+      const { freq, pattern } = IR.encode(code);
+      const r = N.irSend(freq, pattern.map(x => Math.max(1, Math.round(x))).join(','));
+      if (r !== 'ok') throw new Error(r);
+      if (navigator.vibrate) navigator.vibrate(15);
+    },
+    db: {},
+    async load(cat) {
+      if (!IR.db[cat]) { const r = await fetch('ir/' + cat + '.json'); if (!r.ok) throw new Error('Datenbank fehlt'); IR.db[cat] = await r.json(); }
+      return IR.db[cat];
+    },
+    async index() { if (!IR.idx) IR.idx = await (await fetch('ir/index.json')).json(); return IR.idx; },
+  };
+
+  // Tasten-Namen aus der Datenbank -> einheitliche Tasten der Fernbedienung
+  const KEYMAP = [
+    ['power', /^(POWER|POWER_?TOGGLE|ON_?OFF|ON\/OFF|STANDBY|PWR|POWA|TV_?POWER|POWER_?ON_?OFF|POWER_?ON\/OFF)$/],
+    ['power_on', /^(POWER_?ON|ON)$/], ['power_off', /^(POWER_?OFF|OFF)$/],
+    ['vol_up', /^(VOL(UME)?_?(UP|\+)|VOL\+|PLUS)$/], ['vol_down', /^(VOL(UME)?_?(DN|DOWN|-)|VOL-|MINUS)$/],
+    ['mute', /^(MUTE|MUTING)$/],
+    ['ch_up', /^(CH(ANNEL)?_?(UP|NEXT|\+)|P\+|PROG\+|PAGE_?UP)$/], ['ch_down', /^(CH(ANNEL)?_?(DN|DOWN|PREV|-)|P-|PROG-|PAGE_?DOWN)$/],
+    ['up', /^(UP|CURSOR_?UP|ARROW_?UP|NAV_?UP)$/], ['down', /^(DOWN|CURSOR_?DOWN|ARROW_?DOWN|NAV_?DOWN)$/],
+    ['left', /^(LEFT|CURSOR_?LEFT|ARROW_?LEFT|NAV_?LEFT)$/], ['right', /^(RIGHT|CURSOR_?RIGHT|ARROW_?RIGHT|NAV_?RIGHT)$/],
+    ['ok', /^(OK|ENTER|SELECT|CONFIRM|CURSOR_?ENTER)$/], ['back', /^(BACK|RETURN|RTN)$/], ['home', /^(HOME|SMART_?HUB|SMART)$/],
+    ['menu', /^(MENU|SETUP|SETTINGS|OPTIONS?)$/], ['input', /^(SOURCE|INPUT|INPUT_?SOURCE|AV|TV\/AV|INPUT_?SELECT|AV_?TV)$/],
+    ['info', /^(INFO|DISPLAY)$/], ['guide', /^(GUIDE|EPG)$/], ['exit', /^EXIT$/],
+    ['playpause', /^PLAY[_\/]?PAUSE$/], ['play', /^PLAY$/], ['pause', /^PAUSE$/], ['stop', /^STOP$/],
+    ['rew', /^(REWIND|REW|FAST_?BA(CK)?|RWD)$/], ['ff', /^(FAST_?FO(RWARD)?|FF|FWD|FORWARD|FASTFORWARD)$/],
+    ['prev', /^(PREV(IOUS)?|SKIP_?BACK)$/], ['next', /^(NEXT|SKIP_?(FWD|FORWARD))$/],
+    ['netflix', /^NETFLIX$/], ['youtube', /^YOUTUBE$/], ['prime', /^(PRIME(_?VIDEO)?|AMAZON)$/], ['disney', /^DISNEY\+?$/],
+    ['red', /^RED$/], ['green', /^GREEN$/], ['yellow', /^YELLOW$/], ['blue', /^BLUE$/],
+  ];
+  function canon(name) {
+    const n = String(name).toUpperCase().replace(/^KEY_/, '').replace(/\s+/g, '_');
+    const d = n.match(/^(?:NUM_?|DIGIT_?)?([0-9])$/); if (d) return 'n' + d[1];
+    for (const [k, re] of KEYMAP) if (re.test(n)) return k;
+    return null;
+  }
+  const DE = {  // häufige Tasten-Namen verständlich machen
+    OFF: 'Aus', ON: 'Ein', POWER: 'Ein/Aus', DH: 'Entfeuchten', DRY: 'Entfeuchten', COOL_HI: 'Kühlen stark', COOL_LO: 'Kühlen schwach',
+    HEAT_HI: 'Heizen stark', HEAT_LO: 'Heizen schwach', MODE: 'Modus', SPEED: 'Stufe', SPEED_UP: 'Stufe +', SPEED_DN: 'Stufe −', FAN: 'Lüfter',
+    FAN_SPEED: 'Lüfterstufe', SWING: 'Schwenken', ROTATE: 'Drehen', OSCILLATE: 'Schwenken', OSC: 'Schwenken', TIMER: 'Timer', SLEEP: 'Schlaf',
+    'TEMP+': 'Temp +', 'TEMP-': 'Temp −', TEMP_UP: 'Temp +', TEMP_DN: 'Temp −', TEMP_DOWN: 'Temp −', AUTO: 'Automatik', LIGHT: 'Licht',
+    BRIGHTNESS_UP: 'Heller', BRIGHT_UP: 'Heller', BRIGHTNESS_DOWN: 'Dunkler', BRIGHT_DN: 'Dunkler', WHITE: 'Weiß', RED: 'Rot', GREEN: 'Grün',
+    BLUE: 'Blau', YELLOW: 'Gelb', SOURCE: 'Quelle', INPUT: 'Eingang', MUTE: 'Stumm', BACK: 'Zurück', HOME: 'Start', EXIT: 'Beenden',
+    START: 'Start', CLEAN: 'Saugen', DOCK: 'Zur Station', CHARGE: 'Laden', SPOT: 'Punkt-Reinigung', EDGE: 'Kanten',
+  };
+  const label = n => DE[String(n).toUpperCase().replace(/\s+/g, '_')] || String(n).replace(/_/g, ' ');
+
+  /* ================================================================ Geräte-Treiber ================================================================ */
+  const conns = {};  // offene Verbindungen je Gerät
+  function dropConn(id) { const c = conns[id]; delete conns[id]; if (c) try { c.close(); } catch {} }
+  function idle(dev, c) { clearTimeout(c._idle); c._idle = setTimeout(() => { if (conns[dev.id] === c) dropConn(dev.id); }, 90000); }
+
+  const APPS = { netflix: '🎬 Netflix', youtube: '▶ YouTube', prime: '📦 Prime', disney: '✨ Disney+' };
+
+  const drivers = {
+    /* ---------- Infrarot ---------- */
+    ir: {
+      title: 'Infrarot',
+      keys(d) { const k = new Set(); for (const [n] of d.codes) { const c = canon(n); if (c) k.add(c); } if (k.has('power_on') || k.has('power_off')) k.add('power'); return k; },
+      async send(d, key) {
+        let hit = d.codes.find(([n]) => canon(n) === key);
+        if (!hit && key === 'power') hit = d.codes.find(([n]) => canon(n) === 'power_on') || d.codes.find(([n]) => canon(n) === 'power_off');
+        if (!hit && key === 'playpause') hit = d.codes.find(([n]) => canon(n) === 'play');
+        if (!hit) throw new Error('Diese Taste gibt es bei dieser Fernbedienung nicht');
+        IR.send(hit[1]);
+      },
+      raw(d, name) { const hit = d.codes.find(([n]) => n === name); if (hit) IR.send(hit[1]); },
+    },
+
+    /* ---------- Samsung (Tizen, ab 2016) ---------- */
+    samsung: {
+      title: 'Samsung Smart TV',
+      K: { power: 'KEY_POWER', input: 'KEY_SOURCE', mute: 'KEY_MUTE', up: 'KEY_UP', down: 'KEY_DOWN', left: 'KEY_LEFT', right: 'KEY_RIGHT', ok: 'KEY_ENTER',
+        back: 'KEY_RETURN', home: 'KEY_HOME', menu: 'KEY_MENU', vol_up: 'KEY_VOLUP', vol_down: 'KEY_VOLDOWN', ch_up: 'KEY_CHUP', ch_down: 'KEY_CHDOWN',
+        play: 'KEY_PLAY', pause: 'KEY_PAUSE', playpause: 'KEY_PLAY', stop: 'KEY_STOP', rew: 'KEY_REWIND', ff: 'KEY_FF', info: 'KEY_INFO', guide: 'KEY_GUIDE',
+        exit: 'KEY_EXIT', red: 'KEY_RED', green: 'KEY_GREEN', yellow: 'KEY_YELLOW', blue: 'KEY_CYAN',
+        n0: 'KEY_0', n1: 'KEY_1', n2: 'KEY_2', n3: 'KEY_3', n4: 'KEY_4', n5: 'KEY_5', n6: 'KEY_6', n7: 'KEY_7', n8: 'KEY_8', n9: 'KEY_9' },
+      A: { netflix: '3201907018807', youtube: '111299001912', prime: '3201910019365', disney: '3201901017640' },
+      keys() { return new Set([...Object.keys(this.K), ...Object.keys(this.A)]); },
+      async info(host) { const r = await http('GET', `http://${host}:8001/api/v2/`, { timeout: 4000 }); return r.json(); },
+      async conn(d, pairing) {
+        if (conns[d.id]) return conns[d.id];
+        const name = b64e(utf8('PC Remote'));
+        let ws;
+        try { ws = await wsOpen(d.host, 8002, true, `/api/v2/channels/samsung.remote.control?name=${name}${d.token ? '&token=' + d.token : ''}`, d.fp); }
+        catch (e) { if (/Sicherheitswarnung/.test(e.message)) throw e; ws = await wsOpen(d.host, 8001, false, `/api/v2/channels/samsung.remote.control?name=${name}`); }
+        await new Promise((res, rej) => {
+          const t = setTimeout(() => rej(new Error(pairing ? 'Keine Freigabe am Fernseher – bitte nochmal versuchen und „Zulassen“ wählen.' : 'Fernseher antwortet nicht')), pairing ? 40000 : 8000);
+          ws.onmessage = m => {
+            const j = JSON.parse(m);
+            if (j.event === 'ms.channel.connect') { clearTimeout(t); if (j.data && j.data.token) d.token = j.data.token; res(); }
+            else if (j.event === 'ms.channel.unauthorized' || j.event === 'ms.channel.timeOut') { clearTimeout(t); rej(new Error('Der Fernseher hat die Verbindung nicht erlaubt.')); }
+          };
+          ws.onclose = e => { clearTimeout(t); rej(e); };
+        });
+        if (ws.info.fp && !d.fp) d.fp = ws.info.fp;
+        ws.onmessage = null; ws.onclose = () => { if (conns[d.id] === ws) delete conns[d.id]; };
+        conns[d.id] = ws; return ws;
+      },
+      async pair(d) {
+        const i = await this.info(d.host).catch(() => null);
+        if (i && i.device) { d.mac = i.device.wifiMac || d.mac; d.name = d.name || i.device.name; d.model = i.device.modelName; }
+        await this.conn(d, true); return d;
+      },
+      async send(d, key) {
+        let ws;
+        try { ws = await this.conn(d); }
+        catch (e) { if (key === 'power' && d.mac) { wake(d.mac); return 'Einschalt-Signal gesendet'; } throw e; }
+        if (this.A[key]) ws.send(JSON.stringify({ method: 'ms.channel.emit', params: { event: 'ed.apps.launch', to: 'host', data: { action_type: key === 'youtube' ? 'DEEP_LINK' : 'NATIVE_LAUNCH', appId: this.A[key], metaTag: '' } } }));
+        else ws.send(JSON.stringify({ method: 'ms.remote.control', params: { Cmd: 'Click', DataOfCmd: this.K[key], Option: 'false', TypeOfRemote: 'SendRemoteKey' } }));
+        idle(d, ws);
+      },
+    },
+
+    /* ---------- LG (webOS) ---------- */
+    lg: {
+      title: 'LG webOS TV',
+      B: { up: 'UP', down: 'DOWN', left: 'LEFT', right: 'RIGHT', ok: 'ENTER', back: 'BACK', home: 'HOME', menu: 'MENU', exit: 'EXIT', info: 'INFO',
+        vol_up: 'VOLUMEUP', vol_down: 'VOLUMEDOWN', mute: 'MUTE', ch_up: 'CHANNELUP', ch_down: 'CHANNELDOWN', play: 'PLAY', pause: 'PAUSE', playpause: 'PLAY',
+        stop: 'STOP', rew: 'REWIND', ff: 'FASTFORWARD', red: 'RED', green: 'GREEN', yellow: 'YELLOW', blue: 'BLUE', guide: 'GUIDE',
+        n0: '0', n1: '1', n2: '2', n3: '3', n4: '4', n5: '5', n6: '6', n7: '7', n8: '8', n9: '9' },
+      A: { netflix: 'netflix', youtube: 'youtube.leanback.v4', prime: 'amazon', disney: 'com.disney.disneyplus-prod' },
+      keys() { return new Set(['power', 'input', ...Object.keys(this.B), ...Object.keys(this.A)]); },
+      REG: { forcePairing: false, pairingType: 'PROMPT', manifest: { manifestVersion: 1, appVersion: '1.1', signed: { created: '20140509', appId: 'com.lge.test', vendorId: 'com.lge', localizedAppNames: { '': 'LG Remote App' }, localizedVendorNames: { '': 'LG Electronics' }, permissions: ['TEST_SECURE', 'CONTROL_INPUT_TEXT', 'CONTROL_MOUSE_AND_KEYBOARD', 'READ_INSTALLED_APPS', 'READ_LGE_SDX', 'READ_NOTIFICATIONS', 'SEARCH', 'WRITE_SETTINGS', 'WRITE_NOTIFICATION_ALERT', 'CONTROL_POWER', 'READ_CURRENT_CHANNEL', 'READ_RUNNING_APPS', 'READ_UPDATE_INFO', 'UPDATE_FROM_REMOTE_APP', 'READ_LGE_TV_INPUT_EVENTS', 'READ_TV_CURRENT_TIME'], serial: '2f930e2d2cfe083771f68e4fe7bb07' }, permissions: ['LAUNCH', 'LAUNCH_WEBAPP', 'APP_TO_APP', 'CLOSE', 'TEST_OPEN', 'TEST_PROTECTED', 'CONTROL_AUDIO', 'CONTROL_DISPLAY', 'CONTROL_INPUT_JOYSTICK', 'CONTROL_INPUT_MEDIA_RECORDING', 'CONTROL_INPUT_MEDIA_PLAYBACK', 'CONTROL_INPUT_TV', 'CONTROL_POWER', 'CONTROL_TV_SCREEN', 'READ_APP_STATUS', 'READ_CURRENT_CHANNEL', 'READ_INPUT_DEVICE_LIST', 'READ_NETWORK_STATE', 'READ_RUNNING_APPS', 'READ_TV_CHANNEL_LIST', 'WRITE_NOTIFICATION_TOAST', 'READ_POWER_STATE', 'READ_COUNTRY_INFO', 'CONTROL_INPUT_TEXT', 'CONTROL_MOUSE_AND_KEYBOARD', 'READ_INSTALLED_APPS', 'READ_SETTINGS'], signatures: [{ signatureVersion: 1, signature: 'eyJhbGdvcml0aG0iOiJSU0EtU0hBMjU2Iiwia2V5SWQiOiJ0ZXN0LXNpZ25pbmctY2VydCIsInNpZ25hdHVyZVZlcnNpb24iOjF9.hrVRgjCwXVvE2OOSpDZ58hR+59aFNwYDyjQgKk3auukd7pcegmE2CzPCa0bJ0ZsRAcKkCTJrWo5iDzNhMBWRyaMOv5zWSrthlf7G128qvIlpMT0YNY+n/FaOHE73uLrS/g7swl3/qH/BGFG2Hu4RlL48eb3lLKqTt2xKHdCs6Cd4RMfJPYnzgvI4BNrFUKsjkcu+WD4OO2A27Pq1n50cMchmcaXadJhGrOqH5YmHdOCj5NSHzJYrsW0HPlpuAx/ECMeIZYDh6RMqaFM2DXzdKX9NmmyqzJ3o/0lkk/N97gfVRLW5hA29yeAwaCViZNCP8iC9aO0q9fQojoa7NQnAtw==' }] } },
+      async conn(d, pairing) {
+        if (conns[d.id]) return conns[d.id];
+        let ws, tls = true;
+        try { ws = await wsOpen(d.host, 3001, true, '/', d.fp); }
+        catch (e) { if (/Sicherheitswarnung/.test(e.message)) throw e; ws = await wsOpen(d.host, 3000, false, '/'); tls = false; }
+        const c = { ws, n: 0, wait: {}, tls, close() { ws.close(); } };
+        c.req = (uri, payload) => new Promise((res, rej) => {
+          const id = 'r' + (++c.n); c.wait[id] = { res, rej };
+          ws.send(JSON.stringify({ id, type: 'request', uri, payload: payload || {} }));
+          setTimeout(() => { if (c.wait[id]) { delete c.wait[id]; rej(new Error('Fernseher antwortet nicht')); } }, 8000);
+        });
+        await new Promise((res, rej) => {
+          const t = setTimeout(() => rej(new Error(pairing ? 'Keine Freigabe am Fernseher – bitte nochmal versuchen und „Annehmen“ wählen.' : 'Fernseher antwortet nicht')), pairing ? 60000 : 8000);
+          ws.onmessage = m => {
+            const j = JSON.parse(m);
+            if (j.type === 'registered') { clearTimeout(t); d.key = j.payload['client-key']; res(); }
+            else if (j.type === 'error' && j.id === 'reg') { clearTimeout(t); rej(new Error('Der Fernseher hat die Verbindung nicht erlaubt.')); }
+          };
+          ws.onclose = e => { clearTimeout(t); rej(e); };
+          const p = JSON.parse(JSON.stringify(this.REG)); if (d.key) p['client-key'] = d.key;
+          ws.send(JSON.stringify({ type: 'register', id: 'reg', payload: p }));
+        });
+        if (tls && ws.info.fp && !d.fp) d.fp = ws.info.fp;
+        ws.onmessage = m => { const j = JSON.parse(m); const w = c.wait[j.id]; if (w) { delete c.wait[j.id]; j.type === 'error' ? w.rej(new Error(j.error || 'Fehler')) : w.res(j.payload || {}); } };
+        ws.onclose = () => { if (conns[d.id] === c) delete conns[d.id]; if (c.ptr) try { c.ptr.close(); } catch {} };
+        conns[d.id] = c; return c;
+      },
+      async pointer(d, c) {
+        if (c.ptr) return c.ptr;
+        const r = await c.req('ssap://com.webos.service.networkinput/getPointerInputSocket');
+        const u = new URL(r.socketPath);
+        c.ptr = await wsOpen(d.host, +u.port || (u.protocol === 'wss:' ? 3001 : 3000), u.protocol === 'wss:', u.pathname + u.search, d.fp);
+        c.ptr.onclose = () => { c.ptr = null; };
+        return c.ptr;
+      },
+      async pair(d) {
+        const c = await this.conn(d, true);
+        try { const i = await c.req('ssap://com.webos.service.connectionmanager/getinfo'); d.mac = (i.wifiInfo && i.wifiInfo.macAddress) || (i.wiredInfo && i.wiredInfo.macAddress) || d.mac; } catch {}
+        try { const s = await c.req('ssap://system/getSystemInfo'); d.model = s.modelName; } catch {}
+        return d;
+      },
+      async send(d, key) {
+        let c;
+        try { c = await this.conn(d); }
+        catch (e) { if (key === 'power' && d.mac) { wake(d.mac); return 'Einschalt-Signal gesendet'; } throw e; }
+        idle(d, c);
+        if (key === 'power') return void await c.req('ssap://system/turnOff');
+        if (key === 'input') return void await c.req('ssap://system.launcher/launch', { id: 'com.webos.app.inputpicker' });
+        if (this.A[key]) return void await c.req('ssap://system.launcher/launch', { id: this.A[key] });
+        if (key === 'vol_up') return void await c.req('ssap://audio/volumeUp');
+        if (key === 'vol_down') return void await c.req('ssap://audio/volumeDown');
+        const p = await this.pointer(d, c);
+        p.send(`type:button\nname:${this.B[key]}\n\n`);
+      },
+    },
+
+    /* ---------- Android TV / Google TV (Sony, Philips, TCL, Hisense, Xiaomi, Chromecast, Nvidia Shield …) ---------- */
+    atv: {
+      title: 'Android / Google TV',
+      K: { power: 26, input: 178, mute: 164, up: 19, down: 20, left: 21, right: 22, ok: 23, back: 4, home: 3, menu: 82, vol_up: 24, vol_down: 25,
+        ch_up: 166, ch_down: 167, playpause: 85, play: 126, pause: 127, stop: 86, rew: 89, ff: 90, prev: 88, next: 87, info: 165, guide: 172,
+        red: 183, green: 184, yellow: 185, blue: 186, n0: 7, n1: 8, n2: 9, n3: 10, n4: 11, n5: 12, n6: 13, n7: 14, n8: 15, n9: 16 },
+      A: { netflix: 'https://www.netflix.com/title', youtube: 'https://www.youtube.com', prime: 'https://app.primevideo.com', disney: 'https://www.disneyplus.com' },
+      keys() { return new Set([...Object.keys(this.K), ...Object.keys(this.A)]); },
+      cert() { const r = JSON.parse(N.clientCert()); if (r.error) throw new Error(r.error); return r; },
+      // Schritt 1: Kopplung starten – der Fernseher zeigt einen 6-stelligen Code
+      async pairStart(d) {
+        const s = new Sock(d.host, 6467, 'tlsc'); const info = await s.ready;
+        const q = []; let waiter = null;
+        PB.reader(s, m => { q.push(m); if (waiter) waiter(); });
+        const next = () => new Promise((res, rej) => {
+          const t = setTimeout(() => rej(new Error('Fernseher antwortet nicht')), 15000);
+          const go = () => { if (q.length) { clearTimeout(t); waiter = null; const m = q.shift(); if (m[2] && m[2][0] !== 200) rej(new Error('Kopplung abgelehnt (' + m[2][0] + ')')); else res(m); } };
+          waiter = go; s.onclose = e => { clearTimeout(t); rej(e); }; go();
+        });
+        const out = f => s.send(PB.frame(PB.enc([[1, 2], [2, 200], ...f])));
+        const enc = PB.enc([[1, 3], [2, 6]]);
+        out([[10, PB.enc([[1, 'atvremote'], [2, 'PC Remote']])]]);
+        await next();                                                   // pairing_request_ack
+        out([[20, PB.enc([[1, enc], [3, 1]])]]);
+        await next();                                                   // options
+        out([[30, PB.enc([[1, enc], [2, 1]])]]);
+        await next();                                                   // configuration_ack -> Code wird angezeigt
+        return { s, info, next, out };
+      },
+      async pairFinish(d, st, code) {
+        code = String(code).trim().toUpperCase();
+        if (!/^[0-9A-F]{6}$/.test(code)) throw new Error('Der Code hat 6 Zeichen (0-9, A-F).');
+        const c = this.cert();
+        const h = new Uint8Array(await crypto.subtle.digest('SHA-256', cat(hex2b(c.mod), hex2b(c.exp), hex2b(st.info.mod), hex2b(st.info.exp), hex2b(code.slice(2)))));
+        if (h[0] !== parseInt(code.slice(0, 2), 16)) throw new Error('Code passt nicht – bitte genau abtippen.');
+        st.out([[40, PB.enc([[1, h]])]]);
+        await st.next();                                                // secret_ack
+        st.s.close();
+        d.fp = st.info.fp;
+        return d;
+      },
+      async conn(d) {
+        if (conns[d.id]) return conns[d.id];
+        const s = new Sock(d.host, 6466, 'tlsc', d.fp); await s.ready;
+        const FEAT = 1 | 2 | 32 | 64 | 512;
+        const c = { s, on: null, close() { s.close(); } };
+        await new Promise((res, rej) => {
+          const t = setTimeout(() => rej(new Error('Fernseher antwortet nicht – evtl. neu koppeln.')), 10000);
+          PB.reader(s, m => {
+            const send = f => s.send(PB.frame(PB.enc(f)));
+            if (m[1]) {                                           // remote_configure
+              const cfg = PB.dec(m[1][0]); const sup = (cfg[1] && cfg[1][0]) || FEAT;
+              c.feat = FEAT & sup;
+              send([[1, PB.enc([[1, c.feat], [2, PB.enc([[3, 1], [4, '1'], [5, 'atvremote'], [6, '1.0.0']])]])]]);
+            } else if (m[2]) { send([[2, PB.enc([[1, c.feat || FEAT]])]]); clearTimeout(t); res(); }   // remote_set_active
+            else if (m[8]) { const p = PB.dec(m[8][0]); send([[9, PB.enc([[1, (p[1] && p[1][0]) || 0]])]]); }  // ping
+            else if (m[40]) { const st = PB.dec(m[40][0]); c.on = !!(st[1] && st[1][0]); }
+          });
+          s.onclose = e => { clearTimeout(t); rej(e); };
+        });
+        s.onclose = () => { if (conns[d.id] === c) delete conns[d.id]; };
+        conns[d.id] = c; return c;
+      },
+      async send(d, key) {
+        const c = await this.conn(d); idle(d, c);
+        if (this.A[key]) c.s.send(PB.frame(PB.enc([[90, PB.enc([[1, this.A[key]]])]])));
+        else c.s.send(PB.frame(PB.enc([[10, PB.enc([[1, this.K[key]], [2, 3]])]])));
+      },
+    },
+
+    /* ---------- Roku (auch TCL/Hisense Roku TV) ---------- */
+    roku: {
+      title: 'Roku',
+      K: { power: 'Power', mute: 'VolumeMute', up: 'Up', down: 'Down', left: 'Left', right: 'Right', ok: 'Select', back: 'Back', home: 'Home', info: 'Info',
+        vol_up: 'VolumeUp', vol_down: 'VolumeDown', ch_up: 'ChannelUp', ch_down: 'ChannelDown', playpause: 'Play', play: 'Play', pause: 'Play', rew: 'Rev', ff: 'Fwd', prev: 'InstantReplay', input: 'InputHDMI1' },
+      A: { netflix: '12', youtube: '837', prime: '13', disney: '291097' },
+      keys() { return new Set([...Object.keys(this.K), ...Object.keys(this.A)]); },
+      async pair(d) { const r = await http('GET', `http://${d.host}:8060/query/device-info`); const m = r.text.match(/<friendly-device-name>([^<]*)/); if (m) d.name = d.name || m[1]; return d; },
+      async send(d, key) {
+        const r = await http('POST', `http://${d.host}:8060/` + (this.A[key] ? 'launch/' + this.A[key] : 'keypress/' + this.K[key]), { body: '' });
+        if (r.status === 403) throw new Error('Am Roku: Einstellungen › System › Erweitert › „Steuerung per Mobil-App“ auf „Aktiviert“ stellen.');
+      },
+    },
+
+    /* ---------- iRobot Roomba (lokal, MQTT) ---------- */
+    roomba: {
+      title: 'iRobot Roomba', robot: true,
+      keys() { return new Set(); },
+      async password(host) {
+        const s = new Sock(host, 8883, 'tls'); await s.ready;
+        s.send(hex2b('f005efcc3b2900'));
+        const data = await s.waitFor(() => (s.buf.length >= 7 && s.buf.length >= s.buf[1] + 2) || (s.buf.length === 7 && s.buf[6] === 3) ? s.buf : undefined, 10000);
+        s.close();
+        if (data.length <= 7 && data[6] === 3) throw new Error('Dieses Modell gibt sein Passwort nur über die iRobot-Cloud heraus.');
+        return unutf8(data.slice(7)).replace(/\0+$/, '');
+      },
+      mqStr: s => { const b = utf8(s); return cat(new Uint8Array([b.length >> 8, b.length & 255]), b); },
+      mqPkt(type, body) { return cat(new Uint8Array([type, ...PB.vint(body.length)]), body); },
+      async conn(d) {
+        if (conns[d.id]) return conns[d.id];
+        const s = new Sock(d.host, 8883, 'tls', d.fp); await s.ready;
+        const c = { s, state: {}, close() { clearInterval(c.ping); s.close(); } };
+        s.send(this.mqPkt(0x10, cat(new Uint8Array([0, 4, 77, 81, 84, 84, 4, 0xc2, 0, 60]), this.mqStr(d.blid), this.mqStr(d.blid), this.mqStr(d.pass))));
+        await new Promise((res, rej) => {
+          const t = setTimeout(() => rej(new Error('Roboter antwortet nicht')), 10000);
+          s.ondata = b => {
+            s.buf = cat(s.buf, b);
+            for (;;) {
+              if (s.buf.length < 2) return;
+              let n = 0, m = 1, i = 1, x;
+              do { if (i >= s.buf.length) return; x = s.buf[i++]; n += (x & 127) * m; m *= 128; } while (x & 128);
+              if (s.buf.length < i + n) return;
+              const h0 = s.buf[0], type = h0 >> 4, body = s.buf.slice(i, i + n); s.buf = s.buf.slice(i + n);
+              if (type === 2) { clearTimeout(t); body[1] === 0 ? res() : rej(new Error('Roboter lehnt ab – Passwort falsch? Bitte neu hinzufügen.')); }
+              else if (type === 3) {
+                const tl = (body[0] << 8) | body[1]; const qos = (h0 & 6) ? 2 : 0;
+                try { const j = JSON.parse(unutf8(body.slice(2 + tl + qos))); const rep = j.state && j.state.reported; if (rep) { Object.assign(c.state, rep); if (c.onstate) c.onstate(c.state); } } catch {}
+              }
+            }
+          };
+          s.onclose = e => { clearTimeout(t); rej(e); };
+        });
+        if (!d.fp && s.info.fp) d.fp = s.info.fp;
+        c.ping = setInterval(() => { try { s.send(new Uint8Array([0xc0, 0])); } catch {} }, 30000);
+        s.onclose = () => { clearInterval(c.ping); if (conns[d.id] === c) delete conns[d.id]; };
+        conns[d.id] = c; return c;
+      },
+      async cmd(d, command) {
+        const c = await this.conn(d); idle(d, c);
+        const payload = utf8(JSON.stringify({ command, time: Math.floor(Date.now() / 1000), initiator: 'localApp' }));
+        c.s.send(this.mqPkt(0x30, cat(this.mqStr('cmd'), payload)));
+      },
+      status(st) {
+        const ph = { charge: 'lädt', run: 'saugt', stop: 'gestoppt', pause: 'pausiert', hmUsrDock: 'fährt zur Station', hmPostMsn: 'fährt zur Station', hmMidMsn: 'fährt zum Laden', stuck: '⚠ steckt fest', evac: 'entleert' };
+        const ms = st.cleanMissionStatus || {};
+        return [st.batPct != null ? '🔋 ' + st.batPct + ' %' : '', ph[ms.phase] || ms.phase || '', st.bin && st.bin.full ? '🗑 Behälter voll' : ''].filter(Boolean).join(' · ');
+      },
+    },
+
+    /* ---------- Philips Hue ---------- */
+    hue: {
+      title: 'Philips Hue Bridge', lights: true,
+      keys() { return new Set(); },
+      async pair(d) {
+        for (let i = 0; i < 30; i++) {
+          const r = (await http('POST', `http://${d.host}/api`, { body: JSON.stringify({ devicetype: 'pcremote#handy' }) })).json();
+          if (r[0] && r[0].success) { d.user = r[0].success.username; return d; }
+          await sleep(1000);
+        }
+        throw new Error('Knopf auf der Hue Bridge wurde nicht gedrückt.');
+      },
+      async list(d) {
+        const j = (await http('GET', `http://${d.host}/api/${d.user}/lights`)).json();
+        if (Array.isArray(j)) throw new Error('Hue Bridge lehnt ab – bitte neu hinzufügen.');
+        return Object.entries(j).map(([id, l]) => ({ id, name: l.name, on: l.state.on, bri: l.state.bri != null ? Math.round(l.state.bri / 2.54) : null }));
+      },
+      set(d, id, st) { const s = {}; if (st.on != null) s.on = st.on; if (st.bri != null) { s.bri = Math.max(1, Math.round(st.bri * 2.54)); s.on = true; } return http('PUT', `http://${d.host}/api/${d.user}/${id === 'all' ? 'groups/0/action' : 'lights/' + id + '/state'}`, { body: JSON.stringify(s) }); },
+    },
+
+    /* ---------- Shelly (Steckdosen, Schalter) ---------- */
+    shelly: {
+      title: 'Shelly', lights: true,
+      keys() { return new Set(); },
+      async pair(d) { const j = (await http('GET', `http://${d.host}/shelly`)).json(); d.gen = j.gen || 1; d.name = d.name || j.name || j.id || j.type || 'Shelly'; return d; },
+      async list(d) {
+        if (d.gen >= 2) {
+          const out = [];
+          for (let i = 0; i < 4; i++) { const r = await http('GET', `http://${d.host}/rpc/Switch.GetStatus?id=${i}`); if (r.status !== 200) break; out.push({ id: i, name: 'Schalter ' + (i + 1), on: !!r.json().output, bri: null }); }
+          return out;
+        }
+        const j = (await http('GET', `http://${d.host}/status`)).json();
+        if (j.lights) return j.lights.map((l, i) => ({ id: 'l' + i, name: 'Licht ' + (i + 1), on: l.ison, bri: l.brightness ?? null }));
+        return (j.relays || []).map((r, i) => ({ id: i, name: 'Schalter ' + (i + 1), on: r.ison, bri: null }));
+      },
+      async set(d, id, st) {
+        if (d.gen >= 2) return http('GET', `http://${d.host}/rpc/Switch.Set?id=${id}&on=${!!st.on}`);
+        if (String(id).startsWith('l')) return http('GET', `http://${d.host}/light/${String(id).slice(1)}?` + (st.bri != null ? 'turn=on&brightness=' + st.bri : 'turn=' + (st.on ? 'on' : 'off')));
+        return http('GET', `http://${d.host}/relay/${id}?turn=${st.on ? 'on' : 'off'}`);
+      },
+    },
+
+    /* ---------- Tasmota ---------- */
+    tasmota: {
+      title: 'Tasmota', lights: true,
+      keys() { return new Set(); },
+      async pair(d) { const j = (await http('GET', `http://${d.host}/cm?cmnd=Status`)).json(); d.name = d.name || (j.Status && (j.Status.DeviceName || j.Status.FriendlyName[0])) || 'Tasmota'; return d; },
+      async list(d) { const j = (await http('GET', `http://${d.host}/cm?cmnd=State`)).json(); return [{ id: 1, name: d.name, on: j.POWER === 'ON' || j.POWER1 === 'ON', bri: j.Dimmer ?? null }]; },
+      set(d, id, st) { return http('GET', `http://${d.host}/cm?cmnd=` + encodeURIComponent(st.bri != null ? 'Dimmer ' + st.bri : 'Power ' + (st.on ? 'On' : 'Off'))); },
+    },
+
+    /* ---------- WLED (LED-Streifen) ---------- */
+    wled: {
+      title: 'WLED', lights: true,
+      keys() { return new Set(); },
+      async pair(d) { const j = (await http('GET', `http://${d.host}/json/info`)).json(); d.name = d.name || j.name || 'WLED'; return d; },
+      async list(d) { const j = (await http('GET', `http://${d.host}/json/state`)).json(); return [{ id: 0, name: d.name, on: j.on, bri: Math.round(j.bri / 2.55) }]; },
+      set(d, id, st) { const s = {}; if (st.on != null) s.on = st.on; if (st.bri != null) { s.bri = Math.round(st.bri * 2.55); s.on = true; } return http('POST', `http://${d.host}/json/state`, { body: JSON.stringify(s), headers: { 'Content-Type': 'application/json' } }); },
+    },
+  };
+
+  function wake(mac) { try { if (hasN('wol')) N.wol(mac); } catch {} }
+
+  /* ================================================================ Speicher ================================================================ */
+  const store = {
+    get list() { try { return JSON.parse(localStorage.home || '[]'); } catch { return []; } },
+    set list(v) { localStorage.home = JSON.stringify(v); if (typeof backupState === 'function') backupState(); },
+  };
+  const get = id => store.list.find(d => d.id === id);
+  function save(d) { const l = store.list; const i = l.findIndex(x => x.id === d.id); if (i >= 0) l[i] = d; else l.push(d); store.list = l; }
+  function remove(id) { dropConn(id); store.list = store.list.filter(d => d.id !== id); }
+  const newId = () => 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+  const ICON = { tv: '📺', projector: '📽', soundbar: '🔊', receiver: '🎚', speaker: '🔈', streaming: '📡', settop: '📡', bluray: '💿', console: '🎮', monitor: '🖥',
+    ac: '❄️', fan: '🌀', purifier: '🍃', heater: '🔥', humidifier: '💧', light: '💡', fireplace: '🔥', vacuum: '🤖', audio: '📻',
+    samsung: '📺', lg: '📺', atv: '📺', roku: '📺', roomba: '🤖', hue: '💡', shelly: '🔌', tasmota: '🔌', wled: '🌈' };
+  const iconOf = d => d.icon || ICON[d.kind === 'ir' ? d.cat : d.kind] || '📦';
+
+  /* ================================================================ Oberfläche ================================================================ */
+  const $h = s => document.querySelector(s);
+  const escH = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const say = (m, e) => (typeof toast === 'function' ? toast(m, e) : console.log(m));
+
+  function render() {
+    const box = $h('#homeList'); if (!box) return;
+    const l = store.list;
+    box.innerHTML = l.length ? l.map(d => `<div class="hcard" data-id="${d.id}"><span class="hi">${iconOf(d)}</span><div class="hn">${escH(d.name)}</div>
+      <div class="hs">${escH(d.kind === 'ir' ? 'Infrarot · ' + d.brand : (drivers[d.kind] || {}).title || '')}</div>
+      ${drivers[d.kind] && drivers[d.kind].lights || drivers[d.kind] && drivers[d.kind].robot ? '' : '<button class="hp" data-p>⏻</button>'}</div>`).join('')
+      : '<p class="hint">Noch keine Geräte. Tippe auf „+ Gerät hinzufügen“ – Fernseher, Konsole, Saugroboter, Licht, Klimaanlage …</p>';
+    box.querySelectorAll('.hcard').forEach(c => {
+      c.onclick = e => { if (e.target.closest('[data-p]')) return; open(c.dataset.id); };
+      const p = c.querySelector('[data-p]'); if (p) p.onclick = () => press(get(c.dataset.id), 'power');
+    });
+    const ir = irInfo();
+    $h('#homeHint').textContent = ir.has ? '📡 Dein Handy hat einen Infrarot-Sender – damit lassen sich auch ältere Geräte steuern.' : (N ? 'ℹ️ Dein Handy hat keinen Infrarot-Sender – es gehen nur Geräte im WLAN.' : '');
+  }
+
+  async function press(d, key, quiet) {
+    if (!d) return;
+    try {
+      const msg = await drivers[d.kind].send(d, key);
+      save(d);  // z. B. neuer Token
+      if (msg) say(msg);
+    } catch (e) { if (!quiet) say(e.message, true); }
+  }
+
+  /* ---------- Fernbedienung ---------- */
+  let curDev = null;
+  function open(id) {
+    const d = get(id); if (!d) return; curDev = d;
+    const ov = $h('#rcOv'); ov.classList.remove('hidden');
+    const drv = drivers[d.kind];
+    $h('#rcName').textContent = d.name;
+    $h('#rcState').textContent = drv.title + (d.model ? ' · ' + d.model : '') + (d.kind === 'ir' ? ' · ' + d.brand + ' ' + d.model : '');
+    if (d.kind === 'ir') $h('#rcState').textContent = 'Infrarot · ' + d.brand + ' · ' + d.model;
+    const body = $h('#rcBody');
+    if (drv.robot) return robotUi(d, body);
+    if (drv.lights) return lightsUi(d, body);
+    const k = drv.keys(d);
+    const B = (key, txt, cls = '') => k.has(key) ? `<button class="rk ${cls}" data-k="${key}">${txt}</button>` : `<span class="rk none ${cls}"></span>`;
+    const tvLike = d.kind !== 'ir' || ['tv', 'projector', 'streaming', 'settop', 'bluray', 'console', 'monitor', 'soundbar', 'receiver', 'speaker', 'audio'].includes(d.cat);
+    let h = '';
+    if (tvLike) {
+      h += `<div class="rrow">${B('power', '⏻', 'pw')}${B('input', '⮂ Quelle')}${B('mute', '🔇')}</div>`;
+      if (['up', 'down', 'left', 'right', 'ok'].some(x => k.has(x)))
+        h += `<div class="dpad">${B('up', '▲', 'u')}${B('left', '◀', 'l')}${B('ok', 'OK', 'c')}${B('right', '▶', 'r')}${B('down', '▼', 'd')}</div>`;
+      h += `<div class="rrow">${B('back', '↩ Zurück')}${B('home', '⌂ Start')}${B('menu', '☰ Menü')}</div>`;
+      h += `<div class="rrow rock"><div class="rcol">${B('vol_up', '＋')}<small>Lautstärke</small>${B('vol_down', '－')}</div>
+            <div class="rcol">${B('info', 'ⓘ Info')}${B('guide', '☷ Guide')}${B('exit', '✕ Exit')}</div>
+            <div class="rcol">${B('ch_up', '＋')}<small>Kanal</small>${B('ch_down', '－')}</div></div>`;
+      if (['play', 'pause', 'playpause', 'rew', 'ff', 'stop'].some(x => k.has(x)))
+        h += `<div class="rrow">${B('rew', '⏪')}${k.has('playpause') ? B('playpause', '⏯') : B('play', '▶')}${k.has('pause') && !k.has('playpause') ? B('pause', '⏸') : B('stop', '⏹')}${B('ff', '⏩')}</div>`;
+      const apps = Object.keys(APPS).filter(a => k.has(a));
+      if (apps.length) h += `<div class="rrow apps">${apps.map(a => B(a, APPS[a])).join('')}</div>`;
+      if (k.has('n1')) h += `<details class="rnum"><summary class="btn">🔢 Zahlen</summary><div class="grid g3">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => B('n' + n, n)).join('')}<span></span>${B('n0', 0)}<span></span></div></details>`;
+      if (['red', 'green', 'yellow', 'blue'].some(x => k.has(x))) h += `<div class="rrow colors">${B('red', '', 'cr')}${B('green', '', 'cg')}${B('yellow', '', 'cy')}${B('blue', '', 'cb')}</div>`;
+    }
+    if (d.kind === 'ir') {
+      h += `<h2>${tvLike ? 'Alle Tasten' : 'Tasten'}</h2><div class="grid g3 rall">${d.codes.map(([n], i) => `<button class="tile rk" data-raw="${i}">${escH(label(n))}</button>`).join('')}</div>`;
+    }
+    h += `<div class="rrow foot"><button class="btn" data-ren>✏️ Umbenennen</button><button class="btn" data-del>🗑 Entfernen</button></div>`;
+    body.innerHTML = h;
+    body.querySelectorAll('[data-k]').forEach(b => {
+      let rep;
+      const go = () => press(d, b.dataset.k);
+      b.onclick = go;
+      if (/^(vol_|ch_|up|down|left|right)/.test(b.dataset.k)) {   // gedrückt halten = wiederholen
+        b.onpointerdown = () => { rep = setTimeout(function r() { go(); rep = setTimeout(r, 180); }, 500); };
+        b.onpointerup = b.onpointerleave = b.onpointercancel = () => clearTimeout(rep);
+      }
+    });
+    body.querySelectorAll('[data-raw]').forEach(b => b.onclick = () => { try { IR.send(d.codes[+b.dataset.raw][1]); } catch (e) { say(e.message, true); } });
+    footer(d, body);
+  }
+  function footer(d, body) {
+    body.querySelector('[data-ren]').onclick = async () => { const n = await ask('Name', d.name); if (n) { d.name = n; save(d); $h('#rcName').textContent = n; render(); } };
+    body.querySelector('[data-del]').onclick = async () => { if (await confirmBox(`„${d.name}“ entfernen?`, 'Entfernen')) { remove(d.id); close(); render(); } };
+  }
+  function close() { $h('#rcOv').classList.add('hidden'); if (curDev && conns[curDev.id] && conns[curDev.id].onstate) conns[curDev.id].onstate = null; curDev = null; }
+
+  async function robotUi(d, body) {
+    body.innerHTML = `<div class="robot"><div class="rbig">🤖</div><div id="rbSt" class="mut">Verbinde…</div></div>
+      <div class="grid g2"><button class="tile" data-c="start">▶<span>Saugen starten</span></button><button class="tile" data-c="pause">⏸<span>Pause</span></button>
+      <button class="tile" data-c="resume">⏯<span>Weiter</span></button><button class="tile" data-c="dock">🏠<span>Zur Station</span></button>
+      <button class="tile" data-c="stop">⏹<span>Stopp</span></button><button class="tile" data-c="find">🔔<span>Finden (piept)</span></button></div>
+      <p class="hint">Hinweis: Der Roboter erlaubt nur eine Verbindung im WLAN gleichzeitig.</p>
+      <div class="rrow foot"><button class="btn" data-ren>✏️ Umbenennen</button><button class="btn" data-del>🗑 Entfernen</button></div>`;
+    footer(d, body);
+    body.querySelectorAll('[data-c]').forEach(b => b.onclick = async () => { try { await drivers.roomba.cmd(d, b.dataset.c); say('Gesendet ✓'); } catch (e) { say(e.message, true); } });
+    try {
+      const c = await drivers.roomba.conn(d); save(d);
+      const upd = st => { const el = $h('#rbSt'); if (el) el.textContent = drivers.roomba.status(st) || 'verbunden'; };
+      c.onstate = upd; upd(c.state); idle(d, c);
+    } catch (e) { const el = $h('#rbSt'); if (el) el.textContent = '⚠ ' + e.message; }
+  }
+
+  async function lightsUi(d, body) {
+    const drv = drivers[d.kind];
+    body.innerHTML = '<p class="hint">Lade…</p>';
+    let l;
+    try { l = await drv.list(d); } catch (e) { body.innerHTML = `<p class="hint">⚠ ${escH(e.message)}</p><div class="rrow foot"><button class="btn" data-ren>✏️ Umbenennen</button><button class="btn" data-del>🗑 Entfernen</button></div>`; footer(d, body); return; }
+    const all = d.kind === 'hue' && l.length > 1 ? `<div class="row2"><button class="btn" data-all="1">💡 Alle an</button><button class="btn" data-all="0">🌙 Alle aus</button></div>` : '';
+    body.innerHTML = all + '<div class="tgl-list">' + l.map(x => `<div class="tgl" data-id="${escH(x.id)}"><span class="ti">💡</span><div class="tx"><div class="t1">${escH(x.name)}</div>
+      ${x.bri != null ? `<input type="range" min="1" max="100" value="${x.bri}" data-bri>` : ''}</div><label class="sw"><input type="checkbox" ${x.on ? 'checked' : ''} data-on><i></i></label></div>`).join('') + '</div>' +
+      `<div class="rrow foot"><button class="btn" data-ren>✏️ Umbenennen</button><button class="btn" data-del>🗑 Entfernen</button></div>`;
+    footer(d, body);
+    body.querySelectorAll('[data-all]').forEach(b => b.onclick = async () => { await drv.set(d, 'all', { on: b.dataset.all === '1' }).catch(e => say(e.message, true)); lightsUi(d, body); });
+    body.querySelectorAll('.tgl').forEach(r => {
+      const id = r.dataset.id;
+      r.querySelector('[data-on]').onchange = e => drv.set(d, id, { on: e.target.checked }).catch(er => say(er.message, true));
+      const s = r.querySelector('[data-bri]'); if (s) s.onchange = () => { drv.set(d, id, { bri: +s.value }).catch(er => say(er.message, true)); r.querySelector('[data-on]').checked = true; };
+    });
+  }
+
+  /* ---------- Gerät hinzufügen ---------- */
+  function addMenu() {
+    const ir = irInfo();
+    menu('Gerät hinzufügen', [
+      { label: '🔎 Im WLAN suchen <small class="mut">(Smart-TV, Roboter, Licht)</small>', fn: scan },
+      { label: '📡 Per Infrarot <small class="mut">' + (ir.has ? '(jedes Gerät mit Fernbedienung)' : '(dein Handy hat keinen IR-Sender)') + '</small>', fn: irWizard },
+      { label: '⌨️ Per IP-Adresse', fn: manual },
+    ]);
+  }
+
+  // Suche im Heimnetz: SSDP, mDNS und Roomba-Suche gleichzeitig
+  async function discover(onFound) {
+    const seen = new Set();
+    const hit = (kind, host, name, extra = {}) => { const k = kind + host; if (seen.has(k) || store.list.some(d => d.kind === kind && d.host === host)) return; seen.add(k); onFound(Object.assign({ kind, host, name }, extra)); };
+    const ssdp = st => udp('239.255.255.250', 1900, `M-SEARCH * HTTP/1.1\r\nHOST: 239.255.255.250:1900\r\nMAN: "ssdp:discover"\r\nMX: 2\r\nST: ${st}\r\n\r\n`, 3000)
+      .then(rs => rs.map(r => ({ from: r.from, text: unutf8(b64d(r.data)) })));
+    const jobs = [
+      ssdp('urn:samsung.com:device:RemoteControlReceiver:1').then(rs => Promise.all(rs.map(async r => {
+        const i = await drivers.samsung.info(r.from).catch(() => null);
+        hit('samsung', r.from, i && i.device ? i.device.name : 'Samsung TV', { model: i && i.device && i.device.modelName });
+      }))),
+      ssdp('urn:lge-com:service:webos-second-screen:1').then(rs => rs.forEach(r => hit('lg', r.from, 'LG TV'))),
+      ssdp('roku:ecp').then(rs => rs.forEach(r => hit('roku', r.from, 'Roku'))),
+      mdns('_androidtvremote2._tcp').then(rs => rs.forEach(r => hit('atv', r.host, r.name || 'Android TV'))),
+      mdns('_hue._tcp').then(rs => rs.forEach(r => hit('hue', r.host, 'Hue Bridge'))),
+      mdns('_shelly._tcp').then(rs => rs.forEach(r => hit('shelly', r.host, r.name))),
+      mdns('_wled._tcp').then(rs => rs.forEach(r => hit('wled', r.host, r.name))),
+      udp('255.255.255.255', 5678, 'irobotmcs', 3000).then(rs => rs.forEach(r => {
+        try { const j = JSON.parse(unutf8(b64d(r.data))); if (/^(Roomba|iRobot)-/.test(j.hostname || '')) hit('roomba', j.ip || r.from, j.robotname || 'Roomba', { blid: j.hostname.split('-')[1], model: j.sku }); } catch {}
+      })),
+    ];
+    await Promise.all(jobs.map(j => j.catch(e => console.warn(e))));
+  }
+
+  async function scan() {
+    if (!N) return say('Die Suche geht nur in der PC-Remote-App auf dem Handy.', true);
+    const found = [];
+    sheet(`<h3>🔎 Suche im WLAN…</h3><div id="scList" class="list"></div><p class="hint" id="scHint">Fernseher sollten eingeschaltet sein.</p><button class="btn" data-x>Schließen</button>`, box => {
+      box.querySelector('[data-x]').onclick = closeSheet;
+    });
+    const draw = () => {
+      const el = $h('#scList'); if (!el) return;
+      el.innerHTML = found.map((f, i) => `<div class="item"><span class="ic">${ICON[f.kind]}</span><div class="tx"><div class="t1">${escH(f.name)}</div><div class="t2">${escH(drivers[f.kind].title)} · ${escH(f.host)}</div></div><div class="acts"><button data-i="${i}">Hinzufügen</button></div></div>`).join('');
+      el.querySelectorAll('[data-i]').forEach(b => b.onclick = () => adopt(found[+b.dataset.i]));
+    };
+    await discover(f => { found.push(f); draw(); });
+    const h = $h('#scHint'); if (!h) return;
+    h.textContent = found.length ? 'Fertig. Nicht dabei? „Per IP-Adresse“ oder „Per Infrarot“ probieren.' : 'Nichts gefunden. Ist das Handy im selben WLAN? Sonst „Per Infrarot“ oder „Per IP-Adresse“ probieren.';
+    const t = document.querySelector('#sheetBox h3'); if (t) t.textContent = '🔎 Gefundene Geräte';
+  }
+
+  function manual() {
+    const kinds = ['samsung', 'lg', 'atv', 'roku', 'roomba', 'hue', 'shelly', 'tasmota', 'wled'];
+    sheet(`<h3>⌨️ Per IP-Adresse</h3><select id="mKind">${kinds.map(k => `<option value="${k}">${ICON[k]} ${drivers[k].title}</option>`).join('')}</select>
+      <input id="mHost" placeholder="IP-Adresse, z. B. 192.168.178.40" inputmode="decimal">
+      <p class="hint">Die IP-Adresse steht meist in den Netzwerk-Einstellungen des Geräts oder in deinem Router.</p>
+      <div class="row"><button class="btn" data-x>Abbrechen</button><button class="btn primary" id="mOk" style="flex:1">Weiter</button></div>`, box => {
+      box.querySelector('[data-x]').onclick = closeSheet;
+      box.querySelector('#mOk').onclick = async () => {
+        const kind = box.querySelector('#mKind').value, host = box.querySelector('#mHost').value.trim();
+        if (!/^[\w.\-:]+$/.test(host)) return say('Bitte eine gültige IP-Adresse eingeben', true);
+        let extra = {};
+        if (kind === 'roomba') {
+          const rs = await udp(host, 5678, 'irobotmcs', 2500).catch(() => []);
+          try { const j = JSON.parse(unutf8(b64d(rs[0].data))); extra = { blid: j.hostname.split('-')[1], name: j.robotname }; } catch { return say('Kein Roomba unter dieser Adresse gefunden', true); }
+        }
+        adopt(Object.assign({ kind, host, name: extra.name || drivers[kind].title }, extra));
+      };
+    });
+  }
+
+  // Gefundenes Gerät koppeln (je nach Hersteller) und speichern
+  async function adopt(f) {
+    const d = Object.assign({ id: newId() }, f);
+    const wait = (title, text) => sheet(`<h3>${title}</h3><p class="hint" style="font-size:15px;color:var(--txt)">${text}</p><div class="spin"></div><button class="btn" data-x>Abbrechen</button>`, box => box.querySelector('[data-x]').onclick = closeSheet);
+    try {
+      if (d.kind === 'samsung') { wait('📺 Mit Samsung koppeln', 'Am Fernseher erscheint gleich eine Meldung.<br><b>Bitte „Zulassen“ wählen.</b>'); await drivers.samsung.pair(d); }
+      else if (d.kind === 'lg') { wait('📺 Mit LG koppeln', 'Am Fernseher erscheint gleich eine Meldung.<br><b>Bitte „Annehmen“ wählen.</b>'); await drivers.lg.pair(d); }
+      else if (d.kind === 'atv') {
+        wait('📺 Mit Android/Google TV koppeln', 'Verbinde…');
+        const st = await drivers.atv.pairStart(d);
+        for (let tries = 0; ; tries++) {
+          const code = await ask('Code vom Fernseher eingeben (6 Zeichen)', '', 'z. B. 4A1F2C');
+          if (code == null) { st.s.close(); return; }
+          try { await drivers.atv.pairFinish(d, st, code); break; } catch (e) { say(e.message, true); if (tries > 3 || !/Code/.test(e.message)) throw e; }
+        }
+      }
+      else if (d.kind === 'roomba') {
+        const go = await confirmBox('🤖 Roboter koppeln\n\nHalte am Roboter die Taste „Home“ (Haus-Symbol) ca. 2 Sekunden gedrückt, bis er einen Ton macht. Dann sofort „Weiter“ tippen.', 'Weiter', false);
+        if (!go) return;
+        wait('🤖 Roboter koppeln', 'Hole das Passwort vom Roboter…');
+        d.pass = await drivers.roomba.password(d.host);
+        await drivers.roomba.conn(d);
+      }
+      else if (d.kind === 'hue') { wait('💡 Hue Bridge koppeln', '<b>Drücke jetzt den runden Knopf oben auf der Hue Bridge.</b><br>Ich warte 30 Sekunden.'); await drivers.hue.pair(d); }
+      else if (drivers[d.kind].pair) { wait('Verbinde…', drivers[d.kind].title); await drivers[d.kind].pair(d); }
+      else if (d.kind === 'roku') await drivers.roku.pair(d);
+    } catch (e) { closeSheet(); return say(e.message, true); }
+    closeSheet();
+    save(d); render(); say('„' + d.name + '“ hinzugefügt ✓'); open(d.id);
+  }
+
+  /* ---------- Infrarot-Assistent (wie bei Honor AI Space: Typ → Marke → testen) ---------- */
+  async function irWizard() {
+    if (!irInfo().has && N) return say('Dein Handy hat keinen Infrarot-Sender.', true);
+    let idx; try { idx = await IR.index(); } catch { return say('Infrarot-Datenbank fehlt', true); }
+    sheet(`<h3>📡 Was möchtest du steuern?</h3><div class="grid g3">${idx.cats.map(c => `<button class="tile" data-c="${c.id}">${ICON[c.id] || '📦'}<span>${escH(c.name)}</span></button>`).join('')}</div><button class="btn" data-x>Abbrechen</button>`, box => {
+      box.querySelector('[data-x]').onclick = closeSheet;
+      box.querySelectorAll('[data-c]').forEach(b => b.onclick = () => pickBrand(b.dataset.c, idx.cats.find(c => c.id === b.dataset.c).name));
+    });
+  }
+  async function pickBrand(cat, catName) {
+    let db; try { db = await IR.load(cat); } catch (e) { return say(e.message, true); }
+    const brands = Object.keys(db);
+    const top = ['Samsung', 'LG', 'Sony', 'Philips', 'Panasonic', 'Hisense', 'TCL', 'Xiaomi', 'Grundig', 'Telefunken', 'Toshiba', 'Sharp', 'Medion', 'Thomson', 'Loewe', 'Bose', 'Yamaha', 'Denon', 'Microsoft', 'Dyson', 'Daikin', 'Mitsubishi', 'De Longhi', 'Rowenta', 'Xiaomi'].filter(b => db[b]);
+    sheet(`<h3>${ICON[cat] || ''} ${escH(catName)}: Marke wählen</h3><input id="bSearch" placeholder="Marke suchen…"><div id="bList" class="list"></div><button class="btn" data-x>Abbrechen</button>`, box => {
+      box.querySelector('[data-x]').onclick = closeSheet;
+      const draw = q => {
+        q = q.trim().toLowerCase();
+        const l = q ? brands.filter(b => b.toLowerCase().includes(q)) : [...new Set([...top, ...brands])];
+        box.querySelector('#bList').innerHTML = l.slice(0, 200).map(b => `<button class="btn" data-b="${escH(b)}">${escH(b)} <small class="mut">(${db[b].length})</small></button>`).join('') || '<p class="hint">Nicht gefunden – probiere „Sonstige“ oder eine ähnliche Marke.</p>';
+        box.querySelectorAll('[data-b]').forEach(x => x.onclick = () => testFlow(cat, x.dataset.b, db[x.dataset.b]));
+      };
+      box.querySelector('#bSearch').oninput = e => draw(e.target.value);
+      draw('');
+    });
+  }
+  // nacheinander Fernbedienungen ausprobieren, bis das Gerät reagiert
+  function testFlow(cat, brand, remotes) {
+    const testKey = r => {
+      for (const k of ['power', 'power_on', 'vol_up', 'mute', 'ok']) { const h = r.codes.find(([n]) => canon(n) === k); if (h) return h; }
+      return r.codes[0];
+    };
+    // Fernbedienungen mit gleichem Testsignal nur einmal testen (die mit den meisten Tasten gewinnt)
+    const seenCode = new Set();
+    const cands = remotes.map(([model, codes]) => ({ model, codes })).filter(r => r.codes.length)
+      .sort((a, b) => b.codes.length - a.codes.length)
+      .filter(r => { const c = testKey(r)[1]; if (seenCode.has(c)) return false; seenCode.add(c); return true; });
+    let i = 0;
+    const KN = { power: 'Ein/Aus', power_on: 'Ein', vol_up: 'Lauter', mute: 'Stumm', ok: 'OK' };
+    const tLabel = n => KN[canon(n)] || label(n);
+    const step = () => {
+      const r = cands[i]; const [tn] = testKey(r);
+      sheet(`<h3>📡 ${escH(brand)} – Test ${i + 1} von ${cands.length}</h3>
+        <p class="hint" style="font-size:15px;color:var(--txt)">Richte das Handy (Oberkante) auf das Gerät und tippe auf die Taste:</p>
+        <button class="btn primary big" id="tSend">${canon(tn) === 'power' ? '⏻' : '📡'} ${escH(tLabel(tn))} senden</button>
+        <p class="hint">Hat das Gerät reagiert?</p>
+        <div class="row"><button class="btn" id="tNo" style="flex:1">✗ Nein, nächste</button><button class="btn primary" id="tYes" style="flex:1">✓ Ja</button></div>
+        <p class="hint mut">Modell: ${escH(r.model)}</p><button class="btn" data-x>Abbrechen</button>`, box => {
+        box.querySelector('[data-x]').onclick = closeSheet;
+        box.querySelector('#tSend').onclick = () => { try { IR.send(testKey(r)[1]); } catch (e) { say(e.message, true); } };
+        box.querySelector('#tNo').onclick = () => { if (++i >= cands.length) { closeSheet(); say('Keine passende Fernbedienung gefunden – andere Marke probieren?', true); } else step(); };
+        box.querySelector('#tYes').onclick = async () => {
+          const name = await ask('Wie soll das Gerät heißen?', (DEFNAME[cat] || 'Gerät') + ' ' + brand);
+          if (name == null) return;
+          const d = { id: newId(), kind: 'ir', cat, brand, model: r.model, name: name || brand, codes: r.codes };
+          save(d); render(); say('„' + d.name + '“ hinzugefügt ✓'); open(d.id);
+        };
+      });
+    };
+    if (!cands.length) return say('Keine Codes für diese Marke', true);
+    step();
+  }
+  const DEFNAME = { tv: 'Fernseher', projector: 'Beamer', soundbar: 'Soundbar', receiver: 'Receiver', speaker: 'Lautsprecher', streaming: 'Streaming-Box', settop: 'Receiver',
+    bluray: 'Blu-ray', console: 'Konsole', monitor: 'Monitor', ac: 'Klimaanlage', fan: 'Ventilator', purifier: 'Luftreiniger', heater: 'Heizlüfter', humidifier: 'Luftbefeuchter',
+    light: 'Licht', fireplace: 'Kamin', vacuum: 'Saugroboter', audio: 'Stereoanlage' };
+
+  /* ---------- Start ---------- */
+  function init() {
+    const add = $h('#homeAdd'); if (!add) return;
+    add.onclick = addMenu;
+    $h('#rcBack').onclick = close;
+    document.addEventListener('visibilitychange', () => { if (document.hidden) Object.keys(conns).forEach(dropConn); });
+    render();
+  }
+
+  return { init, render, open, close, isOpen: () => !$h('#rcOv').classList.contains('hidden'), press, list: () => store.list, _t: { IR, canon, PB, drivers, discover, adopt, Sock, wsOpen } };
+})();

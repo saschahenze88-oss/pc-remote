@@ -16,7 +16,7 @@ const store = {
   set cur(v) { localStorage.cur = v; backupState(); },
 };
 function backupState() {
-  try { if (window.Native && window.Native.saveState) window.Native.saveState(JSON.stringify({ devices: localStorage.devices || '[]', cur: localStorage.cur || '', apps: localStorage.hist || '[]' })); } catch {}
+  try { if (window.Native && window.Native.saveState) window.Native.saveState(JSON.stringify({ devices: localStorage.devices || '[]', cur: localStorage.cur || '', apps: localStorage.hist || '[]', home: localStorage.home || '[]' })); } catch {}
 }
 // Geräte aus der App-Sicherung zurückholen, falls der Browser-Speicher leer ist
 (() => {
@@ -25,6 +25,7 @@ function backupState() {
     const st = JSON.parse(window.Native.loadState() || '{}');
     const have = JSON.parse(localStorage.devices || '[]');
     if (!have.length && st.devices && JSON.parse(st.devices).length) { localStorage.devices = st.devices; localStorage.cur = st.cur || ''; }
+    if (!JSON.parse(localStorage.home || '[]').length && st.home && JSON.parse(st.home).length) localStorage.home = st.home;
     else if (have.length) backupState();
   } catch {}
 })();
@@ -191,6 +192,7 @@ function show(v) {
   if (v === 'system') { loadSys(); loadProcs(); }
   Act.toggle(v === 'activity');
   if (v === 'devices') renderDevices();
+  if (v === 'home') Home.render(); else Home.close();
   localStorage.view = v;
 }
 $$('#tabs button').forEach(b => b.onclick = () => show(b.dataset.v));
@@ -200,7 +202,7 @@ $('#devBtn').onclick = () => {
   if (!l.length) return show('devices');
   menu('Gerät wählen', l.map(d => ({ label: `${status[d.id]?.online ? '🟢' : '⚪'} ${esc(d.name)}`, fn: () => selectDev(d.id) })).concat([{ label: '⚙ Geräte verwalten', fn: () => show('devices') }]));
 };
-function selectDev(id) { Cam.stop(); store.cur = id; Files.path = ''; updateHeader(); Screen.stop(); show(view === 'devices' ? 'screen' : view); }
+function selectDev(id) { Cam.stop(); store.cur = id; Files.path = ''; updateHeader(); Screen.stop(); show(['devices', 'home'].includes(view) ? 'screen' : view); }
 function updateHeader() {
   const d = cur();
   $('#devName').textContent = d ? d.name : 'Kein Gerät';
@@ -1311,7 +1313,8 @@ function refreshAll() { pingAll().then(() => show(view)); }
   }
   if (NATIVE) { const link = NATIVE.pendingLink(); if (link) handlePairLink(link); }
   updateHeader();
-  const start = devs().length ? (localStorage.view && localStorage.view !== 'screen' ? localStorage.view : 'devices') : 'devices';
+  Home.init();
+  const start = localStorage.view && localStorage.view !== 'screen' && (devs().length || localStorage.view === 'home') ? localStorage.view : (devs().length ? 'devices' : 'home');
   show(start);
   if (NATIVE) NATIVE.uiOk();
   applyNotify();
@@ -1324,6 +1327,8 @@ function refreshAll() { pingAll().then(() => show(view)); }
   setInterval(() => { if (!document.hidden && view === 'devices') pingAll(); }, 15000);
   if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
+// Zurück-Taste des Handys (von der App aufgerufen)
+window.appBack = () => { if (Home.isOpen()) { Home.close(); return true; } return false; };
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { Screen.stop(); Cam.stop(); QR.close(); } else if (view === 'screen') Screen.start();
 });

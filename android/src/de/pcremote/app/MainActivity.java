@@ -330,11 +330,19 @@ public class MainActivity extends Activity {
         web.evaluateJavascript("(function(){var s=document.getElementById('sheet');if(s&&!s.classList.contains('hidden')){closeSheet();return 1}" +
                 "var v=document.getElementById('voiceOv');if(v&&!v.classList.contains('hidden')){Voice.close();return 1}" +
                 "var q=document.getElementById('qrOv');if(q&&!q.classList.contains('hidden')){QR.close();return 1}" +
+                "if(window.appBack&&window.appBack())return 1;" +
                 "if(document.body.classList.contains('fs')){document.getElementById('fsBtn').click();return 1}return 0})()", new ValueCallback<String>() {
             public void onReceiveValue(String v) {
                 if (!"1".equals(v)) moveTaskToBack(true);
             }
         });
+    }
+
+    HomeNet homeNet;
+
+    synchronized HomeNet home() {
+        if (homeNet == null) homeNet = new HomeNet(this);
+        return homeNet;
     }
 
     void js(final String code) {
@@ -690,6 +698,36 @@ public class MainActivity extends Activity {
                 }
             });
         }
+
+        // ---- Zuhause: direkte Steuerung von Geraeten im Heimnetz + Infrarot (Logik in home.js)
+        @JavascriptInterface
+        public void sockOpen(String id, String host, int port, String mode) { home().open(id, host, port, mode); }
+
+        @JavascriptInterface
+        public void sockWrite(String id, String b64) { home().write(id, b64); }
+
+        @JavascriptInterface
+        public void sockClose(String id) { home().close(id); }
+
+        @JavascriptInterface
+        public void http(String id, String method, String url, String headers, String body, int timeout) {
+            home().http(id, method, url, headers, body, timeout);
+        }
+
+        @JavascriptInterface
+        public void udp(String id, String host, int port, String b64, int waitMs) { home().udp(id, host, port, b64, waitMs); }
+
+        @JavascriptInterface
+        public void mdns(String id, String type, int waitMs) { home().mdns(id, type, waitMs); }
+
+        @JavascriptInterface
+        public String irInfo() { return home().irInfo(); }
+
+        @JavascriptInterface
+        public String irSend(int freq, String pattern) { return home().irSend(freq, pattern); }
+
+        @JavascriptInterface
+        public String clientCert() { return home().clientCertInfo(); }
 
         @JavascriptInterface
         public void stopListening() {

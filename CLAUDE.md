@@ -19,6 +19,10 @@ Nutzer: spricht Deutsch, kein Entwickler. Antworten einfach und auf Deutsch halt
 - Alte Installationen in `%LOCALAPPDATA%\PCRemote` ziehen nach dem Update automatisch um (`maybe_migrate` → `install.ps1 -Migrate`, als SYSTEM-Aufgabe, mit Rückfall).
 - Update-Notbremse: `handoff()` startet die neue Version und wartet auf `update_ok`; sonst `_backup` zurück + `bad_version`.
 
+## Zuhause (ab 2.4)
+- `server/web/home.js`: Smart-Home direkt vom Handy (Treiber Samsung/LG/Android TV/Roku/Roomba/Hue/Shelly/Tasmota/WLED + Infrarot). Native Bausteine in `android/.../HomeNet.java` (Sockets, HTTP, UDP, mDNS, IR, Client-Zertifikat) – nur Ziele im eigenen Netz.
+- IR-Datenbank `server/web/ir/*.json` wird mit `tools/ir_build.py` aus Flipper-IRDB (CC0) erzeugt.
+
 ## Wichtig
 - Beim lokalen Testen `server.py` NIE ohne `--data <Testordner>` aus dem Repo starten. Ohne VERSION-Datei (0.0.0) ist Auto-Update aus – sonst überschreibt der Server das Repo mit dem letzten Release.
 - Signaturschlüssel liegen ausschließlich als GitHub-Secrets vor (`ANDROID_KEYSTORE_B64`, `KEYSTORE_PASS`, `UPDATE_SIGNING_KEY`). Nie ins Repo schreiben.

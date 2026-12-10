@@ -19,9 +19,18 @@
 </header>
 
 <main>
+  <!-- ZUHAUSE -->
+  <section id="v-home" class="view">
+    <h2>Zuhause</h2>
+    <div id="homeList" class="hgrid"></div>
+    <button class="btn wide primary" id="homeAdd">+ Gerät hinzufügen</button>
+    <p class="hint" id="homeHint"></p>
+    <p class="hint small">Steuert Fernseher (Samsung, LG, Android/Google TV, Roku), Saugroboter (iRobot), Licht &amp; Steckdosen (Hue, Shelly, Tasmota, WLED) direkt im WLAN – und alles mit Fernbedienung über Infrarot. Infrarot-Codes: Flipper-IRDB (CC0).</p>
+  </section>
+
   <!-- GERÄTE -->
   <section id="v-devices" class="view">
-    <h2>Meine Geräte</h2>
+    <h2>Meine PCs &amp; Laptops</h2>
     <div id="devList"></div>
     <button class="btn wide primary" id="addDevBtn">+ Gerät hinzufügen</button>
     <div class="row2">
@@ -169,8 +178,15 @@
   <button class="btn" id="qrClose">Abbrechen</button>
 </div>
 
+<div id="rcOv" class="hidden">
+  <div class="rchead"><button class="icon" id="rcBack" title="Zurück"><svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button>
+    <div class="rct"><b id="rcName"></b><small id="rcState" class="mut"></small></div></div>
+  <div id="rcBody"></div>
+</div>
+
 <nav id="tabs">
-  <button data-v="devices"><svg viewBox="0 0 24 24"><path d="M4 6h16v10H4zm-2 12h20v2H2zM6 8v6h12V8z"/></svg>Geräte</button>
+  <button data-v="home"><svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg>Zuhause</button>
+  <button data-v="devices"><svg viewBox="0 0 24 24"><path d="M4 6h16v10H4zm-2 12h20v2H2zM6 8v6h12V8z"/></svg>PCs</button>
   <button data-v="activity"><svg viewBox="0 0 24 24"><path d="M12 5C7 5 2.7 8.1 1 12c1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>Aktivität</button>
   <button data-v="screen"><svg viewBox="0 0 24 24"><path d="M21 3H3a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h7v2H8v2h8v-2h-2v-2h7a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 13H3V5h18z"/></svg>Bildschirm</button>
   <button data-v="control"><svg viewBox="0 0 24 24"><path d="M13 3h-2v10h2zm4.8 2.2-1.4 1.4A6.9 6.9 0 0 1 19 12a7 7 0 1 1-11.4-5.4L6.2 5.2A9 9 0 1 0 21 12a9 9 0 0 0-3.2-6.8z"/></svg>Schalter</button>
@@ -183,6 +199,7 @@
 <div id="toast"></div>
 <div id="voiceOv" class="hidden"><div class="vbox"><div class="pulse">🎤</div><div id="voiceTxt">Ich höre zu…</div>
   <input id="voiceIn" placeholder="…oder hier tippen / Tastatur-Mikrofon nutzen"><div class="row"><button class="btn" id="voiceNo" style="flex:1">Abbrechen</button><button class="btn primary" id="voiceOk" style="flex:1">Ausführen</button></div></div></div>
+<script src="home.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

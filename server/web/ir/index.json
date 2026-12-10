@@ -1,0 +1,119 @@
+{
+"source": "Flipper-IRDB (CC0)",
+"cats": [
+{
+"id": "tv",
+"name": "Fernseher",
+"brands": 122,
+"remotes": 406
+},
+{
+"id": "light",
+"name": "Licht / LED",
+"brands": 121,
+"remotes": 177
+},
+{
+"id": "ac",
+"name": "Klimaanlage",
+"brands": 103,
+"remotes": 169
+},
+{
+"id": "fan",
+"name": "Ventilator",
+"brands": 97,
+"remotes": 162
+},
+{
+"id": "projector",
+"name": "Beamer",
+"brands": 59,
+"remotes": 132
+},
+{
+"id": "soundbar",
+"name": "Soundbar",
+"brands": 48,
+"remotes": 114
+},
+{
+"id": "receiver",
+"name": "AV-Receiver / Verstärker",
+"brands": 40,
+"remotes": 108
+},
+{
+"id": "bluray",
+"name": "Blu-ray / DVD",
+"brands": 26,
+"remotes": 86
+},
+{
+"id": "speaker",
+"name": "Lautsprecher",
+"brands": 39,
+"remotes": 78
+},
+{
+"id": "settop",
+"name": "Sat-/Kabel-Receiver",
+"brands": 52,
+"remotes": 66
+},
+{
+"id": "streaming",
+"name": "Streaming-Box",
+"brands": 21,
+"remotes": 37
+},
+{
+"id": "audio",
+"name": "Stereoanlage / CD",
+"brands": 20,
+"remotes": 37
+},
+{
+"id": "heater",
+"name": "Heizlüfter",
+"brands": 28,
+"remotes": 36
+},
+{
+"id": "vacuum",
+"name": "Saugroboter",
+"brands": 13,
+"remotes": 21
+},
+{
+"id": "purifier",
+"name": "Luftreiniger",
+"brands": 10,
+"remotes": 20
+},
+{
+"id": "fireplace",
+"name": "Kamin",
+"brands": 15,
+"remotes": 18
+},
+{
+"id": "humidifier",
+"name": "Luftbefeuchter",
+"brands": 9,
+"remotes": 14
+},
+{
+"id": "monitor",
+"name": "Monitor",
+"brands": 7,
+"remotes": 11
+},
+{
+"id": "console",
+"name": "Spielkonsole",
+"brands": 4,
+"remotes": 8
+}
+]
+}
