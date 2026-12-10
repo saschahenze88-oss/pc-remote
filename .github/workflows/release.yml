@@ -1,0 +1,68 @@
+name: Release bauen
+
+# Bei jeder Aenderung an "main" mit neuer Nummer in VERSION: App + PC-Paket bauen,
+# signieren und als Release veroeffentlichen. PCs und App holen es sich dann selbst.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version lesen
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="$(tr -d '[:space:]' < VERSION)"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          if gh release view "v$V" >/dev/null 2>&1; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "v$V gibt es schon - nichts zu tun"; fi
+
+      - uses: actions/setup-java@v4
+        if: steps.v.outputs.skip != 'true'
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: actions/setup-python@v5
+        if: steps.v.outputs.skip != 'true'
+        with:
+          python-version: '3.12'
+
+      - uses: actions/cache@v4
+        if: steps.v.outputs.skip != 'true'
+        with:
+          path: .tools
+          key: build-tools-v1
+
+      - name: Bauen und signieren
+        if: steps.v.outputs.skip != 'true'
+        env:
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+        run: |
+          pip install -q cryptography
+          echo "$ANDROID_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.p12"
+          KEYSTORE_FILE="$RUNNER_TEMP/release.p12" bash tools/build.sh
+          rm -f "$RUNNER_TEMP/release.p12"
+
+      - name: Veroeffentlichen
+        if: steps.v.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="${{ steps.v.outputs.version }}"
+          gh release create "v$V" dist/PCRemote.apk dist/pcremote-server.zip dist/PCRemote-Installation.zip dist/manifest.json dist/manifest.sig \
+            --title "PC Remote $V" --notes-file NOTES.md --latest

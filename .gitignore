@@ -1,0 +1,9 @@
+.tools/
+.build/
+dist/
+*.p12
+*.jks
+*.pem
+config.json
+server.log
+__pycache__/

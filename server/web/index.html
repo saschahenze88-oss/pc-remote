@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<meta name="mobile-web-app-capable" content="yes">
+<title>PC Remote</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <button id="devBtn" class="devbtn"><span class="dot" id="devDot"></span><span id="devName">Kein Gerät</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></button>
+  <button class="icon mic" id="micBtn" title="Sprachbefehl"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/></svg></button>
+  <button class="icon" id="refreshBtn" title="Aktualisieren"><svg viewBox="0 0 24 24"><path d="M17.6 6.4A8 8 0 1 0 19.7 14h-2.1A6 6 0 1 1 12 6c1.7 0 3.1.7 4.2 1.8L13 11h7V4z"/></svg></button>
+</header>
+
+<main>
+  <!-- GERÄTE -->
+  <section id="v-devices" class="view">
+    <h2>Meine Geräte</h2>
+    <div id="devList"></div>
+    <button class="btn wide primary" id="addDevBtn">+ Gerät hinzufügen</button>
+    <button class="btn wide" id="updBtn">🔄 Updates <span id="updBadge"></span></button>
+    <p class="hint">🔒 Alle Verbindungen sind verschlüsselt und an das Zertifikat deines PCs gebunden. „Einschalten“ schickt ein Wake-on-LAN-Signal ins WLAN.</p>
+  </section>
+
+  <!-- AKTIVITÄT -->
+  <section id="v-activity" class="view">
+    <div class="now-card" id="nowCard">
+      <div class="now-top"><span class="pill" id="nowState">…</span><span class="mut" id="nowSince"></span></div>
+      <div class="now-app"><span id="nowIcon">🖥</span><div><div id="nowApp">Lade…</div><div id="nowTitle" class="mut"></div></div></div>
+      <img id="thumb" alt="Bildschirm" title="Tippen = Bildschirm steuern">
+    </div>
+    <h2>🌐 Browser</h2>
+    <div id="brList" class="list"></div>
+    <h2>Laufende Programme</h2>
+    <div id="appList" class="list"></div>
+    <h2>Verlauf <small>(letzte 24 Std., nur im Speicher des PCs)</small></h2>
+    <div id="histList" class="list"></div>
+  </section>
+
+  <!-- BILDSCHIRM -->
+  <section id="v-screen" class="view">
+    <div class="sbar">
+      <div class="seg" id="modeSeg"><button data-m="touch" class="on">Touch</button><button data-m="pad">Touchpad</button></div>
+      <button class="icon" id="kbBtn" title="Tastatur"><svg viewBox="0 0 24 24"><path d="M20 5H4a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zM11 8h2v2h-2zm0 3h2v2h-2zM8 8h2v2H8zm0 3h2v2H8zm-1 2H5v-2h2zm0-3H5V8h2zm9 7H8v-2h8zm0-4h-2v-2h2zm0-3h-2V8h2zm3 3h-2v-2h2zm0-3h-2V8h2z"/></svg></button>
+      <button class="icon" id="keysBtn" title="Sondertasten"><b>Fn</b></button>
+      <button class="icon" id="sOptBtn" title="Einstellungen"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7 7 0 0 0-1.7-1L15 3h-4l-.4 2.7a7 7 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1L11 21h4l.4-2.7c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
+      <button class="icon" id="fsBtn" title="Vollbild"><svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7zm-2-4h2V7h3V5H5zm12 7h-3v2h5v-5h-2zM14 5v2h3v3h2V5z"/></svg></button>
+    </div>
+    <div id="sOpts" class="panel hidden">
+      <label>Bildschirm <select id="monSel"></select></label>
+      <label>Qualität <select id="qualSel">
+        <option value="960,45,8">Sparsam</option>
+        <option value="1280,60,12" selected>Normal</option>
+        <option value="1920,75,15">Hoch</option>
+        <option value="2560,85,20">Maximal</option>
+      </select></label>
+      <label>Zoom <input type="range" id="zoomRange" min="1" max="4" step="0.1" value="1"></label>
+    </div>
+    <div id="stage"><canvas id="screen"></canvas><div id="cursor"></div><div id="sMsg">Verbinde…</div></div>
+    <div id="padBtns" class="keyrow hidden">
+      <button data-pad="left">Links</button><button data-pad="hold" id="holdBtn">Halten</button><button data-pad="right">Rechts</button>
+    </div>
+    <div id="keysPanel" class="keyrow wrap hidden"></div>
+    <textarea id="kbInput" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+  </section>
+
+  <!-- STEUERUNG -->
+  <section id="v-control" class="view">
+    <h2>Schalter <button class="mini" id="tgRefresh">↻</button><small id="tgAdmin"></small></h2>
+    <div id="toggles" class="tgl-list"><p class="hint">Lade…</p></div>
+    <h2>Lautstärke <b id="volVal" style="margin-left:auto;color:var(--txt)"></b></h2>
+    <input type="range" id="volRange" min="0" max="100" value="50" class="wide" style="margin-top:0">
+    <h2>Energie</h2>
+    <div class="grid g3" id="powerGrid"></div>
+    <h2>Lautstärke &amp; Medien</h2>
+    <div class="grid g3">
+      <button class="tile" data-keys="volumedown" data-times="5">🔉<span>Leiser</span></button>
+      <button class="tile" data-keys="volumemute">🔇<span>Stumm</span></button>
+      <button class="tile" data-keys="volumeup" data-times="5">🔊<span>Lauter</span></button>
+      <button class="tile" data-keys="prevtrack">⏮<span>Zurück</span></button>
+      <button class="tile" data-keys="playpause">⏯<span>Play/Pause</span></button>
+      <button class="tile" data-keys="nexttrack">⏭<span>Weiter</span></button>
+    </div>
+    <h2>Leistung &amp; Lüfter</h2>
+    <div class="grid g3" id="perfGrid">
+      <button class="tile" data-perf="leise">🤫<span>Leise<br>(Lüfter ruhig)</span></button>
+      <button class="tile" data-perf="kuehl">❄️<span>Kühl<br>(Turbo aus)</span></button>
+      <button class="tile" data-perf="max">🚀<span>Volle Leistung<br>(Lüfter frei)</span></button>
+    </div>
+    <label class="slab">Max. CPU-Leistung: <b id="perfVal">–</b>
+      <input type="range" id="perfRange" min="20" max="100" step="1" value="100"></label>
+    <div class="seg" id="coolSeg" style="margin-top:6px"><button data-c="1">Lüfter zuerst (kühler)</button><button data-c="0">Drosseln zuerst (leiser)</button></div>
+    <h2>Sprache</h2>
+    <div class="row"><button class="btn primary" id="voiceBig" style="flex:1">🎤 Sprachbefehl</button></div>
+    <p class="hint" style="margin:6px 4px">z. B. „Lauter“, „Öffne YouTube“, „Suche nach Wetter“, „Schreib Hallo“, „Sag Essen ist fertig“, „Laptop sperren“, „PC einschalten“, „Leise“</p>
+    <div class="row"><input id="sayIn" placeholder="Text, den der PC laut vorliest"><button class="btn" id="sayBtn">🔈 Vorlesen</button></div>
+    <h2>Helligkeit <small>(Laptop-Bildschirm)</small></h2>
+    <input type="range" id="brightRange" min="0" max="100" value="70" class="wide">
+    <h2>Programme &amp; Webseiten</h2>
+    <div class="grid g3" id="appGrid"></div>
+    <div class="row"><input id="openInput" placeholder="z. B. notepad, https://youtube.com, C:\Datei.pdf"><button class="btn" id="openBtn">Öffnen</button></div>
+    <h2>Offene Fenster <button class="mini" id="winRefresh">↻</button></h2>
+    <div id="winList" class="list"></div>
+    <h2>Zwischenablage</h2>
+    <textarea id="clipText" rows="3" placeholder="Text…"></textarea>
+    <div class="row"><button class="btn" id="clipGet">Vom PC holen</button><button class="btn" id="clipSet">An PC senden</button></div>
+  </section>
+
+  <!-- DATEIEN -->
+  <section id="v-files" class="view">
+    <div class="row fbar">
+      <button class="icon" id="fUp" title="Nach oben"><svg viewBox="0 0 24 24"><path d="M12 4l-7 7h4v8h6v-8h4z"/></svg></button>
+      <div id="fPath" class="fpath">Start</div>
+      <button class="icon" id="fMenu" title="Mehr"><svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></button>
+    </div>
+    <input id="fFilter" placeholder="Filtern…">
+    <div id="fList" class="list"></div>
+    <input type="file" id="upInput" multiple hidden>
+  </section>
+
+  <!-- KAMERA -->
+  <section id="v-camera" class="view">
+    <div class="row" style="margin-top:0"><select id="camSel"><option value="0">Kamera 1</option></select><button class="btn" id="camToggle">▶ Start</button></div>
+    <div id="camBox"><img id="camImg" alt=""><div id="camMsg">Webcam des PCs/Laptops ansehen – „Start“ tippen.<br><small>Die Kamera-Leuchte am Gerät geht dabei an.</small></div></div>
+    <div class="row"><button class="btn" id="camSnap" style="flex:1">📸 Foto aufs Handy</button><button class="btn" id="camFull">⛶</button></div>
+    <h2>Ton</h2>
+    <div class="tgl-list">
+      <div class="tgl"><span class="ti">🎧</span><div class="tx"><div class="t1">Mithören</div><div class="t2">Mikrofon des Geräts live auf dem Handy</div></div><label class="sw"><input type="checkbox" id="listenSw"><i></i></label></div>
+      <div class="tgl"><span class="ti">🗣</span><div class="tx"><div class="t1">Live sprechen</div><div class="t2">Deine Stimme aus den Lautsprechern</div></div><label class="sw"><input type="checkbox" id="talkSw"><i></i></label></div>
+    </div>
+    <button class="btn wide" id="voiceMsg">🎙 Sprachnachricht aufnehmen &amp; am Gerät abspielen</button>
+    <input type="file" id="voiceMsgIn" accept="audio/*" capture hidden>
+    <h2>Handy → PC</h2>
+    <button class="btn wide" id="phonePhoto">📷 Foto mit dem Handy machen &amp; an PC senden</button>
+    <p class="hint">Fotos landen am PC unter Bilder\PC Remote.</p>
+    <input type="file" id="photoIn" accept="image/*,video/*" capture="environment" hidden>
+  </section>
+
+  <!-- SYSTEM -->
+  <section id="v-system" class="view">
+    <div id="sysInfo" class="grid g2"></div>
+    <h2>Terminal <small>(PowerShell)</small></h2>
+    <pre id="termOut"></pre>
+    <div class="row"><input id="termIn" placeholder="Befehl, z. B. dir" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn" id="termRun">▶</button></div>
+    <h2>Prozesse <button class="mini" id="procRefresh">↻</button></h2>
+    <input id="procFilter" placeholder="Filtern…">
+    <div id="procList" class="list"></div>
+  </section>
+</main>
+
+<nav id="tabs">
+  <button data-v="devices"><svg viewBox="0 0 24 24"><path d="M4 6h16v10H4zm-2 12h20v2H2zM6 8v6h12V8z"/></svg>Geräte</button>
+  <button data-v="activity"><svg viewBox="0 0 24 24"><path d="M12 5C7 5 2.7 8.1 1 12c1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>Aktivität</button>
+  <button data-v="screen"><svg viewBox="0 0 24 24"><path d="M21 3H3a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h7v2H8v2h8v-2h-2v-2h7a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 13H3V5h18z"/></svg>Bildschirm</button>
+  <button data-v="control"><svg viewBox="0 0 24 24"><path d="M13 3h-2v10h2zm4.8 2.2-1.4 1.4A6.9 6.9 0 0 1 19 12a7 7 0 1 1-11.4-5.4L6.2 5.2A9 9 0 1 0 21 12a9 9 0 0 0-3.2-6.8z"/></svg>Schalter</button>
+  <button data-v="files"><svg viewBox="0 0 24 24"><path d="M10 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8z"/></svg>Dateien</button>
+  <button data-v="camera"><svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg>Kamera</button>
+  <button data-v="system"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 14H4V8h16zM6 10l4 3-4 3zm6 5h6v2h-6z"/></svg>System</button>
+</nav>
+
+<div id="sheet" class="sheet hidden"><div class="sheet-box" id="sheetBox"></div></div>
+<div id="toast"></div>
+<div id="voiceOv" class="hidden"><div class="vbox"><div class="pulse">🎤</div><div id="voiceTxt">Ich höre zu…</div>
+  <input id="voiceIn" placeholder="…oder hier tippen / Tastatur-Mikrofon nutzen"><div class="row"><button class="btn" id="voiceNo" style="flex:1">Abbrechen</button><button class="btn primary" id="voiceOk" style="flex:1">Ausführen</button></div></div></div>
+<script src="app.js"></script>
+</body>
+</html>

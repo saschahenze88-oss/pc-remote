@@ -1,0 +1,59 @@
+PC REMOTE - PC und Laptop sicher vom Handy steuern
+==================================================
+
+SCHRITT 1 - HANDY (Honor Magic 8 Pro)
+   - Datei PCRemote.apk auf dem Handy oeffnen -> "Installieren".
+     (Falls gefragt: "Installation aus dieser Quelle erlauben" einschalten.
+      Erscheint eine Play-Protect-Warnung: "Trotzdem installieren".)
+   - Jetzt hast du die App "PC Remote" auf dem Startbildschirm.
+   - Beim Oeffnen fragt die App nach Fingerabdruck/Handy-PIN (App-Sperre).
+
+SCHRITT 2 - LAPTOP und PC (je einmal)
+   - ZIP entpacken (Rechtsklick -> "Alle extrahieren").
+   - Doppelklick auf  install.bat
+   - Admin-Frage mit JA bestaetigen (gibt dem Programm volle Rechte).
+   - Es oeffnet sich die Kopplungsseite mit QR-Code, PIN und Sicherheitscode.
+
+SCHRITT 3 - KOPPELN
+   - In der App: Geraete -> "+ Geraet hinzufuegen" -> "Im WLAN suchen"
+     -> Geraet antippen -> PIN eingeben.
+   - Die App zeigt einen Sicherheitscode. NUR bestaetigen, wenn er genauso
+     auf der Kopplungsseite am PC steht.
+   - (Alternativ den QR-Code mit der Handy-Kamera scannen -> "In PC Remote oeffnen".)
+   - Spaeter ein weiteres Handy koppeln: am PC Startmenue -> "PC Remote koppeln".
+
+FUNKTIONEN
+   Schalter   : Ton, Mikrofon, Kamera, WLAN, Bluetooth, Bildschirm,
+                Wach bleiben, Dunkler Modus - an/aus wie ein Lichtschalter
+                + Lautstaerke-Regler, Energie (Aus, Neustart, Sperren, Timer...),
+                Medien, Helligkeit, Leistung/Luefter, Programme, Fenster, Zwischenablage
+   Bildschirm : PC-Bildschirm live, Touch/Touchpad, Tastatur, Sondertasten, Zoom
+   Kamera     : Webcam live, Foto aufs Handy, Handy-Foto an PC,
+                Mithoeren (Mikrofon des Laptops), Live sprechen (aus den
+                Laptop-Lautsprechern), Sprachnachricht abspielen
+   Dateien    : durchsuchen, laden, hochladen, bearbeiten, loeschen (Papierkorb)
+   System     : Auslastung, PowerShell-Terminal, Prozesse beenden
+   Sprache    : Mikrofon-Knopf oben, z. B. "Lauter", "Oeffne YouTube",
+                "Laptop sperren", "PC einschalten", "Sag Essen ist fertig"
+
+SICHERHEIT
+   - Verschluesselt (TLS). Die App akzeptiert nur das Zertifikat DEINES PCs
+     (Zertifikats-Pinning). Ein Angreifer im WLAN kann nicht mitlesen oder
+     sich dazwischenschalten - die App zeigt dann eine Sicherheitswarnung.
+   - Koppeln nur 10 Minuten nach Freigabe direkt am PC. Nach 5 falschen
+     PINs wird die Kopplung sofort gesperrt.
+   - Firewall + Server: nur Geraete aus dem eigenen Heimnetz.
+   - Neues Geraet gekoppelt -> Warnmeldung am PC.
+   - In der App: Geraet -> Stift -> "Gekoppelte Handys" -> fremde sperren.
+   - App-Sperre per Fingerabdruck (bei mehr als 1 Minute im Hintergrund).
+   - Handy verloren? Am PC deinstallieren.bat und install.bat ausfuehren
+     ODER in der App eines anderen Handys "Alle anderen Geraete sperren".
+   - NIE den Port 8765 im Router freigeben. Fuer Zugriff von unterwegs
+     besser Tailscale (verschluesseltes VPN) nutzen.
+
+PC PER HANDY EINSCHALTEN (optional)
+   - Auf dem PC Doppelklick auf  wol-einrichten.bat
+   - Im BIOS "Wake on LAN" aktivieren; PC per LAN-Kabel am Router.
+   - In der App beim ausgeschalteten PC auf "Einschalten" tippen.
+
+ENTFERNEN: deinstallieren.bat
