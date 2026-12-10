@@ -25,7 +25,9 @@ sed -i "s/pcremote-v[0-9a-z.]*/pcremote-$VERSION/" "$W/server/web/sw.js"
 A="$W/apk"; mkdir -p "$A/cls"; cp -r android/app "$A/app"
 rm -rf "$A/app/assets/web"; mkdir -p "$A/app/assets"; cp -r "$W/server/web" "$A/app/assets/web"
 sed -i "s/^  versionCode: .*/  versionCode: $CODE/; s/^  versionName: .*/  versionName: $VERSION/" "$A/app/apktool.yml"
-javac -nowarn --release 8 -cp "$T/android-all.jar" -d "$A/cls" $(find android/src -name '*.java') 2>&1 | grep -v '^Note' || true
+if ! javac -nowarn --release 8 -cp "$T/android-all.jar" -d "$A/cls" $(find android/src -name '*.java') > "$A/javac.log" 2>&1; then
+  cat "$A/javac.log"; echo "Java-Fehler - Abbruch"; exit 1
+fi
 java -cp "$T/dx.jar" com.android.dx.command.Main --dex --min-sdk-version=26 --output="$A/app/classes.dex" "$A/cls"
 java -jar "$T/apktool.jar" b "$A/app" -o "$A/unsigned.apk" >/dev/null
 java -jar "$T/uber.jar" --apks "$A/unsigned.apk" --out "$A/out" --ks "$KEYSTORE_FILE" --ksAlias pcremote \

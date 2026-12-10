@@ -24,6 +24,10 @@
     <h2>Meine Geräte</h2>
     <div id="devList"></div>
     <button class="btn wide primary" id="addDevBtn">+ Gerät hinzufügen</button>
+    <div class="row2">
+      <button class="btn" id="notifyBtn">🔔 Benachrichtigungen</button>
+      <button class="btn" id="remoteBtn">🌍 Von unterwegs</button>
+    </div>
     <button class="btn wide" id="updBtn">🔄 Updates <span id="updBadge"></span></button>
     <p class="hint">🔒 Alle Verbindungen sind verschlüsselt und an das Zertifikat deines PCs gebunden. „Einschalten“ schickt ein Wake-on-LAN-Signal ins WLAN.</p>
   </section>
@@ -145,6 +149,10 @@
   <!-- SYSTEM -->
   <section id="v-system" class="view">
     <div id="sysInfo" class="grid g2"></div>
+    <div class="row2">
+      <button class="btn" id="testBtn">🩺 Selbsttest</button>
+      <button class="btn" id="auditBtn">📜 Protokoll</button>
+    </div>
     <h2>Terminal <small>(PowerShell)</small></h2>
     <pre id="termOut"></pre>
     <div class="row"><input id="termIn" placeholder="Befehl, z. B. dir" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn" id="termRun">▶</button></div>

@@ -132,3 +132,9 @@ nav button{font-size:9.5px;padding-left:0;padding-right:0;min-width:0}
 .hist .du{color:var(--mut);font-size:12px;flex:none}
 .hist .tx{flex:1;min-width:0}.hist .t2{color:var(--mut);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .app .bar{margin-top:4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.row2 .btn{padding:11px 8px;font-size:14px}
+.st-ok{color:var(--ok,#2ecc71)}.st-warnung{color:#f5a623}.st-fehler{color:var(--bad)}.st-info{color:var(--mut)}
+.item.bad .t1{color:var(--bad)}
+.sheet-box .chk{display:flex;align-items:center;gap:10px;padding:8px 2px}.sheet-box .chk input{width:22px;height:22px;flex:none}
+.sheet-box ol{padding-left:20px;line-height:1.5}.sheet-box ol li{margin:6px 0}
+.sheet-box>*{flex-shrink:0}

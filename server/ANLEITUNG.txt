@@ -12,6 +12,9 @@ SCHRITT 2 - LAPTOP und PC (je einmal)
    - ZIP entpacken (Rechtsklick -> "Alle extrahieren").
    - Doppelklick auf  install.bat
    - Admin-Frage mit JA bestaetigen (gibt dem Programm volle Rechte).
+     PC Remote wird geschuetzt nach "C:\Program Files\PCRemote" installiert
+     (mit eigenem Python), die Daten liegen in "C:\ProgramData\PCRemote".
+     Beide Ordner duerfen nur Administratoren aendern.
    - Es oeffnet sich die Kopplungsseite mit QR-Code, PIN und Sicherheitscode.
 
 SCHRITT 3 - KOPPELN
@@ -48,8 +51,32 @@ SICHERHEIT
    - App-Sperre per Fingerabdruck (bei mehr als 1 Minute im Hintergrund).
    - Handy verloren? Am PC deinstallieren.bat und install.bat ausfuehren
      ODER in der App eines anderen Handys "Alle anderen Geraete sperren".
+   - Gefaehrliches (Ausschalten, Terminal, Loeschen, Prozess beenden)
+     nur nach Fingerabdruck/Handy-PIN.
+   - Protokoll: wer hat wann was gemacht - in der App (System -> Protokoll)
+     oder am PC: Startmenue -> "PC Remote Protokoll".
+   - Update-Notbremse: startet eine neue Version nicht, kehrt der PC
+     automatisch zur letzten funktionierenden Version zurueck.
    - NIE den Port 8765 im Router freigeben. Fuer Zugriff von unterwegs
-     besser Tailscale (verschluesseltes VPN) nutzen.
+     Tailscale nutzen (siehe unten).
+
+VON UNTERWEGS STEUERN (Tailscale, kostenlos)
+   - PC/Laptop: tailscale.com/download installieren und anmelden.
+   - Handy: App "Tailscale" installieren, mit DEMSELBEN Konto anmelden.
+   - Einmal im WLAN PC Remote oeffnen - fertig. Details: App -> Geraete
+     -> "Von unterwegs".
+
+BENACHRICHTIGUNGEN
+   - App -> Geraete -> "Benachrichtigungen": PC eingeschaltet, Anmeldung,
+     Spiel gestartet, neues Handy gekoppelt, falsche PINs, Akku leer.
+
+TEILEN -> PC REMOTE
+   - Foto, Datei oder Link am Handy -> Teilen -> "PC Remote".
+     Dateien landen am PC unter Downloads\PC Remote, Links oeffnen sich
+     auf Wunsch direkt im Browser des PCs.
+
+PROBLEME?
+   - App -> System -> "Selbsttest" -> "Fehlerbericht teilen".
 
 PC PER HANDY EINSCHALTEN (optional)
    - Auf dem PC Doppelklick auf  wol-einrichten.bat

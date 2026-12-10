@@ -14,8 +14,14 @@ Nutzer: spricht Deutsch, kein Entwickler. Antworten einfach und auf Deutsch halt
 - Die App lädt neue Oberflächen vom eigenen PC (`/webbundle.zip`) über den TLS-Tunnel. Bei neuem `VERSION_CODE` bietet sie das APK-Update an.
 - Nur Web-/Server-Änderungen → kein App-Update nötig (bevorzugen).
 
+## Aufbau auf dem PC (ab 2.3)
+- Programm + eigenes Python (embeddable) in `C:\Program Files\PCRemote`, Daten (config.json, cert/key, protokoll.jsonl, events.json, server.log) in `C:\ProgramData\PCRemote` (nur Admins). Start: `pythonw server.py --data <Datenordner>`.
+- Alte Installationen in `%LOCALAPPDATA%\PCRemote` ziehen nach dem Update automatisch um (`maybe_migrate` → `install.ps1 -Migrate`, als SYSTEM-Aufgabe, mit Rückfall).
+- Update-Notbremse: `handoff()` startet die neue Version und wartet auf `update_ok`; sonst `_backup` zurück + `bad_version`.
+
 ## Wichtig
+- Beim lokalen Testen `server.py` NIE ohne `--data <Testordner>` aus dem Repo starten. Ohne VERSION-Datei (0.0.0) ist Auto-Update aus – sonst überschreibt der Server das Repo mit dem letzten Release.
 - Signaturschlüssel liegen ausschließlich als GitHub-Secrets vor (`ANDROID_KEYSTORE_B64`, `KEYSTORE_PASS`, `UPDATE_SIGNING_KEY`). Nie ins Repo schreiben.
-- Lokal bauen/testen: `bash tools/build.sh` (braucht die Schlüssel als Umgebungsvariablen) – für Tests reicht meist `python3 server/server.py` + Playwright gegen `server/web/`.
+- Lokal bauen/testen: `bash tools/build.sh` (braucht die Schlüssel als Umgebungsvariablen) – für Tests reicht meist `python3 server/server.py --data /tmp/test` (am besten aus einer Kopie des Ordners) + Playwright gegen `server/web/`.
 - `UPDATE_PUBKEY` nie ändern, sonst nehmen installierte PCs keine Updates mehr an.
-- Sicherheit beibehalten: TLS + Zertifikats-Pinning, Kopplung nur über Freigabe am PC, nur LAN-Zugriff.
+- Sicherheit beibehalten: TLS + Zertifikats-Pinning, Kopplung nur über Freigabe am PC, nur Heimnetz + Tailscale (100.64.0.0/10). Gefährliche Aktionen in der App über `guard()` (Fingerabdruck).

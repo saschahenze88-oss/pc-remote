@@ -69,7 +69,7 @@ import javax.net.ssl.X509TrustManager;
  * durch einen TLS-Tunnel, der ausschliesslich das gekoppelte Zertifikat akzeptiert.
  */
 public class MainActivity extends Activity {
-    static final int REQ_UNLOCK = 1, REQ_FILE = 2, REQ_MIC = 3;
+    static final int REQ_UNLOCK = 1, REQ_FILE = 2, REQ_MIC = 3, REQ_CONFIRM = 4, REQ_NOTIFY = 5;
     static final int UI_PORT = 47831;
 
     WebView web;
@@ -80,6 +80,8 @@ public class MainActivity extends Activity {
     PermissionRequest pendingPerm;
     SpeechRecognizer speech;
     int uiPort = UI_PORT;
+    int confirmId = 0;
+    boolean shareWaiting = false;
 
     static final Map<String, Tunnel> TUNNELS = new HashMap<>();
     static final Map<String, String> ERRORS = Collections.synchronizedMap(new HashMap<String, String>());
@@ -120,6 +122,9 @@ public class MainActivity extends Activity {
         if (started && unlocked && backgroundSince > 0 && SystemClock.elapsedRealtime() - backgroundSince > 60_000) {
             if (web != null) web.setVisibility(View.INVISIBLE);
             requestUnlock();
+        } else if (started && unlocked && shareWaiting) {
+            shareWaiting = false;
+            js("window.onShare&&onShare()");
         }
         backgroundSince = 0;
     }
@@ -130,10 +135,14 @@ public class MainActivity extends Activity {
             if (res == RESULT_OK) {
                 unlocked = true;
                 if (web != null) web.setVisibility(View.VISIBLE);
+                boolean fresh = !started;
                 start();
+                if (!fresh && shareWaiting) { shareWaiting = false; js("window.onShare&&onShare()"); }
             } else {
                 finish();
             }
+        } else if (req == REQ_CONFIRM) {
+            js("nativeConfirmed(" + confirmId + "," + (res == RESULT_OK) + ")");
         } else if (req == REQ_FILE && fileCb != null) {
             Uri[] r = WebChromeClient.FileChooserParams.parseResult(res, data);
             if (r == null && data != null && data.getData() != null) r = new Uri[]{data.getData()};
@@ -228,6 +237,10 @@ public class MainActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int req, String[] perms, int[] res) {
         boolean ok = res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED;
+        if (req == REQ_NOTIFY) {
+            try { NotifyService.update(this); } catch (Exception ignored) {}
+            return;
+        }
         if (req == REQ_MIC && pendingPerm != null) {
             if (ok) pendingPerm.grant(pendingPerm.getResources());
             else pendingPerm.deny();
@@ -238,7 +251,9 @@ public class MainActivity extends Activity {
     @Override
     protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
+        setIntent(i);
         handleIntent(i);
+        if (AssetServer.shareKey != null && web != null) shareWaiting = true;  // wird in onResume zugestellt
         if (pendingLink != null && web != null && unlocked) {
             final String l = pendingLink;
             pendingLink = null;
@@ -249,6 +264,54 @@ public class MainActivity extends Activity {
     void handleIntent(Intent i) {
         if (i != null && i.getData() != null && "pcremote".equals(i.getData().getScheme())) {
             pendingLink = i.getData().toString();
+        }
+        // "Teilen -> PC Remote": Text/Links und Dateien merken, die Oberflaeche holt sie ab
+        if (i != null && (Intent.ACTION_SEND.equals(i.getAction()) || Intent.ACTION_SEND_MULTIPLE.equals(i.getAction()))) {
+            List<Uri> uris = new ArrayList<>();
+            try {
+                if (Intent.ACTION_SEND_MULTIPLE.equals(i.getAction())) {
+                    ArrayList<Uri> l = i.getParcelableArrayListExtra(Intent.EXTRA_STREAM);
+                    if (l != null) uris.addAll(l);
+                } else {
+                    Uri u = i.getParcelableExtra(Intent.EXTRA_STREAM);
+                    if (u != null) uris.add(u);
+                }
+            } catch (Exception ignored) {
+            }
+            CharSequence t = i.getCharSequenceExtra(Intent.EXTRA_TEXT);
+            AssetServer.share(uris, t == null ? "" : t.toString());
+            i.setAction(Intent.ACTION_MAIN);  // nicht nochmal verarbeiten (z. B. nach Drehen)
+        }
+    }
+
+    String shareInfo() {
+        try {
+            if (AssetServer.shareKey == null) return "";
+            JSONArray files = new JSONArray();
+            ContentResolver cr = getContentResolver();
+            for (int k = 0; k < AssetServer.shareUris.size(); k++) {
+                Uri u = AssetServer.shareUris.get(k);
+                String name = "Datei-" + (k + 1);
+                long size = -1;
+                android.database.Cursor c = null;
+                try {
+                    c = cr.query(u, new String[]{android.provider.OpenableColumns.DISPLAY_NAME, android.provider.OpenableColumns.SIZE}, null, null, null);
+                    if (c != null && c.moveToFirst()) {
+                        if (!c.isNull(0)) name = c.getString(0);
+                        if (!c.isNull(1)) size = c.getLong(1);
+                    }
+                } catch (Exception ignored) {
+                } finally {
+                    if (c != null) c.close();
+                }
+                name = name.replaceAll("[\\\\/:*?\"<>|]", "_");
+                files.put(new JSONObject().put("i", k).put("name", name).put("size", size).put("type", cr.getType(u)));
+            }
+            JSONObject r = new JSONObject().put("key", AssetServer.shareKey).put("text", AssetServer.shareText).put("files", files);
+            if (files.length() == 0) AssetServer.clearShare();  // Text ist abgeholt
+            return r.toString();
+        } catch (Exception e) {
+            return "";
         }
     }
 
@@ -270,6 +333,52 @@ public class MainActivity extends Activity {
                 if (web != null) web.evaluateJavascript(code, null);
             }
         });
+    }
+
+    // ------------------------------------------------------------ Bestaetigung per Fingerabdruck
+    void askConfirm(final int id, final String title) {
+        KeyguardManager km = (KeyguardManager) getSystemService(KEYGUARD_SERVICE);
+        if (km == null || !km.isDeviceSecure()) {
+            // keine Displaysperre eingerichtet -> normale Rueckfrage
+            js("confirmBox(" + JSONObject.quote(title) + ",'Ja').then(function(o){nativeConfirmed(" + id + ",o)})");
+            return;
+        }
+        if (Build.VERSION.SDK_INT >= 29) {
+            try {
+                @SuppressWarnings("deprecation")
+                android.hardware.biometrics.BiometricPrompt p = new android.hardware.biometrics.BiometricPrompt.Builder(this)
+                        .setTitle(title).setDescription("Zur Sicherheit bitte bestaetigen").setDeviceCredentialAllowed(true).build();
+                p.authenticate(new android.os.CancellationSignal(), getMainExecutor(), new android.hardware.biometrics.BiometricPrompt.AuthenticationCallback() {
+                    public void onAuthenticationSucceeded(android.hardware.biometrics.BiometricPrompt.AuthenticationResult r) {
+                        backgroundSince = 0;
+                        js("nativeConfirmed(" + id + ",true)");
+                    }
+
+                    public void onAuthenticationError(int code, CharSequence msg) {
+                        backgroundSince = 0;
+                        js("nativeConfirmed(" + id + ",false)");
+                    }
+                });
+                return;
+            } catch (Exception ignored) {
+            }
+        }
+        Intent i = km.createConfirmDeviceCredentialIntent(title, "Zur Sicherheit bitte bestaetigen");
+        if (i == null) { js("nativeConfirmed(" + id + ",true)"); return; }
+        confirmId = id;
+        startActivityForResult(i, REQ_CONFIRM);
+    }
+
+    void askBatteryExemption() {
+        try {
+            android.os.PowerManager pm = (android.os.PowerManager) getSystemService(POWER_SERVICE);
+            if (pm != null && !pm.isIgnoringBatteryOptimizations(getPackageName())) {
+                @SuppressWarnings("BatteryLife")
+                Intent i = new Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + getPackageName()));
+                startActivity(i);
+            }
+        } catch (Exception ignored) {
+        }
     }
 
     // ------------------------------------------------------------ Bruecke fuer die Oberflaeche
@@ -380,6 +489,44 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void uiOk() { uiConfirmed = true; }
+
+        /** Fingerabdruck / Handy-PIN fuer gefaehrliche Aktionen. Ergebnis: nativeConfirmed(id, ok). */
+        @JavascriptInterface
+        public void confirm(final int id, final String title) {
+            runOnUiThread(new Runnable() {
+                public void run() { askConfirm(id, title); }
+            });
+        }
+
+        @JavascriptInterface
+        public String pendingShare() { return shareInfo(); }
+
+        @JavascriptInterface
+        public void shareText(String title, String text) {
+            Intent i = new Intent(Intent.ACTION_SEND);
+            i.setType("text/plain");
+            i.putExtra(Intent.EXTRA_SUBJECT, title);
+            i.putExtra(Intent.EXTRA_TEXT, text);
+            startActivity(Intent.createChooser(i, title));
+        }
+
+        /** Benachrichtigungen ein/aus (Einstellungen kommen als JSON von der Oberflaeche). */
+        @JavascriptInterface
+        public void setNotify(final String json) {
+            boolean was = NotifyService.enabled(MainActivity.this);
+            NotifyService.prefs(MainActivity.this).edit().putString("notify", json).apply();
+            final boolean on = NotifyService.enabled(MainActivity.this);
+            runOnUiThread(new Runnable() {
+                public void run() {
+                    if (on && Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
+                        requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, REQ_NOTIFY);
+                        return;
+                    }
+                    try { NotifyService.update(MainActivity.this); } catch (Exception ignored) {}
+                }
+            });
+            if (on && !was) askBatteryExemption();
+        }
 
         /** Sicherung der gekoppelten Geraete im privaten App-Speicher (ueberlebt Updates/Portwechsel). */
         @JavascriptInterface
@@ -787,6 +934,47 @@ public class MainActivity extends Activity {
 
     // ------------------------------------------------------------ Lokaler Server fuer die App-Oberflaeche
     static class AssetServer {
+        // geteilte Inhalte ("Teilen -> PC Remote"): nur mit geheimem Schluessel abrufbar
+        static volatile String shareKey = null, shareText = "";
+        static volatile List<Uri> shareUris = new ArrayList<>();
+        static volatile long shareTime = 0;
+
+        static void share(List<Uri> uris, String text) {
+            byte[] r = new byte[16];
+            new java.security.SecureRandom().nextBytes(r);
+            StringBuilder sb = new StringBuilder();
+            for (byte b : r) sb.append(String.format("%02x", b));
+            shareUris = uris;
+            shareText = text;
+            shareTime = SystemClock.elapsedRealtime();
+            shareKey = sb.toString();
+        }
+
+        static void clearShare() {
+            shareKey = null;
+            shareText = "";
+            shareUris = new ArrayList<>();
+        }
+
+        /** /share/<key>/<nr> -> Inhalt der geteilten Datei streamen */
+        static boolean serveShare(Activity act, String path, OutputStream out) throws Exception {
+            String key = shareKey;
+            if (key == null || !path.startsWith("/share/")) return false;
+            String[] p = path.split("/");
+            if (p.length != 4 || !MessageDigest.isEqual(p[2].getBytes("UTF-8"), key.getBytes("UTF-8"))
+                    || SystemClock.elapsedRealtime() - shareTime > 3_600_000) return false;
+            int idx = Integer.parseInt(p[3]);
+            List<Uri> l = shareUris;
+            if (idx < 0 || idx >= l.size()) return false;
+            InputStream in = act.getContentResolver().openInputStream(l.get(idx));
+            out.write(("HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n").getBytes("UTF-8"));
+            copy(in, out);
+            in.close();
+            out.flush();
+            if (idx == l.size() - 1) clearShare();  // letzte Datei abgeholt
+            return true;
+        }
+
         static int start(final Activity act, int port) {
             ServerSocket ss = null;
             for (int p = port; p < port + 10 && ss == null; p++) {
@@ -826,6 +1014,7 @@ public class MainActivity extends Activity {
                 if (path.equals("/")) path = "/index.html";
                 if (path.contains("..")) path = "/404";
                 OutputStream out = c.getOutputStream();
+                if (path.startsWith("/share/") && serveShare(act, path, out)) return;
                 byte[] body;
                 String status = "200 OK";
                 try {

@@ -1,89 +1,196 @@
 # PC Remote - Installation (fuer PC und Laptop)
+#
+# Sicher installiert: Programm + eigenes Python in "C:\Program Files\PCRemote",
+# Daten (Schluessel, gekoppelte Geraete, Protokoll) in "C:\ProgramData\PCRemote".
+# Beide Ordner koennen nur Administratoren aendern - so kann kein anderes Programm
+# PC Remote manipulieren und sich darueber Admin-Rechte holen.
+#
+#   install.bat                      -> normale Installation (fragt einmal nach Admin-Rechten)
+#   install.ps1 -Migrate -From <alt> -User <Konto>   -> automatischer Umzug einer alten Installation
+param([switch]$Elevated, [switch]$Migrate, [string]$From = '', [string]$User = '')
 $ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
 $Src = Split-Path -Parent $MyInvocation.MyCommand.Path
-$Dst = Join-Path $env:LOCALAPPDATA 'PCRemote'
-Write-Host ''
-Write-Host '=== PC Remote wird installiert ===' -ForegroundColor Cyan
 
-function Find-Python {
-  $cands = @()
-  foreach ($n in 'py','python') { $c = Get-Command $n -ErrorAction SilentlyContinue; if ($c) { $cands += $c.Source } }
-  $cands += Get-ChildItem "$env:LOCALAPPDATA\Programs\Python\Python3*\python.exe" -ErrorAction SilentlyContinue | Sort-Object FullName -Descending | ForEach-Object FullName
-  $cands += Get-ChildItem "$env:ProgramFiles\Python3*\python.exe" -ErrorAction SilentlyContinue | ForEach-Object FullName
-  foreach ($c in $cands) {
-    if ($c -like '*WindowsApps*') { continue }
-    try {
-      $exe = & $c -c "import sys; print(sys.executable) if sys.version_info >= (3,9) else None" 2>$null
-      if ($LASTEXITCODE -eq 0 -and $exe) { return $exe.Trim() }
-    } catch {}
+$PF = $env:ProgramW6432
+if (-not $PF) { $PF = $env:ProgramFiles }
+$App = Join-Path $PF 'PCRemote'
+$Data = Join-Path $env:ProgramData 'PCRemote'
+$PyDir = Join-Path $App 'python'
+$Py = Join-Path $PyDir 'python.exe'
+$Pyw = Join-Path $PyDir 'pythonw.exe'
+$PyVer = '3.12.10'
+$PyZipUrl = "https://www.python.org/ftp/python/$PyVer/python-$PyVer-embed-amd64.zip"
+$PipWhl = 'pip-26.3.1-py3-none-any.whl'
+$PipUrl = 'https://files.pythonhosted.org/packages/81/58/267b69da183283de67d6f1567dca30b7725f556a5a96451a096e426097e4/pip-26.3.1-py3-none-any.whl'
+$PipSha = '5A08F47025D7D2502CA1434017098BA9AD26AB253CBFDE8065AA4ACCC0D22AFB'
+$CommonMenu = Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs'
+
+# ------------------------------------------------------------------ Teil 1: als normaler Benutzer
+if (-not $Elevated -and -not $Migrate) {
+  Write-Host ''
+  Write-Host '=== PC Remote wird installiert ===' -ForegroundColor Cyan
+  Write-Host 'Bitte die Admin-Abfrage gleich mit JA bestaetigen.' -ForegroundColor Yellow
+  $me = [Security.Principal.WindowsIdentity]::GetCurrent().Name
+  $old = Join-Path $env:LOCALAPPDATA 'PCRemote'
+  $argList = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$PSCommandPath`"", '-Elevated', '-From', "`"$old`"", '-User', "`"$me`"")
+  try {
+    $p = Start-Process powershell -Verb RunAs -Wait -PassThru -ArgumentList $argList
+  } catch {
+    Write-Host 'Ohne Admin-Rechte kann PC Remote nicht sicher installiert werden. Bitte install.bat erneut starten und JA waehlen.' -ForegroundColor Red
+    exit 1
   }
-  return $null
+  if ($p.ExitCode -ne 0) {
+    Write-Host "Installation fehlgeschlagen. Details stehen in $Data\install.log" -ForegroundColor Red
+    exit 1
+  }
+  # alte Verknuepfungen des Benutzers entfernen (jetzt fuer alle Benutzer im Startmenue)
+  Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path ([Environment]::GetFolderPath('Startup')) 'PC Remote.lnk')
+  Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path ([Environment]::GetFolderPath('Programs')) 'PC Remote koppeln.lnk')
+  Start-Process 'http://localhost:8766/setup'
+  Write-Host ''
+  Write-Host 'Fertig! Im Browser oeffnet sich gleich die Einrichtungsseite mit QR-Code und PIN.' -ForegroundColor Green
+  Write-Host 'Neues Handy koppeln: Startmenue -> "PC Remote koppeln" (Kopplung ist dann 10 Minuten offen).'
+  Write-Host 'Was gemacht wurde: Startmenue -> "PC Remote Protokoll".'
+  Write-Host ''
+  exit 0
 }
 
-# 1) Python
-$py = Find-Python
-if (-not $py) {
-  Write-Host '[1/5] Python fehlt - wird installiert (dauert 1-2 Minuten)...' -ForegroundColor Yellow
-  winget install -e --id Python.Python.3.12 --scope user --silent --accept-package-agreements --accept-source-agreements | Out-Host
-  $py = Find-Python
-  if (-not $py) { Write-Host 'Python konnte nicht installiert werden. Bitte von python.org installieren und install.bat erneut starten.' -ForegroundColor Red; exit 1 }
-} else { Write-Host "[1/5] Python gefunden: $py" }
-$pyw = Join-Path (Split-Path $py) 'pythonw.exe'
+# ------------------------------------------------------------------ Teil 2: mit Admin-Rechten
+New-Item -ItemType Directory -Force -Path $Data | Out-Null
+# Datenordner: nur SYSTEM und Administratoren (enthaelt den privaten Schluessel)
+& icacls.exe $Data /inheritance:r /grant:r '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' | Out-Null
+try { Start-Transcript -Path (Join-Path $Data 'install.log') -Force | Out-Null } catch {}
 
-# 2) Laufende Instanz stoppen und Dateien kopieren
-Stop-ScheduledTask -TaskName 'PC Remote' -ErrorAction SilentlyContinue
-Get-CimInstance Win32_Process -Filter "Name like 'python%'" | Where-Object { $_.CommandLine -like '*PCRemote*server.py*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
-Write-Host "[2/5] Kopiere Programm nach $Dst"
-New-Item -ItemType Directory -Force -Path $Dst | Out-Null
-Copy-Item -Recurse -Force (Join-Path $Src 'web') $Dst
-Copy-Item -Force (Join-Path $Src 'server.py'), (Join-Path $Src 'requirements.txt'), (Join-Path $Src 'VERSION') $Dst -ErrorAction SilentlyContinue
-$apk = Join-Path $Src 'PCRemote.apk'; if (Test-Path $apk) { Copy-Item -Force $apk $Dst }
+function Step($t) { Write-Host $t -ForegroundColor Cyan }
 
-# 3) Pakete
-Write-Host '[3/5] Installiere Python-Pakete...'
-& $py -m pip install --disable-pip-version-check -q -r (Join-Path $Dst 'requirements.txt')
-if ($LASTEXITCODE -ne 0) { Write-Host 'Paketinstallation fehlgeschlagen (Internet?).' -ForegroundColor Red; exit 1 }
+function Test-Signed($file) {
+  $s = Get-AuthenticodeSignature $file
+  if ($s.Status -ne 'Valid' -or $s.SignerCertificate.Subject -notlike '*Python Software Foundation*') {
+    throw "Signatur ungueltig: $file"
+  }
+}
 
-# 4) Admin-Teil: Firewall (nur Heimnetz) + Autostart mit vollen Rechten
-Write-Host '[4/5] Sicherheit & Autostart einrichten (bitte Admin-Abfrage mit JA bestaetigen)...'
-$me = [Security.Principal.WindowsIdentity]::GetCurrent().Name
-$adm = Join-Path $env:TEMP 'pcremote-admin.ps1'
-@"
-`$ErrorActionPreference = 'Continue'
-Get-NetFirewallRule -DisplayName 'PC Remote*' -ErrorAction SilentlyContinue | Remove-NetFirewallRule
-New-NetFirewallRule -DisplayName 'PC Remote (nur Heimnetz)' -Direction Inbound -Protocol TCP -LocalPort 8765 -RemoteAddress LocalSubnet -Action Allow -Profile Any | Out-Null
-New-NetFirewallRule -DisplayName 'PC Remote (pythonw)' -Direction Inbound -Program '$pyw' -RemoteAddress LocalSubnet -Action Allow -Profile Any | Out-Null
-New-NetFirewallRule -DisplayName 'PC Remote (python)' -Direction Inbound -Program '$py' -RemoteAddress LocalSubnet -Action Allow -Profile Any | Out-Null
-`$act = New-ScheduledTaskAction -Execute '$pyw' -Argument '"$Dst\server.py"' -WorkingDirectory '$Dst'
-`$trg = New-ScheduledTaskTrigger -AtLogOn -User '$me'
-`$prn = New-ScheduledTaskPrincipal -UserId '$me' -LogonType Interactive -RunLevel Highest
-`$set = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Seconds 0) -RestartCount 5 -RestartInterval (New-TimeSpan -Minutes 1) -MultipleInstances IgnoreNew
-Register-ScheduledTask -TaskName 'PC Remote' -Action `$act -Trigger `$trg -Principal `$prn -Settings `$set -Force | Out-Null
-'ok' | Set-Content (Join-Path '$Dst' 'admin.ok')
-"@ | Set-Content -Encoding UTF8 $adm
-Remove-Item (Join-Path $Dst 'admin.ok') -ErrorAction SilentlyContinue
-try { Start-Process powershell -Verb RunAs -Wait -WindowStyle Hidden -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File',$adm } catch {}
-Remove-Item $adm -ErrorAction SilentlyContinue
-$admin = Test-Path (Join-Path $Dst 'admin.ok')
+function Wait-Port([int]$seconds) {
+  $end = (Get-Date).AddSeconds($seconds)
+  while ((Get-Date) -lt $end) {
+    try {
+      $c = New-Object Net.Sockets.TcpClient
+      $c.Connect('127.0.0.1', 8765)
+      $c.Close()
+      return $true
+    } catch { Start-Sleep -Seconds 2 }
+  }
+  return $false
+}
 
-# 5) Starten + Startmenue-Eintraege
-Write-Host '[5/5] Starte PC Remote...'
-$startup = Join-Path ([Environment]::GetFolderPath('Startup')) 'PC Remote.lnk'
-$ws = New-Object -ComObject WScript.Shell
-if ($admin) {
-  Remove-Item $startup -ErrorAction SilentlyContinue
+if (-not $User) { $User = [Security.Principal.WindowsIdentity]::GetCurrent().Name }
+$oldTask = $null
+try { $oldTask = Export-ScheduledTask -TaskName 'PC Remote' -ErrorAction Stop } catch {}
+
+try {
+  [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+  # 1) eigenes Python im geschuetzten Programmordner
+  New-Item -ItemType Directory -Force -Path $App | Out-Null
+  $havePy = $false
+  if (Test-Path $Py) {
+    try { $havePy = ((& $Py -c "import sys, pip; print(sys.version_info >= (3, 10))" 2>$null) -eq 'True') } catch {}
+  }
+  if (-not $havePy) {
+    Step '[1/5] Lade Python (eigene, geschuetzte Kopie)...'
+    $zip = Join-Path $Data 'python.zip'
+    Invoke-WebRequest -Uri $PyZipUrl -OutFile $zip -UseBasicParsing
+    if (Test-Path $PyDir) { Remove-Item -Recurse -Force $PyDir }
+    Expand-Archive -Path $zip -DestinationPath $PyDir -Force
+    Remove-Item -Force $zip
+    foreach ($f in 'python.exe', 'pythonw.exe', 'python312.dll') { Test-Signed (Join-Path $PyDir $f) }
+    # Pakete erlauben (site-packages einschalten)
+    $pth = Get-ChildItem $PyDir -Filter 'python3*._pth' | Select-Object -First 1
+    Set-Content -Encoding ASCII -Path $pth.FullName -Value @('python312.zip', '.', 'Lib\site-packages', 'import site')
+    $whl = Join-Path $Data $PipWhl
+    Invoke-WebRequest -Uri $PipUrl -OutFile $whl -UseBasicParsing
+    if ((Get-FileHash -Algorithm SHA256 $whl).Hash -ne $PipSha) { throw 'pip: Pruefsumme falsch' }
+    & $Py "$whl\pip" install --disable-pip-version-check --no-warn-script-location -q $whl
+    if ($LASTEXITCODE -ne 0) { throw 'pip konnte nicht eingerichtet werden' }
+    Remove-Item -Force $whl
+  } else { Step '[1/5] Python ist schon da' }
+
+  # 2) alte Instanz stoppen, Programm kopieren
+  Step "[2/5] Kopiere Programm nach $App"
+  if (-not $Migrate) { Stop-ScheduledTask -TaskName 'PC Remote' -ErrorAction SilentlyContinue }
+  Get-CimInstance Win32_Process -Filter "Name like 'python%'" | Where-Object { $_.CommandLine -like '*PCRemote*server.py*' } |
+    ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+  Start-Sleep -Seconds 1
+  $skip = @('python', '_backup', '_update', '__pycache__', 'config.json', 'cert.pem', 'key.pem', 'server.log',
+            'protokoll.jsonl', 'events.json', 'update_pending.json', 'update_ok', 'admin.ok')
+  if ((Resolve-Path $Src).Path.TrimEnd('\') -ne $App.TrimEnd('\')) {
+    if (Test-Path (Join-Path $App 'web')) { Remove-Item -Recurse -Force (Join-Path $App 'web') }
+    Get-ChildItem $Src | Where-Object { $skip -notcontains $_.Name } | Copy-Item -Destination $App -Recurse -Force
+  }
+
+  # Daten der alten Installation uebernehmen (gekoppelte Handys bleiben gekoppelt)
+  if ($From -and (Test-Path $From)) {
+    foreach ($f in 'config.json', 'cert.pem', 'key.pem', 'protokoll.jsonl', 'events.json') {
+      $s = Join-Path $From $f
+      $d = Join-Path $Data $f
+      if ((Test-Path $s) -and -not (Test-Path $d)) { Copy-Item -Force $s $d }
+    }
+  }
+
+  # 3) Pakete (im geschuetzten Python)
+  Step '[3/5] Installiere Python-Pakete (dauert einige Minuten)...'
+  & $Py -m pip install --disable-pip-version-check --no-warn-script-location -q -r (Join-Path $App 'requirements.txt')
+  if ($LASTEXITCODE -ne 0) { throw 'Paketinstallation fehlgeschlagen (Internet?)' }
+
+  # 4) Firewall (nur Heimnetz + Tailscale) und Autostart mit vollen Rechten
+  Step '[4/5] Sicherheit & Autostart einrichten...'
+  Get-NetFirewallRule -DisplayName 'PC Remote*' -ErrorAction SilentlyContinue | Remove-NetFirewallRule
+  $remote = @('LocalSubnet', '100.64.0.0/10')
+  New-NetFirewallRule -DisplayName 'PC Remote (nur Heimnetz)' -Direction Inbound -Protocol TCP -LocalPort 8765 -RemoteAddress $remote -Action Allow -Profile Any | Out-Null
+  New-NetFirewallRule -DisplayName 'PC Remote (pythonw)' -Direction Inbound -Program $Pyw -RemoteAddress $remote -Action Allow -Profile Any | Out-Null
+  New-NetFirewallRule -DisplayName 'PC Remote (python)' -Direction Inbound -Program $Py -RemoteAddress $remote -Action Allow -Profile Any | Out-Null
+  $act = New-ScheduledTaskAction -Execute $Pyw -Argument "`"$App\server.py`" --data `"$Data`"" -WorkingDirectory $App
+  $trg = New-ScheduledTaskTrigger -AtLogOn -User $User
+  $prn = New-ScheduledTaskPrincipal -UserId $User -LogonType Interactive -RunLevel Highest
+  $set = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Seconds 0) -RestartCount 5 -RestartInterval (New-TimeSpan -Minutes 1) -MultipleInstances IgnoreNew
+  Register-ScheduledTask -TaskName 'PC Remote' -Action $act -Trigger $trg -Principal $prn -Settings $set -Force | Out-Null
+
+  # Startmenue (fuer alle Benutzer)
+  Set-Content -Encoding ASCII -Path (Join-Path $CommonMenu 'PC Remote koppeln.url') -Value @('[InternetShortcut]', 'URL=http://localhost:8766/setup')
+  Set-Content -Encoding ASCII -Path (Join-Path $CommonMenu 'PC Remote Protokoll.url') -Value @('[InternetShortcut]', 'URL=http://localhost:8766/protokoll')
+
+  # 5) Starten und pruefen
+  Step '[5/5] Starte PC Remote...'
   Start-ScheduledTask -TaskName 'PC Remote'
-} else {
-  Write-Host 'Ohne Admin-Rechte: einige Schalter (Kamera ganz aus, Firewall) sind eingeschraenkt.' -ForegroundColor Yellow
-  $s = $ws.CreateShortcut($startup); $s.TargetPath = $pyw; $s.Arguments = '"' + (Join-Path $Dst 'server.py') + '"'; $s.WorkingDirectory = $Dst; $s.Save()
-  Start-Process -FilePath $pyw -ArgumentList ('"' + (Join-Path $Dst 'server.py') + '"') -WorkingDirectory $Dst
-}
-$menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'PC Remote koppeln.lnk'
-$s = $ws.CreateShortcut($menu); $s.TargetPath = 'http://localhost:8766/setup'; $s.Save()
-Start-Sleep 4
-Start-Process 'http://localhost:8766/setup'
+  if (-not (Wait-Port 120)) { throw 'PC Remote startet nicht (Port 8765 antwortet nicht)' }
 
-Write-Host ''
-Write-Host 'Fertig! Im Browser oeffnet sich gleich die Einrichtungsseite mit QR-Code und PIN.' -ForegroundColor Green
-Write-Host 'Neues Handy koppeln: Startmenue -> "PC Remote koppeln" (Kopplung ist dann 10 Minuten offen).'
-Write-Host ''
+  # Aufraeumen: alte, ungeschuetzte Installation entfernen
+  if ($From -and (Test-Path $From) -and ($From -like '*\AppData\Local\PCRemote')) {
+    $profileDir = Split-Path (Split-Path (Split-Path $From))
+    Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $profileDir 'AppData\Roaming\Microsoft\Windows\Start Menu\Programs\PC Remote koppeln.lnk')
+    Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $From
+  }
+  Write-Host 'Installation erfolgreich.' -ForegroundColor Green
+  $code = 0
+} catch {
+  Write-Host "FEHLER: $_" -ForegroundColor Red
+  $code = 1
+  if ($Migrate -and $oldTask) {
+    # Umzug hat nicht geklappt -> alte Installation wieder starten
+    Write-Host 'Stelle die alte Installation wieder her...'
+    try {
+      Get-NetFirewallRule -DisplayName 'PC Remote*' -ErrorAction SilentlyContinue | Remove-NetFirewallRule
+      New-NetFirewallRule -DisplayName 'PC Remote (nur Heimnetz)' -Direction Inbound -Protocol TCP -LocalPort 8765 -RemoteAddress @('LocalSubnet', '100.64.0.0/10') -Action Allow -Profile Any | Out-Null
+      Register-ScheduledTask -TaskName 'PC Remote' -Xml $oldTask -Force | Out-Null
+      Start-ScheduledTask -TaskName 'PC Remote'
+    } catch { Write-Host "Wiederherstellung: $_" }
+  }
+}
+
+if ($Migrate) {
+  Unregister-ScheduledTask -TaskName 'PC Remote Umzug' -Confirm:$false -ErrorAction SilentlyContinue
+  if ($Src -like '*\PCRemote-Setup') { Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $Src }
+}
+try { Stop-Transcript | Out-Null } catch {}
+exit $code

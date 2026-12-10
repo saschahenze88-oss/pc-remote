@@ -33,8 +33,23 @@ except Exception:
 UPDATE_REPO = "saschahenze88-oss/pc-remote"
 UPDATE_PUBKEY = "aGOIOakSiRwmK5zC9S5B0cSqJ9U0cH3BNrI3sQW1iMA="
 WEB = BASE / "web"
-CONFIG_FILE = BASE / "config.json"
-LOG_FILE = BASE / "server.log"
+
+
+def _arg(name):
+    if name in sys.argv:
+        i = sys.argv.index(name)
+        if i + 1 < len(sys.argv):
+            return sys.argv[i + 1]
+    return None
+
+
+# Daten (Schluessel, gekoppelte Geraete, Protokoll) liegen getrennt vom Programm,
+# bei der geschuetzten Installation in C:\ProgramData\PCRemote (nur Admins duerfen dort schreiben).
+DATA = Path(_arg("--data") or BASE)
+DATA.mkdir(parents=True, exist_ok=True)
+CONFIG_FILE = DATA / "config.json"
+LOG_FILE = DATA / "server.log"
+AUDIT_FILE = DATA / "protokoll.jsonl"
 
 # Wichtig: vor pyautogui/mss, damit Koordinaten bei Skalierung (125%, 150%) stimmen
 if IS_WIN:
@@ -114,8 +129,8 @@ CFG = load_config()
 CFG["tokens"] = [t if isinstance(t, dict) else {"h": t, "name": "Altes Geraet", "ip": "", "created": 0, "id": secrets.token_hex(4)} for t in CFG["tokens"]]
 PAIR = {"until": 0, "fails": 0}  # Kopplung nur kurz nach Freigabe am PC
 PAIR_SECONDS = 600
-CERT_FILE = BASE / "cert.pem"
-KEY_FILE = BASE / "key.pem"
+CERT_FILE = DATA / "cert.pem"
+KEY_FILE = DATA / "key.pem"
 
 
 def hash_token(t):
@@ -238,6 +253,11 @@ async def middleware(request, handler):
                 return web.json_response({"error": "Nicht angemeldet"}, status=401, headers=CORS)
             request["session"] = entry
             entry["seen"] = int(time.time())
+    detail = None
+    try:
+        detail = await audit_prepare(request)
+    except Exception as e:
+        log("Protokoll", repr(e))
     try:
         resp = await handler(request)
     except web.HTTPException as e:
@@ -245,9 +265,46 @@ async def middleware(request, handler):
     except Exception as e:
         log("Fehler", path, repr(e))
         resp = web.json_response({"error": str(e)}, status=500)
+    if detail is not None and not path.startswith("/ws/"):
+        if not (path == "/api/update" and not detail):
+            audit(request["session"].get("name", "?"), AUDIT_NAMES[path], detail, request.remote or "",
+                  getattr(resp, "status", 200) < 400)
     if not getattr(resp, "prepared", False):
         resp.headers.update(CORS)
     return resp
+
+
+async def audit_prepare(request):
+    """Vor der Aktion: Beschreibung fuers Protokoll ermitteln (None = nicht protokollieren)."""
+    path = request.path
+    sess = request.get("session")
+    if not sess or path not in AUDIT_NAMES:
+        return None
+    ws = path.startswith("/ws/")
+    if request.method != "POST" and not ws and path != "/api/download":
+        return None
+    detail = ""
+    q = request.query
+    if path in ("/api/download", "/api/text"):
+        detail = q.get("path", "")
+    elif path == "/api/upload":
+        detail = "nach " + q.get("dir", "")
+    elif path == "/ws/camera":
+        detail = "Kamera " + q.get("cam", "0")
+    elif request.method == "POST" and request.content_type == "application/json":
+        try:
+            data = await request.json()
+            detail = audit_detail(path, data)
+            if path == "/api/kill":
+                try:
+                    detail = f"{psutil.Process(int(data['pid'])).name()} (PID {data['pid']})"
+                except Exception:
+                    pass
+        except Exception:
+            pass
+    if ws:  # Verbindungen gleich beim Start eintragen
+        audit(sess.get("name", "?"), AUDIT_NAMES[path], detail, request.remote or "")
+    return detail
 
 
 # ---------------------------------------------------------------- Helfer
@@ -275,6 +332,141 @@ def ok(**kw):
     return web.json_response({"ok": True, **kw})
 
 
+# ---------------------------------------------------------------- Protokoll (wer hat wann was gemacht)
+from collections import deque
+
+AUDIT = deque(maxlen=400)
+AUDIT_LOCK = threading.Lock()
+AUDIT_NAMES = {
+    "/api/power": "Energie", "/api/wol": "Geraet aufgeweckt", "/api/keys": "Tasten gedrueckt",
+    "/api/brightness": "Helligkeit", "/api/clipboard": "Zwischenablage", "/api/open": "Geoeffnet",
+    "/api/windows": "Fenster", "/api/kill": "Programm beendet", "/api/shell": "Terminal-Befehl",
+    "/api/text": "Datei bearbeitet", "/api/upload": "Datei gesendet", "/api/fileop": "Datei-Aktion",
+    "/api/say": "Sprachausgabe", "/api/perf": "Luefter/Leistung", "/api/sessions": "Gekoppelte Geraete geaendert",
+    "/api/toggles": "Schalter", "/api/volume": "Lautstaerke", "/api/update": "Update",
+    "/api/download": "Datei geladen", "/api/selftest": "Selbsttest",
+    "/ws/screen": "Bildschirm-Fernsteuerung", "/ws/camera": "Kamera angesehen",
+    "/ws/listen": "Mikrofon mitgehoert", "/ws/talk": "Durchsage gesprochen",
+}
+POWER_NAMES = {"shutdown": "Herunterfahren", "restart": "Neustart", "sleep": "Energiesparen", "hibernate": "Ruhezustand",
+               "lock": "Sperren", "logoff": "Abmelden", "monitor_off": "Bildschirm aus", "cancel": "Abbrechen"}
+
+
+def _load_audit():
+    try:
+        if AUDIT_FILE.exists():
+            lines = AUDIT_FILE.read_text(encoding="utf-8", errors="replace").splitlines()[-400:]
+            for ln in lines:
+                try:
+                    AUDIT.append(json.loads(ln))
+                except Exception:
+                    pass
+            if len(lines) >= 400 and AUDIT_FILE.stat().st_size > 400_000:  # Datei klein halten
+                AUDIT_FILE.write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in AUDIT), encoding="utf-8")
+    except Exception:
+        pass
+
+
+def audit(who, what, detail="", ip="", ok_=True):
+    """Einen Eintrag ins Protokoll schreiben. Gleiche Aktionen kurz hintereinander werden zusammengefasst."""
+    now = int(time.time())
+    detail = str(detail or "")[:160]
+    with AUDIT_LOCK:
+        last = AUDIT[-1] if AUDIT else None
+        if last and last.get("who") == who and last.get("what") == what and now - last.get("last", last["t"]) < 60 \
+                and (last.get("detail") == detail or what in ("Tasten gedrueckt", "Lautstaerke", "Helligkeit")):
+            last["n"] = last.get("n", 1) + 1
+            last["last"] = now
+            if detail:
+                last["detail"] = detail
+            return
+        e = {"t": now, "who": who, "ip": ip, "what": what, "detail": detail, "ok": ok_}
+        AUDIT.append(e)
+        try:
+            with open(AUDIT_FILE, "a", encoding="utf-8") as f:
+                f.write(json.dumps(e, ensure_ascii=False) + "\n")
+        except Exception:
+            pass
+
+
+def audit_detail(path, data):
+    """Kurze, verstaendliche Beschreibung aus der Anfrage."""
+    if not isinstance(data, dict):
+        return ""
+    g = data.get
+    if path == "/api/power":
+        return POWER_NAMES.get(g("action"), g("action") or "")
+    if path == "/api/shell":
+        return g("cmd") or ""
+    if path == "/api/kill":
+        return f"PID {g('pid')}"
+    if path == "/api/fileop":
+        return f"{g('op', '')} {g('path') or g('src') or ''}".strip()
+    if path == "/api/toggles":
+        return f"{g('id', '')} {'an' if g('on') else 'aus'}"
+    if path == "/api/open":
+        return g("target") or g("url") or ""
+    if path == "/api/perf":
+        return g("mode") or ""
+    if path == "/api/keys":
+        return g("keys") if isinstance(g("keys"), str) else "+".join(map(str, g("keys") or []))
+    if path == "/api/windows":
+        return g("action") or ""
+    if path == "/api/sessions":
+        return "alle anderen gesperrt" if g("all_others") else "Geraet entfernt"
+    if path == "/api/update":
+        return g("action") or ("Auto-Update " + ("an" if g("auto") else "aus") if "auto" in data else "")
+    if path == "/api/clipboard":
+        return "Text gesetzt"
+    return ""
+
+
+async def api_audit(request):
+    with AUDIT_LOCK:
+        items = list(AUDIT)
+    return web.json_response(items[::-1])
+
+
+# ---------------------------------------------------------------- Ereignisse (fuer Benachrichtigungen am Handy)
+EVENTS = deque(maxlen=100)
+
+
+def event(kind, text):
+    """kind: boot, login, game, pair, alarm, battery, update"""
+    t = int(time.time() * 1000)
+    if EVENTS and EVENTS[-1]["id"] >= t:
+        t = EVENTS[-1]["id"] + 1
+    EVENTS.append({"id": t, "kind": kind, "text": text, "pc": CFG["name"]})
+    log("Ereignis:", kind, text)
+    try:  # ueberlebt Neustarts (z. B. nach einem Update)
+        (DATA / "events.json").write_text(json.dumps(list(EVENTS)[-50:]), encoding="utf-8")
+    except Exception:
+        pass
+
+
+def _load_events():
+    try:
+        old = json.loads((DATA / "events.json").read_text(encoding="utf-8"))
+        cutoff = (time.time() - 86400) * 1000
+        EVENTS.extend(e for e in old if e.get("id", 0) > cutoff)
+    except Exception:
+        pass
+
+
+async def api_events(request):
+    """Long-Polling: wartet bis zu 'wait' Sekunden auf neue Ereignisse nach 'after'."""
+    after = int(request.query.get("after", "0") or 0)
+    wait = min(int(request.query.get("wait", "0") or 0), 55)
+    end = time.time() + wait
+    while True:
+        new = [e for e in list(EVENTS) if e["id"] > after]
+        if new or time.time() >= end:
+            break
+        await asyncio.sleep(1)
+    return web.json_response({"events": new, "boot": int(psutil.boot_time()), "name": CFG["name"],
+                              "now": int(time.time() * 1000)})
+
+
 # ---------------------------------------------------------------- Login / Info
 async def api_ping(request):
     return web.json_response({"app": "pcremote", "name": CFG["name"], "version": VERSION})
@@ -291,10 +483,12 @@ async def api_login(request):
     if not hmac_eq(str(data.get("pin", "")).strip(), CFG["pin"]):
         PAIR["fails"] += 1
         log("Falsche PIN von", ip, "Versuch", PAIR["fails"])
+        audit("Unbekannt", "Falsche PIN", f"Versuch {PAIR['fails']}", ip, False)
         if PAIR["fails"] >= 5:
             PAIR["until"] = 0
             log("Kopplung nach 5 Fehlversuchen gesperrt")
             notify_pc(f"Achtung: 5 falsche PIN-Eingaben von {ip}.\nDie Kopplung wurde gesperrt.")
+            event("alarm", f"5 falsche PIN-Eingaben von {ip} - Kopplung gesperrt")
         return web.json_response({"error": "Falsche PIN"}, status=403)
     tok = secrets.token_urlsafe(32)
     name = str(data.get("device", "Handy"))[:40]
@@ -303,6 +497,8 @@ async def api_login(request):
     save_config(CFG)
     PAIR["until"] = 0  # nach erfolgreicher Kopplung sofort wieder schliessen
     log("Neues Geraet gekoppelt:", name, ip)
+    audit(name, "Neues Geraet gekoppelt", "", ip)
+    event("pair", f"Neues Geraet gekoppelt: {name} ({ip})")
     notify_pc(f"Neues Geraet gekoppelt: {name} ({ip})\n\nWarst du das nicht? Dann in der App unter "
               f"Geraete > Gekoppelte Geraete sperren oder deinstallieren.bat ausfuehren.")
     return web.json_response({"token": tok, "name": CFG["name"]})
@@ -347,6 +543,9 @@ async def api_info(request):
             "macs": mac_addresses(),
             "monitors": monitors(),
             "admin": is_admin(),
+            "tailscale": tailscale_ips(),
+            "port": CFG["port"],
+            "version": VERSION,
         }
 
     return web.json_response(await in_thread(collect))
@@ -471,7 +670,15 @@ async def api_open(request):
         return web.json_response({"error": "Kein Ziel"}, status=400)
     log("Oeffne:", target)
     if IS_WIN:
-        popen(["cmd", "/c", "start", "", target])
+        def go():
+            try:
+                os.startfile(target)  # kein cmd.exe: Zeichen wie & | ^ im Link koennen nichts ausloesen
+            except OSError:
+                import re
+                if not re.fullmatch(r"[\w.\-: ]+", target):
+                    raise
+                popen(["cmd", "/c", "start", "", target])
+        await in_thread(go)
     else:
         popen(["xdg-open", target])
     return ok()
@@ -1222,9 +1429,80 @@ def foreground():
     return exe, win_title(hwnd)
 
 
+GAME_DIRS = ("\\steamapps\\common\\", "\\epic games\\", "\\gog galaxy\\games\\", "\\riot games\\",
+             "\\xboxgames\\", "\\ea games\\", "\\ubisoft game launcher\\games\\", "\\battle.net\\",
+             "\\games\\", "\\spiele\\")
+GAME_EXES = {"minecraft.exe", "javaw.exe", "robloxplayerbeta.exe", "fortniteclient-win64-shipping.exe",
+             "valorant.exe", "valorant-win64-shipping.exe", "leagueoflegends.exe", "league of legends.exe",
+             "cs2.exe", "dota2.exe", "gta5.exe", "rocketleague.exe", "eldenring.exe", "overwatch.exe"}
+NOT_GAMES = {"steam.exe", "steamwebhelper.exe", "epicgameslauncher.exe", "galaxyclient.exe", "riotclientservices.exe",
+             "battle.net.exe", "eadesktop.exe", "upc.exe", "unitycrashhandler64.exe"}
+WATCH = {"locked": None, "game_pid": 0, "battery_warned": False}
+
+
+def is_locked():
+    """Windows-Sperrbildschirm aktiv? (SwitchDesktop klappt dann nicht)"""
+    u = ctypes.windll.user32
+    h = u.OpenInputDesktop(0, False, 0x0100)
+    if not h:
+        return True
+    try:
+        return not u.SwitchDesktop(h)
+    finally:
+        u.CloseDesktop(h)
+
+
+def game_name(hwnd):
+    """(pid, Name) des Spiels, falls das Vordergrund-Programm eines ist - sonst (0, '')."""
+    try:
+        pid = win_pid(hwnd)
+        p = psutil.Process(pid)
+        exe = p.name().lower()
+        if exe in NOT_GAMES:
+            return 0, ""
+        path = (p.exe() or "").lower()
+        if exe in GAME_EXES or any(d in path for d in GAME_DIRS):
+            title = win_title(hwnd) or ""
+            if exe == "javaw.exe" and "minecraft" not in title.lower():
+                return 0, ""
+            return pid, clean_title(title) or Path(path).stem
+    except Exception:
+        pass
+    return 0, ""
+
+
+def watch_events(hwnd):
+    """Fuer Benachrichtigungen: Anmelden, Spiele, Akku."""
+    locked = is_locked()
+    if WATCH["locked"] is True and not locked:
+        event("login", f"{CFG['name']}: Jemand hat sich angemeldet")
+    WATCH["locked"] = locked
+    if WATCH.get("game_pid") and not psutil.pid_exists(WATCH["game_pid"]):
+        WATCH["game_pid"] = 0  # Spiel beendet
+    if not locked and hwnd:
+        pid, g = game_name(hwnd)
+        if pid and pid != WATCH.get("game_pid"):
+            WATCH["game_pid"] = pid
+            event("game", f"{CFG['name']}: Spiel gestartet - {g}")
+    b = psutil.sensors_battery() if hasattr(psutil, "sensors_battery") else None
+    if b and not b.power_plugged and b.percent <= 15:
+        if not WATCH["battery_warned"]:
+            WATCH["battery_warned"] = True
+            event("battery", f"{CFG['name']}: Akku fast leer ({int(b.percent)} %)")
+    elif b and (b.power_plugged or b.percent > 25):
+        WATCH["battery_warned"] = False
+
+
 def tracker():
     """Merkt sich, welches Programm wann im Vordergrund war (nur im Arbeitsspeicher, max. 24 h)."""
+    n = 0
     while True:
+        n += 1
+        if n % 3 == 0:
+            try:
+                watch_events(ctypes.windll.user32.GetForegroundWindow())
+            except Exception as e:
+                log("Ereignisse", repr(e))
         try:
             exe, title = foreground()
             if idle_seconds() > 300:
@@ -1346,6 +1624,13 @@ def vtuple(v):
         return (0,)
 
 
+UPDATE_BASE = os.environ.get("PCREMOTE_UPDATE_BASE")  # nur fuer Tests; Signaturpruefung gilt trotzdem
+PENDING_FILE = DATA / "update_pending.json"
+UPDATE_OK_FILE = DATA / "update_ok"
+SITES = []      # offene Ports (zum Freigeben bei der Update-Uebergabe)
+LOOP = {}
+
+
 def _http_get(url, timeout=30):
     import urllib.request
     req = urllib.request.Request(url, headers={"User-Agent": "pc-remote-updater"})
@@ -1357,12 +1642,12 @@ def fetch_manifest():
     """Manifest der neuesten Version laden und die Signatur pruefen."""
     import base64
     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
-    base = f"https://github.com/{UPDATE_REPO}/releases/latest/download/"
+    base = UPDATE_BASE or f"https://github.com/{UPDATE_REPO}/releases/latest/download/"
     data = _http_get(base + "manifest.json")
     sig = base64.b64decode(_http_get(base + "manifest.sig").strip())
     Ed25519PublicKey.from_public_bytes(base64.b64decode(UPDATE_PUBKEY)).verify(sig, data)  # wirft bei Faelschung
     m = json.loads(data)
-    m["_base"] = f"https://github.com/{UPDATE_REPO}/releases/download/v{m['version']}/"
+    m["_base"] = UPDATE_BASE or f"https://github.com/{UPDATE_REPO}/releases/download/v{m['version']}/"
     return m
 
 
@@ -1401,7 +1686,7 @@ def install_update(m):
         # Sicherung der aktuellen Version
         shutil.rmtree(backup, ignore_errors=True)
         backup.mkdir()
-        for n in ("server.py", "requirements.txt", "VERSION", "web"):
+        for n in sorted(set(BACKUP_ITEMS) | {i.name for i in stage.iterdir()}):
             src = BASE / n
             if src.is_dir():
                 shutil.copytree(src, backup / n)
@@ -1420,26 +1705,202 @@ def install_update(m):
             log("Installiere neue Pakete...")
             run([sys.executable.replace("pythonw.exe", "python.exe"), "-m", "pip", "install", "--disable-pip-version-check",
                  "-q", "-r", str(BASE / "requirements.txt")], timeout=900)
-        log("Update installiert - starte neu")
+        log("Update installiert - uebergebe an neue Version")
         UPD["state"] = "restarting"
-        restart()
+        handoff(m["version"], old_req)
     except Exception as e:
         UPD.update(state="idle", error=f"Update fehlgeschlagen: {e}")
         log("Update fehlgeschlagen:", repr(e))
 
 
+BACKUP_ITEMS = ("server.py", "requirements.txt", "VERSION", "web", "install.ps1")
+
+
+def restore_backup():
+    backup = BASE / "_backup"
+    if not (backup / "server.py").exists():
+        return False
+    for item in backup.iterdir():
+        dst = BASE / item.name
+        if item.is_dir():
+            shutil.rmtree(dst, ignore_errors=True)
+            shutil.copytree(item, dst)
+        else:
+            shutil.copy2(item, dst)
+    return True
+
+
+def server_cmd():
+    args = [a for a in sys.argv[1:] if a != "--setup"]
+    return [sys.executable, str(BASE / "server.py"), *args]
+
+
+def handoff(new_version, old_req):
+    """Update-Notbremse: neue Version starten und pruefen. Startet sie nicht, kommt die alte zurueck."""
+    flags = 0x08000000 if IS_WIN else 0
+    UPDATE_OK_FILE.unlink(missing_ok=True)
+    PENDING_FILE.write_text(json.dumps({"from": VERSION, "to": new_version, "starts": 0}), encoding="utf-8")
+    loop = LOOP.get("loop")
+    if loop:  # Ports freigeben, damit die neue Version sie uebernehmen kann
+        async def stop_sites():
+            for site in SITES:
+                try:
+                    await site.stop()
+                except Exception:
+                    pass
+        try:
+            asyncio.run_coroutine_threadsafe(stop_sites(), loop).result(15)
+        except Exception as e:
+            log("Ports freigeben:", repr(e))
+    proc = subprocess.Popen(server_cmd(), cwd=str(BASE), creationflags=flags, close_fds=True)
+    end = time.time() + 120
+    while time.time() < end:
+        time.sleep(1)
+        if UPDATE_OK_FILE.exists():
+            log("Neue Version", new_version, "laeuft - alte beendet sich")
+            os._exit(0)
+        if proc.poll() is not None:
+            break
+    # neue Version ist nicht sauber gestartet -> zurueck zur alten
+    log("NOTBREMSE: Version", new_version, "startet nicht - stelle", VERSION, "wieder her")
+    try:
+        proc.kill()
+    except Exception:
+        pass
+    restore_backup()
+    if (BASE / "requirements.txt").read_text() != old_req and old_req:
+        pass  # alte Pakete sind weiterhin installiert
+    PENDING_FILE.unlink(missing_ok=True)
+    CFG["bad_version"] = new_version
+    save_config(CFG)
+    event("update", f"{CFG['name']}: Update auf {new_version} fehlgeschlagen - alte Version {VERSION} wiederhergestellt")
+    audit("PC", "Update-Notbremse", f"{new_version} -> zurueck auf {VERSION}", "", False)
+    restart()
+
+
+def startup_checks():
+    """Beim Start: Update bestaetigen, oder bei wiederholtem Absturz zurueck zur Sicherung."""
+    if not PENDING_FILE.exists():
+        return
+    try:
+        pend = json.loads(PENDING_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        PENDING_FILE.unlink(missing_ok=True)
+        return
+    if pend.get("to") != VERSION:
+        PENDING_FILE.unlink(missing_ok=True)
+        return
+    pend["starts"] = pend.get("starts", 0) + 1
+    PENDING_FILE.write_text(json.dumps(pend), encoding="utf-8")
+    if pend["starts"] > 3 and restore_backup():
+        # stuerzt immer wieder ab -> alte Version
+        log("NOTBREMSE: Version", VERSION, "stuerzt ab - zurueck zu", pend.get("from"))
+        CFG["bad_version"] = VERSION
+        save_config(CFG)
+        PENDING_FILE.unlink(missing_ok=True)
+        restart()
+        sys.exit(0)
+
+
+def confirm_running():
+    """Nach erfolgreichem Start: der alten Version Bescheid geben."""
+    try:
+        pend = json.loads(PENDING_FILE.read_text(encoding="utf-8")) if PENDING_FILE.exists() else None
+    except Exception:
+        pend = None
+    if pend is not None and pend.get("to") == VERSION:
+        UPDATE_OK_FILE.write_text(VERSION)
+        PENDING_FILE.unlink(missing_ok=True)
+        event("update", f"{CFG['name']}: PC Remote auf Version {VERSION} aktualisiert")
+        audit("PC", "Update installiert", f"{pend.get('from', '?')} -> {VERSION}")
+    elif pend is None:
+        UPDATE_OK_FILE.unlink(missing_ok=True)
+
+
+PROGRAM_FILES = Path(os.environ.get("ProgramW6432") or os.environ.get("ProgramFiles") or r"C:\Program Files")
+
+
+def is_protected():
+    """Liegt das Programm samt Python in einem Ordner, den nur Admins aendern duerfen?"""
+    pf = str(PROGRAM_FILES).lower().rstrip("\\") + "\\"
+    exe = str(Path(sys.executable).resolve()).lower()
+    base_py = str(Path(getattr(sys, "_base_executable", sys.executable)).resolve()).lower()
+    return str(BASE).lower().startswith(pf) and exe.startswith(pf) and base_py.startswith(pf)
+
+
+def ensure_firewall():
+    """Firewall: Heimnetz + Tailscale (100.64.0.0/10) fuer den Zugriff von unterwegs."""
+    out = ps("$r = Get-NetFirewallRule -DisplayName 'PC Remote*' -ErrorAction SilentlyContinue; if ($r) { "
+             "$r | Set-NetFirewallRule -RemoteAddress @('LocalSubnet','100.64.0.0/10'); 'ok' } else { 'none' }", timeout=60)
+    log("Firewall:", out.strip()[:200])
+
+
+def maybe_migrate():
+    """Alte Installation im Benutzerordner -> einmalig in den geschuetzten Programmordner umziehen."""
+    if not IS_WIN or not is_admin() or is_protected() or CFG.get("migrate_tries", 0) >= 2:
+        return
+    if not (BASE / "install.ps1").exists():
+        return
+    CFG["migrate_tries"] = CFG.get("migrate_tries", 0) + 1
+    save_config(CFG)
+    setup = PROGRAM_FILES / "PCRemote-Setup"  # nur Admins duerfen hier schreiben
+    try:
+        shutil.rmtree(setup, ignore_errors=True)
+        skip = {"_backup", "_update", "__pycache__", "config.json", "cert.pem", "key.pem", "server.log",
+                "protokoll.jsonl", "update_pending.json", "update_ok", "admin.ok"}
+        setup.mkdir(parents=True)
+        for item in BASE.iterdir():
+            if item.name in skip:
+                continue
+            if item.is_dir():
+                shutil.copytree(item, setup / item.name, ignore=shutil.ignore_patterns("__pycache__"))
+            else:
+                shutil.copy2(item, setup / item.name)
+        user = f"{os.environ.get('USERDOMAIN', '')}\\{os.environ.get('USERNAME', '')}".strip("\\")
+        script = setup / "install.ps1"
+        arg = f'-NoProfile -ExecutionPolicy Bypass -File "{script}" -Migrate -From "{BASE}" -User "{user}"'
+        log("Starte Umzug in den geschuetzten Ordner (Versuch", CFG["migrate_tries"], ")")
+        audit("PC", "Sicherheits-Umzug gestartet", str(PROGRAM_FILES / "PCRemote"))
+        out = ps("$a = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument '" + arg.replace("'", "''") + "'; "
+                 "$p = New-ScheduledTaskPrincipal -UserId 'SYSTEM' -LogonType ServiceAccount -RunLevel Highest; "
+                 "Register-ScheduledTask -TaskName 'PC Remote Umzug' -Action $a -Principal $p -Force | Out-Null; "
+                 "Start-ScheduledTask -TaskName 'PC Remote Umzug'; 'gestartet'", timeout=60)
+        log("Umzug:", out.strip()[:300])
+    except Exception as e:
+        log("Umzug fehlgeschlagen:", repr(e))
+
+
+def after_start():
+    time.sleep(10)
+    confirm_running()
+    try:
+        if LOG_FILE.exists() and LOG_FILE.stat().st_size > 3_000_000:
+            LOG_FILE.replace(LOG_FILE.with_suffix(".old.log"))
+    except Exception:
+        pass
+    if IS_WIN and is_admin():
+        try:
+            ensure_firewall()
+        except Exception as e:
+            log("Firewall", repr(e))
+        time.sleep(20)
+        maybe_migrate()
+
+
 def restart():
     flags = 0x08000000 if IS_WIN else 0
-    subprocess.Popen([sys.executable, str(BASE / "server.py")], cwd=str(BASE), creationflags=flags, close_fds=True)
+    subprocess.Popen(server_cmd(), cwd=str(BASE), creationflags=flags, close_fds=True)
     threading.Timer(1.0, lambda: os._exit(0)).start()
 
 
 def updater_loop():
+    if VERSION == "0.0.0":
+        return  # Entwicklungskopie ohne VERSION-Datei: nie selbst ueberschreiben
     time.sleep(60)
     while True:
         if CFG.get("auto_update", True):
             m = check_update()
-            if m and vtuple(m["version"]) > vtuple(VERSION):
+            if m and vtuple(m["version"]) > vtuple(VERSION) and m["version"] != CFG.get("bad_version"):
                 install_update(m)
         time.sleep(6 * 3600)
 
@@ -1661,6 +2122,176 @@ def _safe_input(ev, mon):
         log("Eingabefehler", repr(e))
 
 
+# ---------------------------------------------------------------- Selbsttest + Fehlerbericht
+def selftest():
+    """Prueft alle Funktionen auf diesem PC. Ergebnis: Liste + Text zum Teilen (ohne PIN/Schluessel)."""
+    results = []
+
+    def check(name, fn):
+        t0 = time.time()
+        try:
+            r = fn()
+            st, detail = (r if isinstance(r, tuple) else ("ok", r))
+        except Exception as e:
+            st, detail = "fehler", f"{type(e).__name__}: {e}"
+        results.append({"name": name, "status": st, "detail": str(detail)[:300], "ms": int((time.time() - t0) * 1000)})
+
+    def mods():
+        missing = []
+        for m in ("aiohttp", "psutil", "mss", "PIL", "pyautogui", "qrcode", "send2trash", "cv2", "pycaw", "comtypes",
+                  "sounddevice", "numpy", "cryptography"):
+            try:
+                __import__(m)
+            except Exception as e:
+                missing.append(f"{m} ({type(e).__name__})")
+        return ("fehler", "Fehlt: " + ", ".join(missing)) if missing else "alle vorhanden"
+
+    def admin():
+        return ("ok", "ja") if is_admin() else ("warnung", "nein - einige Schalter eingeschraenkt")
+
+    def protected():
+        if not IS_WIN:
+            return "nicht Windows"
+        return ("ok", str(BASE)) if is_protected() else ("warnung", f"Programm liegt im Benutzerordner ({BASE}) - Umzug folgt")
+
+    def screen():
+        if not mss:
+            return "fehler", "Bildschirm-Modul fehlt"
+        data, mon = _grab_pool.submit(grab, 0, 640, 50).result(20)
+        return f"{len(monitors())} Bildschirm(e), Bild {len(data) // 1024} KB"
+
+    def inputs():
+        if not pyautogui:
+            return "fehler", "Maus/Tastatur-Modul fehlt"
+        return "Maus/Tastatur bereit, Mauszeiger bei " + str(tuple(pyautogui.position()))
+
+    def cams():
+        r = list_cameras()
+        if "error" in r:
+            return "fehler", r["error"]
+        return ("ok", f"{len(r['cameras'])} Kamera(s)") if r["cameras"] else ("warnung", "keine Kamera gefunden")
+
+    def audio():
+        import sounddevice as sd
+        devs = sd.query_devices()
+        ins = sum(1 for d in devs if d["max_input_channels"] > 0)
+        outs = sum(1 for d in devs if d["max_output_channels"] > 0)
+        return ("ok" if ins and outs else "warnung"), f"{ins} Mikrofon(e), {outs} Lautsprecher"
+
+    def volume():
+        if not IS_WIN:
+            return "warnung", "nur Windows"
+        return f"Lautstaerke {round(_endpoint(0).GetMasterVolumeLevelScalar() * 100)} %"
+
+    def toggles():
+        if not IS_WIN:
+            return "warnung", "nur Windows"
+        t = toggles_get()
+        names = [x["id"] for x in t]
+        miss = [x[0] for x in TOGGLES if x[0] not in names]
+        return ("ok" if not miss else "warnung"), f"{len(t)} von {len(TOGGLES)} Schaltern" + (f" (fehlt: {', '.join(miss)})" if miss else "")
+
+    def perf():
+        if not IS_WIN:
+            return "warnung", "nur Windows"
+        return str(perf_get())
+
+    def act():
+        if not IS_WIN:
+            return "warnung", "nur Windows"
+        a = activity()
+        tabs = sum(len(w.get("tabs") or []) for b in a["browsers"] for w in b["windows"])
+        return f"{len(a['apps'])} Programme, {len(a['browsers'])} Browser, {tabs} Tabs erkannt"
+
+    def locked():
+        if not IS_WIN:
+            return "warnung", "nur Windows"
+        return "gesperrt" if is_locked() else "entsperrt"
+
+    def firewall():
+        if not IS_WIN:
+            return "warnung", "nur Windows"
+        out = ps("Get-NetFirewallRule -DisplayName 'PC Remote*' -ErrorAction SilentlyContinue | "
+                 "ForEach-Object { $_.DisplayName + ' [' + $_.Enabled + '] ' + (($_ | Get-NetFirewallAddressFilter).RemoteAddress -join ',') }", 40)
+        lines = [x for x in out.splitlines() if x.strip()]
+        return ("ok", "; ".join(lines)) if lines else ("warnung", "keine Firewall-Regel gefunden")
+
+    def task():
+        if not IS_WIN:
+            return "warnung", "nur Windows"
+        out = ps("$t = Get-ScheduledTask -TaskName 'PC Remote' -ErrorAction SilentlyContinue; if ($t) { $t.State.ToString() + ' | ' + "
+                 "$t.Principal.RunLevel + ' | ' + $t.Actions[0].Execute } else { 'fehlt' }", 40).strip()
+        return ("warnung" if "fehlt" in out else "ok"), out
+
+    def wol():
+        macs = mac_addresses()
+        return ("ok", f"{len(macs)} Netzwerkkarte(n)") if macs else ("warnung", "keine MAC-Adresse")
+
+    def tailscale():
+        ips = tailscale_ips()
+        return ("ok", "verbunden: " + ", ".join(ips)) if ips else ("info", "nicht eingerichtet (nur fuer Zugriff von unterwegs)")
+
+    def update():
+        m = fetch_manifest()
+        return f"neueste {m['version']}, Signatur gueltig" + (", ist installiert" if m["version"] == VERSION else "")
+
+    def disk():
+        u = psutil.disk_usage(str(BASE.anchor or "/"))
+        return ("ok" if u.free > 2 * 1024 ** 3 else "warnung"), f"{u.free // 1024 ** 3} GB frei"
+
+    def cert():
+        import ssl as _ssl
+        return "Sicherheitscode " + short_code(cert_fingerprint())
+
+    for name, fn in [("Python-Module", mods), ("Admin-Rechte", admin), ("Geschuetzter Ordner", protected),
+                     ("Bildschirm", screen), ("Maus & Tastatur", inputs), ("Kamera", cams), ("Audio", audio),
+                     ("Lautstaerke", volume), ("Schalter", toggles), ("Luefter/Leistung", perf), ("Aktivitaet", act),
+                     ("Sperrbildschirm-Erkennung", locked), ("Firewall", firewall), ("Autostart", task),
+                     ("Wake-on-LAN", wol), ("Tailscale", tailscale), ("Update-Server", update), ("Speicherplatz", disk),
+                     ("Zertifikat", cert)]:
+        check(name, fn)
+    home = str(Path.home())
+    info = {"version": VERSION, "pc": CFG["name"], "windows": platform.platform(), "python": sys.version.split()[0],
+            "exe": sys.executable.replace(home, "~"), "ordner": str(BASE).replace(home, "~"), "daten": str(DATA).replace(home, "~"),
+            "admin": is_admin(), "zeit": time.strftime("%Y-%m-%d %H:%M")}
+    try:
+        errs = [ln for ln in LOG_FILE.read_text(encoding="utf-8", errors="replace").splitlines()[-400:]
+                if any(k in ln for k in ("Fehler", "Error", "fehlgeschlagen", "Traceback", "NOTBREMSE"))][-15:]
+    except Exception:
+        errs = []
+    sym = {"ok": "OK  ", "warnung": "WARN", "fehler": "FEHL", "info": "INFO"}
+    lines = [f"PC Remote Selbsttest - {info['pc']} - Version {VERSION} - {info['zeit']}",
+             f"{info['windows']} | Python {info['python']} | Admin: {'ja' if info['admin'] else 'nein'}",
+             f"Programm: {info['ordner']} | Daten: {info['daten']}", ""]
+    lines += [f"[{sym.get(r['status'], r['status'])}] {r['name']}: {r['detail']}" for r in results]
+    if errs:
+        lines += ["", "Letzte Fehler im Log:"] + [e.replace(home, "~")[:220] for e in errs]
+    text = "\n".join(lines)
+    for secret in (CFG.get("pin", ""),):
+        if secret:
+            text = text.replace(secret, "******")
+    return {"info": info, "results": results, "text": text}
+
+
+async def api_selftest(request):
+    return web.json_response(await in_thread(selftest))
+
+
+def tailscale_ips():
+    import ipaddress
+    net = ipaddress.ip_network("100.64.0.0/10")
+    res = []
+    for name, addrs in psutil.net_if_addrs().items():
+        for a in addrs:
+            if a.family == socket.AF_INET:
+                try:
+                    if ipaddress.ip_address(a.address) in net:
+                        res.append(a.address)
+                except Exception:
+                    pass
+    return res
+
+
 # ---------------------------------------------------------------- Einrichtungsseite (nur lokal)
 async def setup_page(request):
     host = request.host.split(":")[0].strip("[]")
@@ -1695,6 +2326,31 @@ Sicherheitscode: <code>{short_code(fp)}</code></p>
 <li>Pruefen, dass der <b>Sicherheitscode</b> in der App genauso aussieht wie hier. Nur dann ist die Verbindung wirklich mit diesem PC.</li></ol>
 <p style="color:#8b93a5">Ohne App: im Handy-Browser {url} oeffnen (Zertifikatswarnung bestaetigen).</p>
 </div></html>"""
+    return web.Response(text=html, content_type="text/html")
+
+
+async def protokoll_page(request):
+    """Protokoll direkt am PC ansehen (Startmenue: 'PC Remote Protokoll')."""
+    import html as _h
+    host = request.host.split(":")[0].strip("[]")
+    if not is_local(request) or host not in ("localhost", "127.0.0.1", "::1"):
+        raise web.HTTPForbidden(text="Nur direkt am PC aufrufbar")
+    with AUDIT_LOCK:
+        items = list(AUDIT)[::-1]
+    rows = "".join(
+        f"<tr class={'' if e.get('ok', True) else 'bad'}><td>{time.strftime('%d.%m. %H:%M:%S', time.localtime(e['t']))}</td>"
+        f"<td>{_h.escape(e.get('who', ''))}<small>{_h.escape(e.get('ip', ''))}</small></td>"
+        f"<td>{_h.escape(e.get('what', ''))}{' (' + str(e['n']) + 'x)' if e.get('n', 1) > 1 else ''}</td>"
+        f"<td>{_h.escape(e.get('detail', ''))}</td></tr>" for e in items) or "<tr><td colspan=4>Noch keine Eintraege</td></tr>"
+    html = f"""<!doctype html><html lang=de><meta charset=utf-8><title>PC Remote Protokoll</title>
+<meta http-equiv=refresh content=30>
+<style>body{{font-family:Segoe UI,system-ui,sans-serif;background:#0f1115;color:#e8eaf0;padding:24px}}
+table{{border-collapse:collapse;width:100%}}td,th{{padding:8px 10px;border-bottom:1px solid #262b36;text-align:left;vertical-align:top}}
+th{{color:#8b93a5;font-weight:600}}small{{display:block;color:#8b93a5}}tr.bad td{{color:#ff6b6b}}</style>
+<h1>PC Remote &ndash; Protokoll ({_h.escape(CFG['name'])})</h1>
+<p style="color:#8b93a5">Alle Aktionen, die von gekoppelten Handys ausgefuehrt wurden. Neueste oben. Aktualisiert sich alle 30 Sekunden.
+Fremdes Geraet? In der App unter Geraete &rarr; Gekoppelte Geraete sperren.</p>
+<table><tr><th>Zeit</th><th>Geraet</th><th>Aktion</th><th>Details</th></tr>{rows}</table></html>"""
     return web.Response(text=html, content_type="text/html")
 
 
@@ -1746,6 +2402,9 @@ def make_app():
     r.add_post("/api/volume", api_volume)
     r.add_get("/ws/listen", ws_listen)
     r.add_get("/ws/talk", ws_talk)
+    r.add_get("/api/audit", api_audit)
+    r.add_get("/api/events", api_events)
+    r.add_get("/api/selftest", api_selftest)
     app.cleanup_ctx.append(keep_awake_loop)
     r.add_static("/", WEB, show_index=False)
     return app
@@ -1754,6 +2413,10 @@ def make_app():
 async def serve():
     import ssl as _ssl
     port = CFG["port"]
+    LOOP["loop"] = asyncio.get_running_loop()
+    startup_checks()
+    _load_audit()
+    _load_events()
     ensure_cert()
     if IS_WIN:
         threading.Thread(target=tracker, daemon=True).start()
@@ -1766,7 +2429,9 @@ async def serve():
     await runner.setup()
     for attempt in range(30):  # nach einem Update laeuft die alte Version evtl. noch kurz
         try:
-            await web.TCPSite(runner, "0.0.0.0", port, ssl_context=ctx).start()
+            site = web.TCPSite(runner, "0.0.0.0", port, ssl_context=ctx)
+            await site.start()
+            SITES.append(site)
             break
         except OSError:
             await asyncio.sleep(1)
@@ -1776,15 +2441,21 @@ async def serve():
     # Einrichtungsseite nur lokal und ohne Zertifikatswarnung
     local = web.Application(middlewares=[middleware])
     local.router.add_get("/setup", setup_page)
+    local.router.add_get("/protokoll", protokoll_page)
     lr = web.AppRunner(local, access_log=None)
     await lr.setup()
     for attempt in range(30):
         try:
-            await web.TCPSite(lr, "127.0.0.1", port + 1).start()
+            lsite = web.TCPSite(lr, "127.0.0.1", port + 1)
+            await lsite.start()
+            SITES.append(lsite)
             break
         except OSError:
             await asyncio.sleep(1)
     log(f"PC Remote {VERSION} laeuft: https://{lan_ip()}:{port}/  Sicherheitscode {short_code(cert_fingerprint())}")
+    if time.time() - psutil.boot_time() < 600:
+        event("boot", f"{CFG['name']} wurde eingeschaltet")
+    threading.Thread(target=after_start, daemon=True).start()
     if "--setup" in sys.argv:
         import webbrowser
         threading.Timer(1.0, lambda: webbrowser.open(f"http://localhost:{port + 1}/setup")).start()

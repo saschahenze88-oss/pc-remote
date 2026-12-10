@@ -82,19 +82,34 @@ function confirmBox(title, okLabel = 'Ja', danger = true) {
 const NATIVE = window.Native || null;
 const tunnels = {};
 function hostOf(d) { if (!d.host && d.url) d.host = d.url.replace(/^\w+:\/\//, ''); return d.host; }
+// Weg zum Gerät: im Heimnetz die normale Adresse, unterwegs die Tailscale-Adresse (gleiches Zertifikat!)
+const via = {};
+const routeOf = d => via[d.id] || hostOf(d);
+function routes(d) { const port = hostOf(d).split(':')[1] || '8765'; return [...new Set([routeOf(d), hostOf(d), ...(d.ts || []).map(ip => ip + ':' + port)])]; }
+function dropTunnels(d) { Object.keys(tunnels).forEach(k => { if (k.startsWith(d.id + '|')) delete tunnels[k]; }); }
 function base(d) {
-  if (!NATIVE) return 'https://' + hostOf(d);
-  if (!tunnels[d.id]) {
-    const r = JSON.parse(NATIVE.tunnel(hostOf(d), d.fp || ''));
+  const h = routeOf(d);
+  if (!NATIVE) return 'https://' + h;
+  const key = d.id + '|' + h;
+  if (!tunnels[key]) {
+    const r = JSON.parse(NATIVE.tunnel(h, d.fp || ''));
     if (r.error) throw new Error(r.error);
-    tunnels[d.id] = 'http://127.0.0.1:' + r.port;
+    tunnels[key] = 'http://127.0.0.1:' + r.port;
   }
-  return tunnels[d.id];
+  return tunnels[key];
 }
 function secErr(d) {
   if (!NATIVE) return null;
-  const e = NATIVE.lastError(hostOf(d));
+  const e = NATIVE.lastError(routeOf(d));
   return e ? new Error('⚠ ' + e) : null;
+}
+
+/* ---------- Fingerabdruck bei gefährlichen Aktionen ---------- */
+let _gid = 0; const _gcb = {};
+window.nativeConfirmed = (id, ok) => { const f = _gcb[id]; delete _gcb[id]; if (f) f(!!ok); };
+async function guard(title, okLabel = 'Bestätigen') {
+  if (NATIVE && NATIVE.confirm) return new Promise(res => { const id = ++_gid; _gcb[id] = res; NATIVE.confirm(id, title); });
+  return confirmBox(title, okLabel);
 }
 const codeOf = fp => (fp || '').slice(0, 16).replace(/(.{4})(?!$)/g, '$1-');
 
@@ -149,7 +164,7 @@ async function login(host, pin, existing, knownFp) {
     if (!okCode) throw new Error('Abgebrochen – Code stimmte nicht. Nicht verbinden!');
   }
   const d = Object.assign(existing || { id: Math.random().toString(36).slice(2, 10), macs: [], apps: null }, { host, fp, token: j.token, name: (existing && existing.customName) ? existing.name : j.name });
-  delete d.url; delete tunnels[d.id];
+  delete d.url; dropTunnels(d);
   saveDev(d);
   if (!store.cur || !devs().find(x => x.id === store.cur)) store.cur = d.id;
   return d;
@@ -193,13 +208,22 @@ function updateHeader() {
 }
 
 /* ---------- Geräte ---------- */
-async function ping(d) {
+async function pingRoute(d, h) {
+  const old = via[d.id]; via[d.id] = h;
   try {
     const ctl = new AbortController(); setTimeout(() => ctl.abort(), 3000);
     const r = await fetch(base(d) + '/api/ping', { signal: ctl.signal });
     if (!r.ok) throw 0;
-    const pj = await r.json().catch(() => ({}));
-    status[d.id] = { online: true, info: status[d.id]?.info, version: pj.version };
+    return await r.json().catch(() => ({}));
+  } catch (e) { via[d.id] = old; throw e; }
+}
+async function ping(d) {
+  try {
+    let pj = null;
+    for (const h of routes(d)) { try { pj = await pingRoute(d, h); break; } catch {} }
+    if (!pj) throw 0;
+    if (routeOf(d) === hostOf(d)) delete via[d.id];
+    status[d.id] = { online: true, info: status[d.id]?.info, version: pj.version, remote: routeOf(d) !== hostOf(d) };
     if (d.token) {
       try {
         const info = await api('/api/info', undefined, { dev: d, timeout: 6000 });
@@ -207,6 +231,7 @@ async function ping(d) {
         const macs = (info.macs || []).filter(m => m.up || m.ip).map(m => m.mac);
         const all = [...new Set([...macs, ...(d.macs || [])])].slice(0, 6);
         if (JSON.stringify(all) !== JSON.stringify(d.macs)) { d.macs = all; saveDev(d); }
+        if (info.tailscale && JSON.stringify(info.tailscale) !== JSON.stringify(d.ts || [])) { d.ts = info.tailscale; saveDev(d); }
       } catch {}
     }
   } catch { status[d.id] = { online: false, info: status[d.id]?.info, err: secErr(d)?.message }; }
@@ -223,6 +248,7 @@ function renderDevices() {
     const on = st ? st.online : null;
     const meta = [hostOf(d)];
     if (st?.err) meta.push(st.err);
+    if (on && st.remote) meta.push('🌍 unterwegs über Tailscale');
     if (on && i) { meta.push('CPU ' + Math.round(i.cpu) + '%'); meta.push('RAM ' + Math.round(i.ram.used / i.ram.total * 100) + '%'); if (i.battery) meta.push('🔋' + Math.round(i.battery.percent) + '%' + (i.battery.plugged ? '⚡' : '')); }
     else if (on === false) meta.push('offline');
     return `<div class="dev ${c && c.id === d.id ? 'cur' : ''}">
@@ -263,7 +289,7 @@ function editDev(id) {
   const d = devs().find(x => x.id === id);
   menu(d.name, [
     { label: '✎ Umbenennen', fn: async () => { const n = await ask('Name', d.name); if (n) { d.name = n; d.customName = true; saveDev(d); renderDevices(); updateHeader(); } } },
-    { label: '🌐 Adresse ändern', fn: async () => { const u = await ask('Adresse (IP)', hostOf(d)); if (u) { d.host = normHost(u); delete tunnels[d.id]; saveDev(d); pingAll(); } } },
+    { label: '🌐 Adresse ändern', fn: async () => { const u = await ask('Adresse (IP)', hostOf(d)); if (u) { d.host = normHost(u); delete via[d.id]; dropTunnels(d); saveDev(d); pingAll(); } } },
     { label: '📱 Gekoppelte Handys / Zugriff sperren', fn: () => sessions(d) },
     { label: '🛡 Sicherheitscode anzeigen', fn: () => toast(d.fp ? 'Sicherheitscode: ' + codeOf(d.fp) : 'Im Browser-Modus nicht verfügbar') },
     { label: '🔑 Neu anmelden (PIN)', fn: () => relogin(d) },
@@ -319,9 +345,10 @@ async function power(action, dev = cur()) {
   const p = POWER.find(x => x[0] === action);
   if (action === 'timer') {
     const m = await ask('Herunterfahren in wie vielen Minuten?', '30'); if (!m) return;
+    if (!(await guard(`${dev.name} in ${m} Min. herunterfahren?`))) return;
     return act(() => api('/api/power', { action: 'shutdown', delay: Math.round(parseFloat(m) * 60) }, { dev }), `${dev.name} fährt in ${m} Min. herunter`)();
   }
-  if (p[3] && !(await confirmBox(`${dev.name}: ${p[2]}?`, p[2]))) return;
+  if (p[3] && !(await guard(`${dev.name}: ${p[2]}?`, p[2]))) return;
   act(() => api('/api/power', { action }, { dev }), `${p[2]}: gesendet`)();
 }
 $$('[data-keys]').forEach(b => b.onclick = act(() => api('/api/keys', { keys: b.dataset.keys.split('+'), times: +(b.dataset.times || 1) })));
@@ -399,7 +426,7 @@ const Files = {
     items.push({ label: '🖥 Am PC öffnen', fn: act(() => api('/api/fileop', { op: 'open', path: it.path }), 'Am PC geöffnet') });
     if (!it.drive && !it.fav) {
       items.push({ label: '✎ Umbenennen', fn: async () => { const n = await ask('Neuer Name', it.name); if (n && n !== it.name) act(async () => { await api('/api/fileop', { op: 'rename', path: it.path, name: n }); this.load(this.path); }, 'Umbenannt')(); } });
-      items.push({ label: '🗑 Löschen (Papierkorb)', cls: 'danger', fn: async () => { if (await confirmBox(`„${it.name}“ in den Papierkorb?`, 'Löschen')) act(async () => { await api('/api/fileop', { op: 'delete', path: it.path }); this.load(this.path); }, 'Gelöscht')(); } });
+      items.push({ label: '🗑 Löschen (Papierkorb)', cls: 'danger', fn: async () => { if (await guard(`„${it.name}“ in den Papierkorb?`, 'Löschen')) act(async () => { await api('/api/fileop', { op: 'delete', path: it.path }); this.load(this.path); }, 'Gelöscht')(); } });
     }
     menu(it.name, items);
   },
@@ -452,13 +479,18 @@ function renderProcs() {
   const f = $('#procFilter').value.toLowerCase();
   $('#procList').innerHTML = procs.filter(p => !f || (p.name || '').toLowerCase().includes(f)).slice(0, 80).map(p =>
     `<div class="item"><div class="tx"><div class="t1">${esc(p.name)}</div><div class="t2">PID ${p.pid} · ${fmtB(p.mem)}</div></div><div class="acts"><button data-kill="${p.pid}" data-n="${esc(p.name)}">Beenden</button></div></div>`).join('');
-  $$('[data-kill]').forEach(b => b.onclick = async () => { if (await confirmBox(`${b.dataset.n} beenden?`, 'Beenden')) act(async () => { await api('/api/kill', { pid: +b.dataset.kill }); setTimeout(loadProcs, 500); }, 'Beendet')(); });
+  $$('[data-kill]').forEach(b => b.onclick = async () => { if (await guard(`${b.dataset.n} beenden?`, 'Beenden')) act(async () => { await api('/api/kill', { pid: +b.dataset.kill }); setTimeout(loadProcs, 500); }, 'Beendet')(); });
 }
 $('#procFilter').oninput = renderProcs;
 $('#procRefresh').onclick = loadProcs;
 const hist = JSON.parse(localStorage.hist || '[]'); let hi = -1;
+let termOkUntil = 0;  // Terminal: einmal bestätigen, dann 5 Minuten frei
 async function runCmd(cmd) {
   const out = $('#termOut');
+  if (Date.now() > termOkUntil) {
+    if (!(await guard('Terminal-Befehle am PC ausführen?'))) return;
+    termOkUntil = Date.now() + 5 * 60e3;
+  }
   out.textContent += `\nPS> ${cmd}\n`; out.scrollTop = 1e9;
   try {
     const r = await api('/api/shell', { cmd, timeout: 120 }, { timeout: 125000 });
@@ -819,10 +851,10 @@ async function voiceCommand(raw) {
   if (has(/kühl|turbo aus/)) return setPerf({ mode: 'kuehl' }, 'Kühl-Modus');
   if (has(/volle leistung|vollgas|turbo|lüfter (an|hoch|mehr)|maximal/)) return setPerf({ mode: 'max' }, 'Volle Leistung');
   if (has(/einschalten|anschalten|aufwecken|starte? (den )?(pc|laptop|computer)$|mach.*\ban\b/)) return wake(dev.id);
-  if (has(/neu ?start/)) { if (await confirmBox(`${dev.name} neu starten?`, 'Neustart')) act(() => api('/api/power', { action: 'restart' }, { dev }), 'Neustart')(); return; }
+  if (has(/neu ?start/)) { if (await guard(`${dev.name} neu starten?`, 'Neustart')) act(() => api('/api/power', { action: 'restart' }, { dev }), 'Neustart')(); return; }
   if (has(/herunterfahren|ausschalten|abschalten|\baus\b|ausmachen/)) {
     if ((m = low.match(/in (\d+) ?min/))) return act(() => api('/api/power', { action: 'shutdown', delay: +m[1] * 60 }, { dev }), `Aus in ${m[1]} Min.`)();
-    if (await confirmBox(`${dev.name} ausschalten?`, 'Ausschalten')) act(() => api('/api/power', { action: 'shutdown' }, { dev }), 'Fährt herunter')(); return;
+    if (await guard(`${dev.name} ausschalten?`, 'Ausschalten')) act(() => api('/api/power', { action: 'shutdown' }, { dev }), 'Fährt herunter')(); return;
   }
   if (has(/sperr/)) return act(() => api('/api/power', { action: 'lock' }, { dev }), 'Gesperrt')();
   if (has(/schlaf|energie ?spar|standby/)) return act(() => api('/api/power', { action: 'sleep' }, { dev }), 'Schlafen')();
@@ -1085,6 +1117,130 @@ async function showUpdates() {
 }
 $('#updBtn').onclick = showUpdates;
 
+/* ---------- Protokoll ---------- */
+const tm = t => new Date(t * 1000).toLocaleString('de', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+async function showAudit(dev = cur()) {
+  try {
+    const l = await api('/api/audit', undefined, { dev });
+    sheet(`<h3>📜 Protokoll – ${esc(dev.name)}</h3><p class="hint" style="margin:0 0 6px">Wer hat wann was gemacht. Am PC: Startmenü → „PC Remote Protokoll“.</p>` +
+      (l.length ? l.slice(0, 150).map(e => `<div class="item ${e.ok === false ? 'bad' : ''}"><div class="tx"><div class="t1">${esc(e.what)}${e.n > 1 ? ` <small>(${e.n}×)</small>` : ''}</div>
+        <div class="t2">${tm(e.t)} · ${esc(e.who)}${e.detail ? ' · ' + esc(e.detail) : ''}</div></div></div>`).join('') : '<p class="hint">Noch keine Einträge.</p>') +
+      `<button class="btn" onclick="closeSheet()">Schließen</button>`);
+  } catch (e) { toast(e.message, true); }
+}
+$('#auditBtn').onclick = () => showAudit();
+
+/* ---------- Selbsttest ---------- */
+const ST_ICON = { ok: '✅', warnung: '⚠️', fehler: '❌', info: 'ℹ️' };
+async function selfTest(dev = cur()) {
+  if (!dev) return;
+  sheet(`<h3>🩺 Selbsttest – ${esc(dev.name)}</h3><p class="hint">Prüfe alle Funktionen… (bis zu 1 Minute)</p>`);
+  try {
+    const r = await api('/api/selftest', undefined, { dev, timeout: 120000 });
+    const app = NATIVE ? JSON.parse(NATIVE.appVersion()) : null;
+    const text = r.text + `\n\nHandy: ${phoneName()} | App ${app ? app.name + ' (' + app.code + ')' : 'Browser'} | Oberfläche ${UI_VERSION} | Verbindung: ${status[dev.id]?.remote ? 'Tailscale' : 'Heimnetz'}`;
+    const bad = r.results.filter(x => x.status === 'fehler').length, warn = r.results.filter(x => x.status === 'warnung').length;
+    sheet(`<h3>🩺 Selbsttest – ${esc(dev.name)}</h3>
+      <p class="hint" style="margin:0 0 6px">${bad ? `❌ ${bad} Fehler` : '✅ Keine Fehler'}${warn ? ` · ⚠️ ${warn} Hinweise` : ''} · Version ${esc(r.info.version)}</p>` +
+      r.results.map(x => `<div class="item"><span class="ic">${ST_ICON[x.status] || '•'}</span><div class="tx"><div class="t1">${esc(x.name)}</div><div class="t2" style="white-space:normal">${esc(x.detail)}</div></div></div>`).join('') +
+      `<button class="btn primary" id="stShare">📤 Fehlerbericht teilen</button><button class="btn" onclick="closeSheet()">Schließen</button>`, box => {
+      box.querySelector('#stShare').onclick = () => shareText('PC Remote Fehlerbericht', text);
+    });
+  } catch (e) { closeSheet(); toast(e.message, true); }
+}
+function shareText(title, text) {
+  if (NATIVE && NATIVE.shareText) return NATIVE.shareText(title, text);
+  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => toast('Bericht kopiert – jetzt z. B. in WhatsApp einfügen'), () => {
+    sheet(`<h3>Fehlerbericht</h3><textarea style="width:100%;height:50vh">${esc(text)}</textarea><button class="btn" onclick="closeSheet()">Schließen</button>`);
+  });
+}
+$('#testBtn').onclick = () => selfTest();
+
+/* ---------- Von unterwegs (Tailscale) ---------- */
+function showRemote() {
+  const l = devs().filter(d => d.token);
+  const rows = l.map(d => `<div class="item"><span class="ic">${d.ts && d.ts.length ? '✅' : '⚪'}</span><div class="tx"><div class="t1">${esc(d.name)}</div>
+    <div class="t2">${d.ts && d.ts.length ? 'Bereit: ' + esc(d.ts.join(', ')) + (status[d.id]?.remote ? ' · gerade unterwegs verbunden 🌍' : '') : 'Tailscale am PC noch nicht eingerichtet'}</div></div></div>`).join('');
+  sheet(`<h3>🌍 Von unterwegs steuern</h3>
+    <p class="hint" style="margin:0">Mit <b>Tailscale</b> (kostenlos) sind Handy und PCs auch unterwegs in einem privaten, verschlüsselten Netz. Nichts wird ins Internet geöffnet – PC Remote bleibt zusätzlich an das Zertifikat deines PCs gebunden.</p>
+    ${rows}
+    <ol>
+      <li>Am <b>PC und Laptop</b>: <b>tailscale.com/download</b> öffnen, installieren und mit Google/Microsoft anmelden.</li>
+      <li>Auf dem <b>Handy</b>: App <b>„Tailscale“</b> aus dem Play Store/AppGallery installieren, <b>mit demselben Konto</b> anmelden und einschalten.</li>
+      <li>Einmal hier im WLAN die App öffnen – PC Remote merkt sich die Tailscale-Adresse automatisch (oben erscheint ✅).</li>
+      <li>Fertig: Unterwegs einfach Tailscale am Handy einschalten und PC Remote wie gewohnt benutzen.</li>
+    </ol>
+    <p class="hint" style="margin:0">Hinweis: Einschalten (Wake-on-LAN) geht nur im Heimnetz. Ein PC, der aus ist, kann unterwegs nicht geweckt werden.</p>
+    <button class="btn" onclick="closeSheet()">Schließen</button>`);
+}
+$('#remoteBtn').onclick = showRemote;
+
+/* ---------- Benachrichtigungen ---------- */
+const NOTIFY_KINDS = [['boot', '⚡ PC/Laptop wurde eingeschaltet'], ['login', '👤 Jemand hat sich angemeldet'], ['game', '🎮 Spiel gestartet'],
+  ['pair', '📱 Neues Handy gekoppelt'], ['alarm', '🚨 Falsche PIN-Eingaben (Angriff?)'], ['battery', '🪫 Laptop-Akku fast leer'], ['update', '🔄 Updates']];
+function notifyCfg() { try { return Object.assign({ on: false, kinds: Object.fromEntries(NOTIFY_KINDS.map(k => [k[0], true])) }, JSON.parse(localStorage.notify || '{}')); } catch { return { on: false, kinds: {} }; } }
+function applyNotify() { try { if (NATIVE && NATIVE.setNotify) NATIVE.setNotify(JSON.stringify(notifyCfg())); } catch {} }
+function showNotify() {
+  if (!NATIVE || !NATIVE.setNotify) return toast(NATIVE ? 'Dafür bitte zuerst das App-Update installieren (🔄 Updates)' : 'Geht nur in der Android-App', true);
+  const c = notifyCfg();
+  sheet(`<h3>🔔 Benachrichtigungen</h3>
+    <label class="chk"><input type="checkbox" id="nOn" ${c.on ? 'checked' : ''}><b>Benachrichtigungen einschalten</b></label>
+    ${NOTIFY_KINDS.map(([k, l]) => `<label class="chk"><input type="checkbox" data-k="${k}" ${c.kinds[k] !== false ? 'checked' : ''}>${l}</label>`).join('')}
+    <p class="hint" style="margin:0">Die App hält dafür eine kleine, stromsparende Verbindung zu deinen Geräten (Hinweis „PC Remote wacht“). Bei Honor ggf. unter Einstellungen → Akku → App-Start „PC Remote“ auf <b>manuell verwalten</b> und alles erlauben.</p>
+    <button class="btn primary" id="nSave">Speichern</button>`, box => {
+    box.querySelector('#nSave').onclick = () => {
+      const n = { on: box.querySelector('#nOn').checked, kinds: {} };
+      box.querySelectorAll('[data-k]').forEach(i => n.kinds[i.dataset.k] = i.checked);
+      localStorage.notify = JSON.stringify(n); applyNotify(); closeSheet();
+      toast(n.on ? 'Benachrichtigungen an 🔔' : 'Benachrichtigungen aus');
+    };
+  });
+}
+$('#notifyBtn').onclick = showNotify;
+
+/* ---------- Teilen → PC Remote (Fotos, Dateien, Links vom Handy an den PC) ---------- */
+async function handleShare() {
+  if (!NATIVE || !NATIVE.pendingShare) return;
+  let s; try { s = JSON.parse(NATIVE.pendingShare() || 'null'); } catch { return; }
+  if (!s || (!s.text && !(s.files || []).length)) return;
+  const targets = devs().filter(d => d.token);
+  if (!targets.length) return toast('Bitte zuerst einen PC koppeln', true);
+  if (!Object.keys(status).length) await pingAll();
+  let dev = targets.length === 1 ? targets[0] : null;
+  if (!dev) {
+    const id = await choose('An welches Gerät senden?', targets.map(d => [(status[d.id]?.online ? '🟢 ' : '⚪ ') + d.name, d.id]));
+    dev = targets.find(d => d.id === id); if (!dev) return;
+  }
+  const files = s.files || [];
+  if (files.length) {
+    const dir = '~/Downloads/PC Remote';
+    try {
+      let done = 0;
+      for (const f of files) {
+        toast(`Sende ${files.length > 1 ? (done + 1) + '/' + files.length + ': ' : ''}${f.name}…`);
+        const blob = await (await fetch(`/share/${s.key}/${f.i}`)).blob();
+        const fd = new FormData(); fd.append('file', blob, f.name);
+        const r = await api('/api/upload?dir=' + encodeURIComponent(dir), fd, { dev, timeout: 30 * 60000 });
+        f.path = r.paths && r.paths[0]; done++;
+      }
+      const what = files.length === 1 ? files[0].name : files.length + ' Dateien';
+      const open = await choose(`✅ ${what} ist auf ${dev.name} (Downloads\\PC Remote)`, [['🖥 Am PC öffnen', 'file'], ['📂 Ordner am PC öffnen', 'dir'], ['Fertig', '']]);
+      if (open === 'file') for (const f of files.slice(0, 5)) if (f.path) await api('/api/fileop', { op: 'open', path: f.path }, { dev }).catch(() => {});
+      const folder = (files[0].path || '').replace(/[\\/][^\\/]*$/, '');
+      if (open === 'dir' && folder) await api('/api/fileop', { op: 'open', path: folder }, { dev }).catch(e => toast(e.message, true));
+    } catch (e) { toast('Senden fehlgeschlagen: ' + e.message, true); }
+    return;
+  }
+  const text = s.text.trim();
+  const url = (text.match(/https?:\/\/[^\s<>"]+/) || [])[0];
+  const opts = url ? [['🌐 Am PC im Browser öffnen', 'open'], ['📋 In die Zwischenablage des PCs', 'clip']] : [['📋 In die Zwischenablage des PCs', 'clip'], ['🔊 Vom PC vorlesen lassen', 'say']];
+  const how = await choose(`An ${dev.name}: ${text.length > 80 ? text.slice(0, 80) + '…' : text}`, opts);
+  if (how === 'open') act(() => api('/api/open', { target: url }, { dev }), 'Am PC geöffnet 🌐')();
+  if (how === 'clip') act(() => api('/api/clipboard', { text }, { dev }), 'Ist in der Zwischenablage des PCs 📋')();
+  if (how === 'say') say(text, dev);
+}
+window.onShare = handleShare;
+
 /* ---------- Kopplung per QR-Code (pcremote://pair?...) ---------- */
 window.handlePairLink = async link => {
   try {
@@ -1113,7 +1269,9 @@ function refreshAll() { pingAll().then(() => show(view)); }
   const start = devs().length ? (localStorage.view && localStorage.view !== 'screen' ? localStorage.view : 'devices') : 'devices';
   show(start);
   if (NATIVE) NATIVE.uiOk();
+  applyNotify();
   await pingAll();
+  handleShare();
   if (localStorage.uiUpdated) { toast('Oberfläche aktualisiert auf ' + localStorage.uiUpdated + ' ✅'); delete localStorage.uiUpdated; }
   autoUiUpdate();
   autoAppUpdateCheck();
