@@ -710,8 +710,263 @@ const Home = (() => {
 
   const ICON = { tv: '📺', projector: '📽', soundbar: '🔊', receiver: '🎚', speaker: '🔈', streaming: '📡', settop: '📡', bluray: '💿', console: '🎮', monitor: '🖥',
     ac: '❄️', fan: '🌀', purifier: '🍃', heater: '🔥', humidifier: '💧', light: '💡', fireplace: '🔥', vacuum: '🤖', audio: '📻',
-    samsung: '📺', lg: '📺', atv: '📺', roku: '📺', roomba: '🤖', hue: '💡', govee: '💡', switchbot: '🔘', shelly: '🔌', tasmota: '🔌', wled: '🌈' };
+    samsung: '📺', lg: '📺', atv: '📺', roku: '📺', roomba: '🤖', hue: '💡', govee: '💡', ps: '🎮', btpad: '🎮', switchbot: '🔘', shelly: '🔌', tasmota: '🔌', wled: '🌈' };
   const iconOf = d => d.icon || ICON[d.kind === 'ir' ? d.cat : d.kind] || '📦';
+
+  /* ================================================================ Handy als Tastatur & Controller (Bluetooth) ================================================================ */
+  const Hid = {
+    state: 'off', name: '', addr: '', err: '', subs: [],
+    ok() { try { return hasN('hidInfo') && JSON.parse(N.hidInfo()).ok; } catch { return false; } },
+    on(f) { this.subs.push(f); return () => { this.subs = this.subs.filter(x => x !== f); }; },
+    emit() { this.subs.slice().forEach(f => { try { f(this); } catch {} }); },
+    wait(states, ms) {
+      return new Promise((res, rej) => {
+        if (states.includes(this.state)) return res();
+        const t = setTimeout(() => { off(); rej(new Error(this.err || 'Keine Antwort – ist Bluetooth an?')); }, ms);
+        const off = this.on(() => { if (states.includes(this.state)) { clearTimeout(t); off(); res(); } else if (this.err && this.state === 'error') { clearTimeout(t); off(); rej(new Error(this.err)); } });
+      });
+    },
+    async ready() { if (this.state === 'off' || this.state === 'error') { this.err = ''; this.state = 'starting'; this.emit(); N.hidStart(); } await this.wait(['ready', 'connected'], 10000); },
+    devices() { try { return JSON.parse(N.hidDevices() || '[]'); } catch { return []; } },
+    async connect(addr) {
+      await this.ready();
+      if (this.state === 'connected' && this.addr === addr) return;
+      const r = N.hidConnect(addr); if (r !== 'ok') throw new Error(r);
+      await this.wait(['connected'], 12000);
+    },
+    send(id, bytes) { return !!(hasN('hidSend') && N.hidSend(id, b64e(Uint8Array.from(bytes)))); },
+    stop() { if (hasN('hidStop')) N.hidStop(); this.state = 'off'; this.emit(); },
+  };
+  window.nativeHid = (kind, name, addr) => {
+    if (kind === 'ready') { if (Hid.state !== 'connected') Hid.state = 'ready'; }
+    else if (kind === 'connected') { Hid.state = 'connected'; Hid.name = name; Hid.addr = addr; }
+    else if (kind === 'disconnected') { if (Hid.addr === addr) { Hid.state = 'ready'; Hid.addr = ''; Hid.name = ''; } }
+    else if (kind === 'unregistered') { Hid.state = 'off'; }
+    else if (kind === 'error') { Hid.state = 'error'; Hid.err = name; }
+    Hid.emit();
+  };
+
+  // Tastatur: Zeichen -> USB-Tastencode (+ Umschalt/AltGr). Der Empfänger bestimmt das Layout (meist DE oder US).
+  const KB = {
+    layout: () => localStorage.homeKbLayout || 'de',
+    SHIFT: 0x02, ALTGR: 0x40,
+    map(ch, layout) {
+      const U = {}; // Zeichen -> [Modifier, Code]
+      for (let i = 0; i < 26; i++) { U[String.fromCharCode(97 + i)] = [0, 4 + i]; U[String.fromCharCode(65 + i)] = [2, 4 + i]; }
+      '1234567890'.split('').forEach((c, i) => { U[c] = [0, 0x1e + i]; });
+      Object.assign(U, { ' ': [0, 0x2c], '\n': [0, 0x28], '\t': [0, 0x2b] });
+      if (layout === 'us') {
+        '!@#$%^&*()'.split('').forEach((c, i) => { U[c] = [2, 0x1e + i]; });
+        Object.assign(U, { '-': [0, 0x2d], '_': [2, 0x2d], '=': [0, 0x2e], '+': [2, 0x2e], '[': [0, 0x2f], '{': [2, 0x2f], ']': [0, 0x30], '}': [2, 0x30], '\\': [0, 0x31], '|': [2, 0x31],
+          ';': [0, 0x33], ':': [2, 0x33], "'": [0, 0x34], '"': [2, 0x34], '`': [0, 0x35], '~': [2, 0x35], ',': [0, 0x36], '<': [2, 0x36], '.': [0, 0x37], '>': [2, 0x37], '/': [0, 0x38], '?': [2, 0x38] });
+      } else {
+        Object.assign(U, { y: [0, 0x1d], Y: [2, 0x1d], z: [0, 0x1c], Z: [2, 0x1c],
+          '!': [2, 0x1e], '"': [2, 0x1f], '§': [2, 0x20], '$': [2, 0x21], '%': [2, 0x22], '&': [2, 0x23], '/': [2, 0x24], '(': [2, 0x25], ')': [2, 0x26], '=': [2, 0x27],
+          'ß': [0, 0x2d], '?': [2, 0x2d], '´': [0, 0x2e], '`': [2, 0x2e], 'ü': [0, 0x2f], 'Ü': [2, 0x2f], '+': [0, 0x30], '*': [2, 0x30], '#': [0, 0x32], "'": [2, 0x32],
+          'ö': [0, 0x33], 'Ö': [2, 0x33], 'ä': [0, 0x34], 'Ä': [2, 0x34], '^': [0, 0x35], '°': [2, 0x35], ',': [0, 0x36], ';': [2, 0x36], '.': [0, 0x37], ':': [2, 0x37],
+          '-': [0, 0x38], '_': [2, 0x38], '<': [0, 0x64], '>': [2, 0x64],
+          '@': [0x40, 0x14], '€': [0x40, 0x08], '[': [0x40, 0x25], ']': [0x40, 0x26], '{': [0x40, 0x24], '}': [0x40, 0x27], '\\': [0x40, 0x2d], '|': [0x40, 0x64], '~': [0x40, 0x30] });
+      }
+      return U[ch] || null;
+    },
+    report(mod, codes) { const r = [mod & 255, 0, 0, 0, 0, 0, 0, 0]; codes.slice(0, 6).forEach((c, i) => { r[2 + i] = c; }); return r; },
+    tap(mod, code) { Hid.send(1, this.report(mod, [code])); return sleep(18).then(() => Hid.send(1, this.report(0, []))).then(() => sleep(18)); },
+    async type(text) { let skipped = 0; for (const ch of String(text)) { const k = this.map(ch, this.layout()); if (!k) { skipped++; continue; } await this.tap(k[0], k[1]); } return skipped; },
+    media(usage) { Hid.send(3, [usage & 255, usage >> 8]); return sleep(30).then(() => Hid.send(3, [0, 0])); },
+  };
+  const MEDIA = { playpause: 0xcd, next: 0xb5, prev: 0xb6, vol_up: 0xe9, vol_down: 0xea, mute: 0xe2, home: 0x223, back: 0x224, menu: 0x40, ff: 0xb3, rew: 0xb4, stop: 0xb7 };
+
+  // Controller: 16 Tasten, Steuerkreuz, 2 Sticks, 2 Trigger (Belegung wie bei Android/Linux-Gamepads)
+  const Pad = {
+    btn: 0, hat: 0, ax: [128, 128, 128, 128], lt: 0, rt: 0, timer: null, dirty: false,
+    BTN: { a: 0, b: 1, x: 3, y: 4, l1: 6, r1: 7, l2: 8, r2: 9, select: 10, start: 11, home: 12, l3: 13, r3: 14 },
+    report() { return [this.btn & 255, this.btn >> 8, this.hat & 15, this.ax[0], this.ax[1], this.ax[2], this.ax[3], this.lt, this.rt]; },
+    set(name, down) { const b = 1 << this.BTN[name]; this.btn = down ? this.btn | b : this.btn & ~b; if (name === 'l2') this.lt = down ? 255 : 0; if (name === 'r2') this.rt = down ? 255 : 0; this.dirty = true; this.flush(); },
+    dpad(dirs) { // dirs: {up,down,left,right}
+      const u = dirs.up, d = dirs.down, l = dirs.left, r = dirs.right;
+      this.hat = u && r ? 2 : r && d ? 4 : d && l ? 6 : l && u ? 8 : u ? 1 : r ? 3 : d ? 5 : l ? 7 : 0; this.dirty = true; this.flush();
+    },
+    stick(which, x, y) { const i = which === 'l' ? 0 : 2; this.ax[i] = Math.max(0, Math.min(255, Math.round(128 + x * 127))); this.ax[i + 1] = Math.max(0, Math.min(255, Math.round(128 + y * 127))); this.dirty = true; },
+    flush() { if (this.dirty) { this.dirty = false; Hid.send(2, this.report()); } },
+    start() { this.stop(); this.timer = setInterval(() => this.flush(), 20); },
+    stop() { clearInterval(this.timer); this.timer = null; },
+    release() { this.btn = 0; this.hat = 0; this.ax = [128, 128, 128, 128]; this.lt = 0; this.rt = 0; this.stop(); if (Hid.state === 'connected') Hid.send(2, this.report()); },
+  };
+
+  const typeOf = d => d.type || (d.kind === 'ir' ? (d.cat === 'console' ? 'console' : 'tv') : ({ ps: 'console', btpad: 'pc' }[d.kind] || 'tv'));
+  const BRAND_NOTE = {
+    ps: 'Sony nimmt über Bluetooth nur Original-PlayStation-Controller an. Der Controller-Modus funktioniert hier deshalb meist nicht – die Tastatur zum Tippen kann gehen. Probier es aus.',
+    xbox: 'Microsoft nimmt über Bluetooth nur Original-Xbox-Controller an. Der Controller-Modus funktioniert hier deshalb meist nicht.',
+    switch: 'Nintendo nimmt über Bluetooth nur eigene Controller an. Der Controller-Modus funktioniert hier meist nicht.',
+  };
+
+  drivers.ps = { title: 'PlayStation', console: true, keys() { return new Set(); } };
+  drivers.btpad = {
+    title: 'Bluetooth-Gerät', console: true,
+    keys() { return new Set(['up', 'down', 'left', 'right', 'ok', 'back', 'home', 'menu', 'vol_up', 'vol_down', 'mute', 'playpause', 'prev', 'next']); },
+    async send(d, key) {
+      await hidLink(d);
+      const arrows = { up: 0x52, down: 0x51, left: 0x50, right: 0x4f, ok: 0x28 };
+      if (arrows[key]) return void await KB.tap(0, arrows[key]);
+      if (MEDIA[key]) return void await KB.media(MEDIA[key]);
+    },
+  };
+
+  // Verbindung des Geräts zum Handy-als-Tastatur herstellen
+  async function hidLink(d) {
+    if (!Hid.ok()) throw new Error('Dafür braucht das Handy Android 9 oder neuer mit Bluetooth.');
+    await Hid.ready();
+    if (Hid.state === 'connected' && (!d.btAddr || Hid.addr === d.btAddr)) return;
+    if (!d.btAddr) throw new Error('Noch nicht mit dem Gerät verbunden – oben auf „Verbinden“ tippen.');
+    await Hid.connect(d.btAddr);
+  }
+
+  function hidBar(d, el) {
+    const draw = () => {
+      const on = Hid.state === 'connected' && (!d.btAddr || Hid.addr === d.btAddr);
+      el.innerHTML = `<div class="hbar ${on ? 'on' : ''}"><span>${on ? '🟢 Verbunden mit ' + escH(Hid.name || d.btName || 'Gerät') : Hid.state === 'error' ? '⚠ ' + escH(Hid.err) : '⚪ Nicht verbunden'}</span>
+        <button class="btn" data-hc>${on ? 'Trennen' : 'Verbinden'}</button></div>`;
+      el.querySelector('[data-hc]').onclick = () => on ? (Hid.state === 'connected' && N.hidConnect && Hid.addr && (N.hidStop(), Hid.state = 'off', Hid.emit())) : hidPicker(d);
+    };
+    draw(); return Hid.on(draw);
+  }
+
+  async function hidPicker(d) {
+    if (!Hid.ok()) return say('Dafür braucht das Handy Android 9 oder neuer mit Bluetooth.', true);
+    try { await Hid.ready(); } catch (e) { return say(e.message, true); }
+    const draw = () => {
+      const l = Hid.devices();
+      sheet(`<h3>🔵 Mit welchem Gerät verbinden?</h3>
+        <p class="hint" style="margin:0">Beim ersten Mal koppeln: 1) Am Fernseher / an der Konsole in den Bluetooth-Einstellungen „Gerät hinzufügen“ wählen. 2) Hier auf „Handy sichtbar machen“ tippen. 3) Dort „PC Remote“ auswählen und bestätigen.</p>
+        <button class="btn" id="hvis">👁 Handy sichtbar machen (3 Min.)</button>
+        <div class="list">${l.length ? l.map((x, i) => `<button class="btn" data-i="${i}">${escH(x.name)}${x.connected ? ' ✓' : ''}</button>`).join('') : '<p class="hint">Noch keine gekoppelten Geräte.</p>'}</div>
+        <div class="row"><button class="btn" id="hre">↻ Liste aktualisieren</button><button class="btn" data-x>Schließen</button></div>`, box => {
+        box.querySelector('[data-x]').onclick = closeSheet;
+        box.querySelector('#hre').onclick = draw;
+        box.querySelector('#hvis').onclick = () => { N.hidDiscoverable(); say('Jetzt am Gerät nach „PC Remote“ suchen'); };
+        box.querySelectorAll('[data-i]').forEach(b => b.onclick = async () => {
+          const x = l[+b.dataset.i]; closeSheet(); say('Verbinde mit ' + x.name + '…');
+          try { await Hid.connect(x.addr); d.btAddr = x.addr; d.btName = x.name; save(d); say('Verbunden ✓'); } catch (e) { say(e.message, true); }
+        });
+      });
+    };
+    draw();
+  }
+
+  function note(d) { const n = BRAND_NOTE[d.brandKey || (d.kind === 'ps' ? 'ps' : '')]; return n ? `<p class="hint warn">⚠ ${escH(n)}</p>` : ''; }
+
+  // ---- Controller-Oberfläche
+  function padUi(d, el) {
+    el.innerHTML = `<div id="hb"></div>${note(d)}
+      <div class="pad">
+        <div class="prow sh"><button class="pb" data-b="l2">L2</button><button class="pb" data-b="l1">L1</button><span class="sp"></span><button class="pb" data-b="r1">R1</button><button class="pb" data-b="r2">R2</button></div>
+        <div class="prow mid"><div class="dp"><button class="pb u" data-d="up">▲</button><button class="pb l" data-d="left">◀</button><button class="pb r" data-d="right">▶</button><button class="pb d" data-d="down">▼</button></div>
+          <div class="cn"><button class="pb sm" data-b="select">Select</button><button class="pb sm" data-b="home">⌂</button><button class="pb sm" data-b="start">Start</button></div>
+          <div class="fc"><button class="pb y" data-b="y">Y</button><button class="pb x" data-b="x">X</button><button class="pb b" data-b="b">B</button><button class="pb a" data-b="a">A</button></div></div>
+        <div class="prow sticks"><div class="stick" data-s="l"><i></i></div><div class="stick" data-s="r"><i></i></div></div>
+      </div>
+      <p class="hint">Tipp: Stick-Druck (L3/R3) = Stick doppelt antippen. Belegung wie ein Android-Gamepad.</p>
+      <div class="rrow foot"><button class="btn" data-ren>✏️ Umbenennen</button><button class="btn" data-del>🗑 Entfernen</button></div>`;
+    footer(d, el);
+    const offBar = hidBar(d, el.querySelector('#hb'));
+    if (d.btAddr && Hid.state !== 'connected') hidLink(d).catch(() => {});
+    Pad.start();
+    const vib = () => { if (navigator.vibrate) navigator.vibrate(8); };
+    el.querySelectorAll('[data-b]').forEach(b => {
+      b.onpointerdown = e => { b.setPointerCapture(e.pointerId); b.classList.add('on'); Pad.set(b.dataset.b, true); vib(); };
+      b.onpointerup = b.onpointercancel = () => { b.classList.remove('on'); Pad.set(b.dataset.b, false); };
+    });
+    const dirs = { up: 0, down: 0, left: 0, right: 0 };
+    el.querySelectorAll('[data-d]').forEach(b => {
+      b.onpointerdown = e => { b.setPointerCapture(e.pointerId); b.classList.add('on'); dirs[b.dataset.d] = 1; Pad.dpad(dirs); vib(); };
+      b.onpointerup = b.onpointercancel = () => { b.classList.remove('on'); dirs[b.dataset.d] = 0; Pad.dpad(dirs); };
+    });
+    el.querySelectorAll('[data-s]').forEach(st => {
+      const k = st.querySelector('i'); let lastTap = 0;
+      const move = e => {
+        const r = st.getBoundingClientRect(), R = r.width / 2;
+        let x = (e.clientX - r.left - R) / R, y = (e.clientY - r.top - R) / R; const m = Math.hypot(x, y); if (m > 1) { x /= m; y /= m; }
+        k.style.transform = `translate(${x * R * 0.55}px,${y * R * 0.55}px)`; Pad.stick(st.dataset.s, x, y);
+      };
+      st.onpointerdown = e => {
+        st.setPointerCapture(e.pointerId); move(e);
+        const now = Date.now(); if (now - lastTap < 300) { const n = st.dataset.s + '3'; Pad.set(n, true); setTimeout(() => Pad.set(n, false), 80); } lastTap = now;
+      };
+      st.onpointermove = e => { if (st.hasPointerCapture(e.pointerId)) move(e); };
+      st.onpointerup = st.onpointercancel = () => { k.style.transform = ''; Pad.stick(st.dataset.s, 0, 0); };
+    });
+    el._cleanup = () => { Pad.release(); offBar(); };
+  }
+
+  // ---- Tastatur-Oberfläche
+  function kbdUi(d, el) {
+    const L = KB.layout();
+    const keys = [['Esc', 0x29], ['Tab', 0x2b], ['⌫', 0x2a], ['Entf', 0x4c], ['⏎', 0x28], ['↑', 0x52], ['↓', 0x51], ['←', 0x50], ['→', 0x4f], ['Pos1', 0x4a], ['Ende', 0x4d], ['Bild↑', 0x4b], ['Bild↓', 0x4e]];
+    const med = [['⏮', 'prev'], ['⏯', 'playpause'], ['⏭', 'next'], ['🔉', 'vol_down'], ['🔇', 'mute'], ['🔊', 'vol_up'], ['⌂', 'home'], ['↩', 'back']];
+    el.innerHTML = `<div id="hb"></div>${note(d)}
+      <div class="row"><input id="kbText" placeholder="Text eintippen…" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn primary" id="kbSend">Senden</button></div>
+      <label class="chk"><input type="checkbox" id="kbLive"> Live tippen (jeder Buchstabe sofort)</label>
+      <div class="seg" id="kbLay" style="margin:6px 0"><button data-l="de" class="${L === 'de' ? 'on' : ''}">Deutsch (QWERTZ)</button><button data-l="us" class="${L === 'us' ? 'on' : ''}">US (QWERTY)</button></div>
+      <p class="hint" style="margin:0 0 6px">Das Layout muss zur Tastatur-Einstellung am Gerät passen.</p>
+      <div class="grid g4 kbk">${keys.map(([t, c]) => `<button class="rk" data-kc="${c}">${t}</button>`).join('')}</div>
+      <h2>Strg / Alt / Umschalt</h2>
+      <div class="grid g4 kbk"><button class="rk" data-mod="1">Strg</button><button class="rk" data-mod="4">Alt</button><button class="rk" data-mod="2">Shift</button><button class="rk" data-mod="8">Win</button></div>
+      <h2>Medien</h2><div class="grid g4 kbk">${med.map(([t, k]) => `<button class="rk" data-md="${k}">${t}</button>`).join('')}</div>
+      <div class="rrow foot"><button class="btn" data-ren>✏️ Umbenennen</button><button class="btn" data-del>🗑 Entfernen</button></div>`;
+    footer(d, el);
+    const offBar = hidBar(d, el.querySelector('#hb'));
+    if (d.btAddr && Hid.state !== 'connected') hidLink(d).catch(() => {});
+    const run = f => async (...a) => { try { await hidLink(d); await f(...a); } catch (e) { say(e.message, true); } };
+    const mods = { v: 0 };
+    el.querySelectorAll('[data-mod]').forEach(b => b.onclick = () => { mods.v ^= +b.dataset.mod; b.classList.toggle('sel'); });
+    el.querySelectorAll('[data-kc]').forEach(b => b.onclick = run(async () => { await KB.tap(mods.v, +b.dataset.kc); mods.v = 0; el.querySelectorAll('[data-mod]').forEach(x => x.classList.remove('sel')); }));
+    el.querySelectorAll('[data-md]').forEach(b => b.onclick = run(() => KB.media(MEDIA[b.dataset.md])));
+    el.querySelectorAll('#kbLay [data-l]').forEach(b => b.onclick = () => { localStorage.homeKbLayout = b.dataset.l; el.querySelectorAll('#kbLay button').forEach(x => x.classList.toggle('on', x === b)); });
+    const inp = el.querySelector('#kbText');
+    const send = run(async () => { const sk = await KB.type(inp.value); inp.value = ''; if (sk) say(sk + ' Zeichen gibt es auf der Tastatur nicht'); });
+    el.querySelector('#kbSend').onclick = send;
+    inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); send(); } };
+    let prev = '';
+    inp.oninput = e => {
+      if (!el.querySelector('#kbLive').checked) return;
+      const v = inp.value;
+      if (v.length > prev.length && v.startsWith(prev)) run(() => KB.type(v.slice(prev.length)))();
+      else if (v.length < prev.length) run(async () => { for (let i = 0; i < prev.length - v.length; i++) await KB.tap(0, 0x2a); })();
+      prev = v;
+    };
+    el._cleanup = () => { offBar(); };
+  }
+
+  // ---- Umschalter: Fernbedienung / Controller / Tastatur
+  function modesOf(d) {
+    const m = []; const drv = drivers[d.kind];
+    if (drv.keys(d).size > 0) m.push(['remote', typeOf(d) === 'console' && d.kind === 'ir' ? '📺 Menü' : '📺 Fernbedienung']);
+    if (Hid.ok()) m.push(['pad', '🎮 Controller'], ['kbd', '⌨️ Tastatur']);
+    return m;
+  }
+  function showMode(d, body) {
+    if (body._main && body._main._cleanup) body._main._cleanup();
+    const modes = modesOf(d);
+    let cur = d.mode;
+    if (!modes.some(m => m[0] === cur)) cur = typeOf(d) === 'console' && modes.some(m => m[0] === 'pad') ? 'pad' : (modes[0] ? modes[0][0] : 'remote');
+    body.innerHTML = (modes.length > 1 ? `<div class="seg rmode">${modes.map(([k, t]) => `<button data-m="${k}" class="${k === cur ? 'on' : ''}">${t}</button>`).join('')}</div>` : '') + '<div id="rcMain"></div>';
+    body.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { d.mode = b.dataset.m; save(d); showMode(d, body); });
+    const main = body.querySelector('#rcMain'); body._main = main;
+    if (cur === 'pad') padUi(d, main); else if (cur === 'kbd') kbdUi(d, main); else remoteUi(d, main);
+  }
+
+  // ---- Bluetooth-Gerät hinzufügen (Controller & Tastatur)
+  async function btPadSetup() {
+    if (!N) return say('Das geht nur in der PC-Remote-App auf dem Handy.', true);
+    if (!Hid.ok()) return say('Dafür braucht das Handy Android 9 oder neuer mit Bluetooth.', true);
+    const t = await choose('Was möchtest du steuern?', [['📺 Fernseher / TV-Box (Android TV, Fire TV, Shield)', 'tv'], ['🎮 PlayStation', 'ps'], ['🎮 Xbox', 'xbox'], ['🎮 Nintendo Switch', 'switch'], ['💻 PC / Laptop / Tablet', 'pc']]);
+    if (!t) return;
+    const names = { tv: 'TV-Box', ps: 'PlayStation', xbox: 'Xbox', switch: 'Switch', pc: 'Computer' };
+    const name = await ask('Wie soll das Gerät heißen?', names[t]); if (name == null) return;
+    const d = { id: newId(), kind: t === 'ps' ? 'ps' : 'btpad', type: t === 'tv' ? 'tv' : t === 'pc' ? 'pc' : 'console', brandKey: t, name: name || names[t], mode: t === 'tv' || t === 'pc' ? 'remote' : 'pad' };
+    save(d); render(); open(d.id);
+    setTimeout(() => hidPicker(d), 300);
+  }
 
   /* ================================================================ Oberfläche ================================================================ */
   const $h = s => document.querySelector(s);
@@ -723,7 +978,7 @@ const Home = (() => {
     const l = store.list;
     box.innerHTML = l.length ? l.map(d => `<div class="hcard" data-id="${d.id}"><span class="hi">${iconOf(d)}</span><div class="hn">${escH(d.name)}</div>
       <div class="hs">${escH(d.kind === 'ir' ? 'Infrarot · ' + d.brand : (drivers[d.kind] || {}).title || '')}</div>
-      ${drivers[d.kind] && (drivers[d.kind].lights || drivers[d.kind].robot || drivers[d.kind].ui) ? '' : '<button class="hp" data-p>⏻</button>'}</div>`).join('')
+      ${drivers[d.kind] && (drivers[d.kind].lights || drivers[d.kind].robot || drivers[d.kind].ui || drivers[d.kind].console) ? '' : '<button class="hp" data-p>⏻</button>'}</div>`).join('')
       : '<p class="hint">Noch keine Geräte. Tippe auf „+ Gerät hinzufügen“ – Fernseher, Konsole, Saugroboter, Licht, Klimaanlage …</p>';
     box.querySelectorAll('.hcard').forEach(c => {
       c.onclick = e => { if (e.target.closest('[data-p]')) return; open(c.dataset.id); };
@@ -749,12 +1004,16 @@ const Home = (() => {
     const ov = $h('#rcOv'); ov.classList.remove('hidden');
     const drv = drivers[d.kind];
     $h('#rcName').textContent = d.name;
-    $h('#rcState').textContent = drv.title + (d.kind === 'switchbot' ? '' : d.model ? ' · ' + d.model : '');
+    $h('#rcState').textContent = drv.title + (d.kind === 'switchbot' ? '' : d.model ? ' · ' + d.model : '') + (d.kind !== 'ir' ? ' · ' + ({ tv: 'Fernseher', console: 'Konsole', pc: 'Computer' }[typeOf(d)] || '') : '');
     if (d.kind === 'ir') $h('#rcState').textContent = 'Infrarot · ' + d.brand + ' · ' + d.model;
     const body = $h('#rcBody');
     if (drv.ui) return drv.ui(d, body);
     if (drv.robot) return robotUi(d, body);
     if (drv.lights) return lightsUi(d, body);
+    showMode(d, body);
+  }
+  function remoteUi(d, body) {
+    const drv = drivers[d.kind];
     const k = drv.keys(d);
     const B = (key, txt, cls = '') => k.has(key) ? `<button class="rk ${cls}" data-k="${key}">${txt}</button>` : `<span class="rk none ${cls}"></span>`;
     const tvLike = d.kind !== 'ir' || ['tv', 'projector', 'streaming', 'settop', 'bluray', 'console', 'monitor', 'soundbar', 'receiver', 'speaker', 'audio'].includes(d.cat);
@@ -795,7 +1054,7 @@ const Home = (() => {
     body.querySelector('[data-ren]').onclick = async () => { const n = await ask('Name', d.name); if (n) { d.name = n; save(d); $h('#rcName').textContent = n; render(); } };
     body.querySelector('[data-del]').onclick = async () => { if (await confirmBox(`„${d.name}“ entfernen?`, 'Entfernen')) { remove(d.id); close(); render(); } };
   }
-  function close() { $h('#rcOv').classList.add('hidden'); if (curDev && conns[curDev.id] && conns[curDev.id].onstate) conns[curDev.id].onstate = null; curDev = null; }
+  function close() { const b = $h('#rcBody'); if (b && b._main && b._main._cleanup) { b._main._cleanup(); b._main = null; } $h('#rcOv').classList.add('hidden'); if (curDev && conns[curDev.id] && conns[curDev.id].onstate) conns[curDev.id].onstate = null; curDev = null; }
 
   async function robotUi(d, body) {
     body.innerHTML = `<div class="robot"><div class="rbig">🤖</div><div id="rbSt" class="mut">Verbinde…</div></div>
@@ -837,6 +1096,7 @@ const Home = (() => {
     menu('Gerät hinzufügen', [
       { label: '🔎 Im WLAN suchen <small class="mut">(Smart-TV, Roboter, Licht)</small>', fn: scan },
       { label: '🔵 Bluetooth <small class="mut">(Govee, SwitchBot)</small>', fn: btScan },
+      { label: '🎮 Controller / Tastatur <small class="mut">(Konsole, TV-Box, PC)</small>', fn: btPadSetup },
       { label: '📡 Per Infrarot <small class="mut">' + (ir.has ? '(jedes Gerät mit Fernbedienung)' : '(dein Handy hat keinen IR-Sender)') + '</small>', fn: irWizard },
       { label: '⌨️ Per IP-Adresse', fn: manual },
     ]);
@@ -848,6 +1108,12 @@ const Home = (() => {
     const hit = (kind, host, name, extra = {}) => { const k = kind + host; if (seen.has(k) || store.list.some(d => d.kind === kind && d.host === host)) return; seen.add(k); onFound(Object.assign({ kind, host, name }, extra)); };
     const ssdp = st => udp('239.255.255.250', 1900, `M-SEARCH * HTTP/1.1\r\nHOST: 239.255.255.250:1900\r\nMAN: "ssdp:discover"\r\nMX: 2\r\nST: ${st}\r\n\r\n`, 3000)
       .then(rs => rs.map(r => ({ from: r.from, text: unutf8(b64d(r.data)) })));
+    // PlayStation 4/5 melden sich auf eine Suchanfrage (Port 987 bzw. 9302) mit Name und Zustand
+    const ddp = (port, ver) => udp('255.255.255.255', port, `SRCH * HTTP/1.1\ndevice-discovery-protocol-version:${ver}\n`, 3000).then(rs => rs.forEach(r => {
+      const t = unutf8(b64d(r.data)); const g = k => ((t.match(new RegExp('^' + k + ':(.*)$', 'mi')) || [])[1] || '').trim();
+      const ht = g('host-type'); if (!ht) return;
+      hit('ps', r.from, g('host-name') || ht, { model: ht, type: 'console', brandKey: 'ps', psState: /^HTTP\/1\.1 200/.test(t) ? 'an' : 'Ruhemodus' });
+    }));
     const jobs = [
       ssdp('urn:samsung.com:device:RemoteControlReceiver:1').then(rs => Promise.all(rs.map(async r => {
         const i = await drivers.samsung.info(r.from).catch(() => null);
@@ -859,6 +1125,7 @@ const Home = (() => {
       mdns('_hue._tcp').then(rs => rs.forEach(r => hit('hue', r.host, 'Hue Bridge'))),
       mdns('_shelly._tcp').then(rs => rs.forEach(r => hit('shelly', r.host, r.name))),
       mdns('_wled._tcp').then(rs => rs.forEach(r => hit('wled', r.host, r.name))),
+      ddp(987, '00020020'), ddp(9302, '00030010'),
       udp('255.255.255.255', 5678, 'irobotmcs', 3000).then(rs => rs.forEach(r => {
         try { const j = JSON.parse(unutf8(b64d(r.data))); if (/^(Roomba|iRobot)-/.test(j.hostname || '')) hit('roomba', j.ip || r.from, j.robotname || 'Roomba', { blid: j.hostname.split('-')[1], model: j.sku }); } catch {}
       })),
@@ -874,7 +1141,7 @@ const Home = (() => {
     });
     const draw = () => {
       const el = $h('#scList'); if (!el) return;
-      el.innerHTML = found.map((f, i) => `<div class="item"><span class="ic">${ICON[f.kind]}</span><div class="tx"><div class="t1">${escH(f.name)}</div><div class="t2">${escH(drivers[f.kind].title)} · ${escH(f.host)}</div></div><div class="acts"><button data-i="${i}">Hinzufügen</button></div></div>`).join('');
+      el.innerHTML = found.map((f, i) => `<div class="item"><span class="ic">${ICON[f.kind]}</span><div class="tx"><div class="t1">${escH(f.name)}</div><div class="t2">${escH(drivers[f.kind].title)} · ${escH(f.host)}${f.psState ? ' · ' + escH(f.psState) : ''}</div></div><div class="acts"><button data-i="${i}">Hinzufügen</button></div></div>`).join('');
       el.querySelectorAll('[data-i]').forEach(b => b.onclick = () => adopt(found[+b.dataset.i]));
     };
     await discover(f => { found.push(f); draw(); });
@@ -952,6 +1219,7 @@ const Home = (() => {
       else if (d.kind === 'hue') { wait('💡 Hue Bridge koppeln', '<b>Drücke jetzt den runden Knopf oben auf der Hue Bridge.</b><br>Ich warte 30 Sekunden.'); await drivers.hue.pair(d); }
       else if (drivers[d.kind].pair) { wait('Verbinde…', drivers[d.kind].title); await drivers[d.kind].pair(d); }
       else if (d.kind === 'roku') await drivers.roku.pair(d);
+      else if (d.kind === 'ps') { d.mode = 'pad'; delete d.psState; }
     } catch (e) { closeSheet(); return say(e.message, true); }
     closeSheet();
     save(d); render(); say('„' + d.name + '“ hinzugefügt ✓'); open(d.id);
@@ -1010,7 +1278,7 @@ const Home = (() => {
         box.querySelector('#tYes').onclick = async () => {
           const name = await ask('Wie soll das Gerät heißen?', (DEFNAME[cat] || 'Gerät') + ' ' + brand);
           if (name == null) return;
-          const d = { id: newId(), kind: 'ir', cat, brand, model: r.model, name: name || brand, codes: r.codes };
+          const d = { id: newId(), kind: 'ir', cat, brand, model: r.model, name: name || brand, codes: r.codes, type: cat === 'console' ? 'console' : 'tv' };
           save(d); render(); say('„' + d.name + '“ hinzugefügt ✓'); open(d.id);
         };
       });
@@ -1031,5 +1299,5 @@ const Home = (() => {
     render();
   }
 
-  return { init, render, open, close, isOpen: () => !$h('#rcOv').classList.contains('hidden'), press, list: () => store.list, _t: { IR, canon, PB, drivers, discover, adopt, Sock, wsOpen, goveePkt } };
+  return { init, render, open, close, isOpen: () => !$h('#rcOv').classList.contains('hidden'), press, list: () => store.list, _t: { IR, canon, PB, drivers, discover, adopt, Sock, wsOpen, goveePkt, KB, Pad, Hid, typeOf } };
 })();

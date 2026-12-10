@@ -386,6 +386,49 @@ public class HomeNet {
     }
 
 
+    // ------------------------------------------------------------ Handy als Tastatur / Gamepad (Bluetooth HID)
+    HidPad pad;
+
+    String hidInfo() {
+        try {
+            return new JSONObject().put("ok", android.os.Build.VERSION.SDK_INT >= 28 && BluetoothAdapter.getDefaultAdapter() != null).toString();
+        } catch (Exception e) {
+            return "{\"ok\":false}";
+        }
+    }
+
+    void hidStart() {
+        if (android.os.Build.VERSION.SDK_INT < 28) { cb("nativeHid", "error", "Dafür braucht das Handy Android 9 oder neuer", ""); return; }
+        needBle("hid", false, new Runnable() {
+            public void run() {
+                if (pad == null) pad = new HidPad(act, HomeNet.this);
+                pad.start();
+            }
+        });
+    }
+
+    String hidDevices() { return pad == null ? "[]" : pad.devices(); }
+
+    String hidConnect(String addr) { return pad == null ? "Nicht gestartet" : pad.connect(addr); }
+
+    boolean hidSend(int id, String b64) { return pad != null && pad.send(id, Base64.decode(b64, Base64.DEFAULT)); }
+
+    void hidStop() { if (pad != null) { pad.stop(); pad = null; } }
+
+    void hidDiscoverable() {
+        act.runOnUiThread(new Runnable() {
+            public void run() {
+                try {
+                    android.content.Intent i = new android.content.Intent(BluetoothAdapter.ACTION_REQUEST_DISCOVERABLE);
+                    i.putExtra(BluetoothAdapter.EXTRA_DISCOVERABLE_DURATION, 180);
+                    act.startActivity(i);
+                } catch (Exception e) {
+                    act.startActivity(new android.content.Intent(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS));
+                }
+            }
+        });
+    }
+
     // ------------------------------------------------------------ Bluetooth LE (Lampen, SwitchBot ...)
     Runnable blePending;
     String blePendingId;
@@ -411,6 +454,7 @@ public class HomeNet {
         String id = blePendingId;
         blePending = null;
         if (ok && r != null) r.run();
+        else if ("hid".equals(id)) cb("nativeHid", "error", "Bluetooth-Berechtigung fehlt – bitte in den Android-Einstellungen erlauben", "");
         else if (id != null) cb("nativeBle", id, MainActivity.err("Bluetooth-Berechtigung fehlt – bitte in den Android-Einstellungen erlauben"), "");
     }
 

@@ -738,6 +738,27 @@ public class MainActivity extends Activity {
         public void mdns(String id, String type, int waitMs) { home().mdns(id, type, waitMs); }
 
         @JavascriptInterface
+        public String hidInfo() { return home().hidInfo(); }
+
+        @JavascriptInterface
+        public void hidStart() { home().hidStart(); }
+
+        @JavascriptInterface
+        public String hidDevices() { return home().hidDevices(); }
+
+        @JavascriptInterface
+        public String hidConnect(String addr) { return home().hidConnect(addr); }
+
+        @JavascriptInterface
+        public boolean hidSend(int id, String b64) { return home().hidSend(id, b64); }
+
+        @JavascriptInterface
+        public void hidStop() { home().hidStop(); }
+
+        @JavascriptInterface
+        public void hidDiscoverable() { home().hidDiscoverable(); }
+
+        @JavascriptInterface
         public void bleScan(String id, int ms) { home().bleScan(id, ms); }
 
         @JavascriptInterface

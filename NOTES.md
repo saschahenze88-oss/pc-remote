@@ -1,2 +1,2 @@
-Version 2.6.0: Die App aktualisiert sich jetzt auch ganz ohne PC. Sie prüft selbst bei GitHub (digital signiert, die App kontrolliert die Signatur) und holt neue Funktionen von dort. Unter „Zuhause“ gibt es dazu den Knopf „🔄 Nach Updates suchen“.
-Außerdem in 2.5: Bluetooth (SwitchBot, Govee). In 2.4: Fernseher, Roomba, Hue, Shelly und Infrarot im Bereich „Zuhause“.
+Version 2.7.0: Das Handy erkennt jetzt, ob ein Gerät ein Fernseher oder eine Konsole ist. Fernseher bekommen die Fernbedienung, Konsolen den Controller. Oben kannst du jederzeit zwischen Fernbedienung, Controller und Tastatur umschalten (per Bluetooth, Android 9 oder neuer). PlayStation-Konsolen werden im WLAN gefunden.
+Hinweis: PlayStation, Xbox und Switch nehmen meist nur ihre eigenen Controller an – am besten klappt es mit Android-TV, Fire TV, Shield und PCs. Neu unter „Zuhause“ → „＋“ → „Controller / Tastatur“.

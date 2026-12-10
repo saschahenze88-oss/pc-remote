@@ -33,3 +33,6 @@ Nutzer: spricht Deutsch, kein Entwickler. Antworten einfach und auf Deutsch halt
 ## App-Updates ohne PC (ab 2.6)
 - Jedes Release enthält `webbundle.zip` (Oberfläche). Die App (`startUiUpdate` in MainActivity) lädt `manifest.json` + `manifest.sig`, prüft die Ed25519-Signatur selbst (`Ed25519.java`, Schlüssel = `UPDATE_PUBKEY`), vergleicht `web_sha256` und aktiviert die Oberfläche. `web_needs_apk` = VERSION_CODE des Releases: ist die installierte App älter, wird nur das APK-Update angeboten.
 - Wer neue Handy-Funktionen (Native-Brücke) braucht, MUSS `android/VERSION_CODE` erhöhen.
+
+## Controller / Tastatur (ab 2.7)
+- Das Handy kann sich per Bluetooth-HID (`HidPad.java`, `BluetoothHidDevice`, Android 9+) als Tastatur/Gamepad/Medientasten ausgeben. Oberfläche in `home.js` (`Hid`, `KB`, `Pad`, `showMode`). Typ-Erkennung `typeOf(d)`: Konsole → Controller, TV → Fernbedienung, umschaltbar. PlayStation-Suche per DDP (UDP 987/9302). Auf echter Hardware noch ungetestet.
