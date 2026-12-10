@@ -926,6 +926,7 @@ const Voice = {
   rec: null,
   open() {
     $('#voiceOv').classList.remove('hidden'); $('#voiceIn').value = '';
+    if (I18N.lang !== 'de') toast('Sprachbefehle verstehen vorerst nur Deutsch');
     if (NATIVE && NATIVE.hasSpeech()) {
       $('#voiceTxt').textContent = 'Ich höre zu…';
       window.nativeSpeech = (txt, final, err) => {
@@ -952,6 +953,7 @@ const Voice = {
   },
   close() { if (NATIVE && NATIVE.hasSpeech()) NATIVE.stopListening(); try { this.rec && this.rec.abort(); } catch {} this.rec = null; $('#voiceOv').classList.add('hidden'); },
 };
+$('#langBtn').onclick = () => I18N.pick();
 $('#micBtn').onclick = () => Voice.open();
 $('#voiceBig').onclick = () => Voice.open();
 $('#voiceNo').onclick = () => Voice.close();

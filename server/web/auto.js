@@ -1,6 +1,7 @@
 // Automationen: Zeitpläne und Szenen. Läuft in der App-Oberfläche (Bearbeiten) und im Hintergrund (bg.html, vom Wecker gestartet).
 const Auto = (() => {
   const N = window.Native;
+  const T = s => (typeof I18N !== 'undefined' ? I18N.t(s) : s);
   const DAYS = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
   const GRACE = 30 * 60000;  // verpasste Zeitpläne (Handy war aus) werden bis 30 Min. später nachgeholt
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -67,15 +68,16 @@ const Auto = (() => {
   const say = (m, e) => (typeof toast === 'function' ? toast(m, e) : console.log(m));
   const newId = () => 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
   function summary(r) {
-    const when = isScene(r) ? 'Szene (Knopf)' : r.time + ' · ' + (r.days.length === 7 ? 'täglich' : r.days.length === 5 && !r.days.includes(0) && !r.days.includes(6) ? 'Mo–Fr' : r.days.map(d => DAYS[d]).join(' '));
-    return when + ' · ' + (r.acts || []).length + ' Aktion' + ((r.acts || []).length === 1 ? '' : 'en');
+    const when = isScene(r) ? T('Szene (Knopf)') : r.time + ' · ' + (r.days.length === 7 ? T('täglich') : r.days.length === 5 && !r.days.includes(0) && !r.days.includes(6) ? T('Mo–Fr') : r.days.map(d => T(DAYS[d])).join(' '));
+    const n = (r.acts || []).length;
+    return when + ' · ' + n + ' ' + T(n === 1 ? 'Aktion' : 'Aktionen');
   }
   function render() {
     const el = document.querySelector('#homeAuto'); if (!el) return;
     const l = store.list;
     el.innerHTML = `<h2>⏰ Automationen</h2>` + (l.length ? l.map(r => `<div class="item" data-id="${r.id}"><div class="ico">${isScene(r) ? '▶️' : '⏰'}</div><div class="mid"><div class="t1">${esc(r.name)}</div><div class="t2">${esc(summary(r))}</div></div>
-      <div class="acts">${isScene(r) ? `<button data-run="${r.id}">▶</button>` : `<label class="tgl"><input type="checkbox" data-on="${r.id}" ${r.on ? 'checked' : ''}><span class="sw"></span></label>`}</div></div>`).join('') : '<p class="hint">Noch keine. Zum Beispiel: „Abends um 22 Uhr alles ausschalten“.</p>')
-      + `<button class="btn" id="autoAdd">＋ Automation / Szene</button>`;
+      <div class="acts">${isScene(r) ? `<button data-run="${r.id}">▶</button>` : `<label class="asw"><input type="checkbox" data-on="${r.id}" ${r.on ? 'checked' : ''}><span></span></label>`}</div></div>`).join('') : '<p class="hint">Noch keine. Zum Beispiel: „Abends um 22 Uhr alles ausschalten“.</p>')
+      + `<button class="btn wide" id="autoAdd">＋ Automation / Szene</button>`;
     el.querySelectorAll('.item').forEach(i => i.onclick = e => { if (e.target.closest('.acts')) return; edit(i.dataset.id); });
     el.querySelectorAll('[data-on]').forEach(c => c.onchange = () => { const l2 = store.list; l2.find(x => x.id === c.dataset.on).on = c.checked; store.list = l2; schedule(); });
     el.querySelectorAll('[data-run]').forEach(b => b.onclick = async () => { b.disabled = true; say('Läuft…'); const r = await runRule(store.list.find(x => x.id === b.dataset.run)); say(r.fail ? '⚠ ' + r.errs[0] : 'Fertig ✓', !!r.fail); b.disabled = false; });
@@ -88,7 +90,7 @@ const Auto = (() => {
     const draw = () => sheet(`<h3>${id ? 'Automation bearbeiten' : 'Neue Automation'}</h3>
       <input id="aName" placeholder="Name, z. B. Gute Nacht" value="${esc(r.name)}">
       <div class="seg" id="aKind"><button data-k="t" class="${isScene(r) ? '' : 'on'}">⏰ Zu einer Uhrzeit</button><button data-k="s" class="${isScene(r) ? 'on' : ''}">▶️ Per Knopf (Szene)</button></div>
-      ${isScene(r) ? '' : `<input id="aTime" type="time" value="${esc(r.time)}"><div class="seg" id="aDays">${[1, 2, 3, 4, 5, 6, 0].map(d => `<button data-d="${d}" class="${r.days.includes(d) ? 'on' : ''}">${DAYS[d]}</button>`).join('')}</div>
+      ${isScene(r) ? '' : `<input id="aTime" type="time" value="${esc(r.time)}"><div class="seg" id="aDays">${[1, 2, 3, 4, 5, 6, 0].map(d => `<button data-d="${d}" class="${r.days.includes(d) ? 'on' : ''}">${esc(T(DAYS[d]))}</button>`).join('')}</div>
       <p class="hint" style="margin:0">Das Handy muss um diese Zeit im Heim-WLAN sein. Verpasste Zeitpläne werden bis 30 Minuten später nachgeholt.</p>`}
       <h2>Aktionen</h2>
       ${r.acts.map((a, i) => { const d = Home.get(a.dev); const lbl = d ? (Home.actionsOf(d).find(x => x[0] === a.act) || [, a.act])[1] : '?'; return `<div class="item"><div class="mid"><div class="t1">${esc(d ? d.name : 'Gerät fehlt')}</div><div class="t2">${esc(lbl)}</div></div><div class="acts"><button data-x="${i}">✕</button></div></div>`; }).join('') || '<p class="hint">Noch keine Aktion.</p>'}

@@ -39,6 +39,7 @@
       <button class="btn" id="notifyBtn">🔔 Benachrichtigungen</button>
       <button class="btn" id="remoteBtn">🌍 Von unterwegs</button>
     </div>
+    <button class="btn wide" id="langBtn">🌐 Sprache / Language</button>
     <button class="btn wide" id="updBtn">🔄 Updates <span id="updBadge"></span></button>
     <p class="hint">🔒 Alle Verbindungen sind verschlüsselt und an das Zertifikat deines PCs gebunden. „Einschalten“ schickt ein Wake-on-LAN-Signal ins WLAN.</p>
   </section>
@@ -201,8 +202,11 @@
 <div id="toast"></div>
 <div id="voiceOv" class="hidden"><div class="vbox"><div class="pulse">🎤</div><div id="voiceTxt">Ich höre zu…</div>
   <input id="voiceIn" placeholder="…oder hier tippen / Tastatur-Mikrofon nutzen"><div class="row"><button class="btn" id="voiceNo" style="flex:1">Abbrechen</button><button class="btn primary" id="voiceOk" style="flex:1">Ausführen</button></div></div></div>
+<script src="lang/_list.js"></script>
+<script src="i18n.js"></script>
 <script src="home.js"></script>
 <script src="auto.js"></script>
 <script src="app.js"></script>
+<script>I18N.start()</script>
 </body>
 </html>

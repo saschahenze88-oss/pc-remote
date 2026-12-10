@@ -1,2 +1,2 @@
-Version 2.8.0: Automationen! Unter „Zuhause“ gibt es jetzt „⏰ Automationen“: Zeitpläne (z. B. „22:00 alles ausschalten“, an frei wählbaren Wochentagen) und Szenen (ein Knopf, mehrere Aktionen). Sie laufen im Hintergrund, auch wenn die App zu ist. Das Handy muss dafür im Heim-WLAN sein. Nach dem Lauf kommt eine kurze Meldung.
-Außerdem: Controller/Tastatur per Bluetooth (2.7), Updates ohne PC (2.6).
+Version 2.9.0: Mehrere Sprachen! Die App gibt es jetzt auf Deutsch, Englisch, Türkisch, Chinesisch und Swahili. Sie nimmt automatisch die Sprache deines Handys. Zum Umstellen: Reiter „PCs“ → „🌐 Sprache / Language“. Weitere Sprachen folgen. Sprachbefehle verstehen vorerst nur Deutsch.
+Außerdem: Automationen (2.8), Controller/Tastatur per Bluetooth (2.7).

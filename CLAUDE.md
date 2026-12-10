@@ -40,3 +40,8 @@ Nutzer: spricht Deutsch, kein Entwickler. Antworten einfach und auf Deutsch halt
 ## Automationen (ab 2.8)
 - `server/web/auto.js` (Regeln in `localStorage.autos`, Oberfläche unter Zuhause) + `bg.html` (unsichtbare Seite für den Hintergrund). Der Wecker (`AutoService.schedule`, AlarmManager) startet `AutoService`; der lädt `bg.html` in einer WebView mit der schmalen `HomeBridge` (nur Heimnetz-Geräte), führt `Auto.runDue()` aus, meldet das Ergebnis und beendet sich. `HomeNet` arbeitet über das Interface `Host` (MainActivity oder AutoService). Aktionen pro Gerät: `Home.actionsOf/act` in home.js.
 - Verpasste Zeitpläne werden bis 30 Min. später nachgeholt (auch nach Neustart, `AutoService$Alarm` auf BOOT_COMPLETED). Auf echten Handys noch ungetestet (Akku-Optimierung kann Wecker bremsen).
+
+## Sprachen (ab 2.9)
+- Ausgangssprache der Texte im Code ist Deutsch. `server/web/i18n.js` übersetzt die Oberfläche zur Laufzeit (Text, placeholder, title; auch später erzeugte Texte per MutationObserver) mit Wörterbüchern `server/web/lang/<code>.js` (`window.I18N_DICT = {"deutscher Text": "Übersetzung"}`; Platzhalter `{1}`, `{2}`; `__prefix` = Textanfänge). `lang/_list.js` listet die vorhandenen Sprachen (`I18N_AVAIL`). Unbekannte Handysprache → Englisch, fehlender Eintrag → Deutsch.
+- Neue deutsche Texte im Code: Text im Wörterbuch jeder Sprache ergänzen. Dynamisch zusammengesetzte Texte (`'a' + x`) werden NICHT erkannt – lieber als ganzer Satz mit Platzhalter schreiben oder `I18N.t()` benutzen.
+- Neue Sprache = nur Wörterbuch + Eintrag in `_list.js` (UI-Update, kein APK nötig). Sprachbefehle (Parser in app.js) und Android-/PC-Server-Meldungen sind noch deutsch.
