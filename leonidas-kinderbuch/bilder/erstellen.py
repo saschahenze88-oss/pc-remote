@@ -20,9 +20,13 @@ SHIRT_LEO = "#E8705F"
 
 
 def leo(x, y, s=1.0, mood="neutral", pose="stand", flip=False,
-        shirt=SHIRT_LEO, hair=HAIR_BLOND, pants=PANTS, wet=False):
-    """Leonidas: Ursprung = Mitte der Füße. Kopf bei (0,-100)."""
+        shirt=SHIRT_LEO, hair=HAIR_BLOND, pants=PANTS, wet=False, kit=False):
+    """Leonidas: Ursprung = Mitte der Füße. Kopf bei (0,-100).
+    kit=True: schwarz-gelbes Fußballtrikot mit Nummer 7 (ohne Vereinswappen)."""
     fx = -s if flip else s
+    if kit:
+        shirt = "#16161A"
+        pants = "#16161A"
     p = []
     # Beine / Sitzen
     if pose == "sit":
@@ -37,6 +41,13 @@ def leo(x, y, s=1.0, mood="neutral", pose="stand", flip=False,
     # Körper
     p.append(f'<rect x="-21" y="-76" width="42" height="48" rx="16" fill="{shirt}"/>')
     p.append('<path d="M-6,-74 Q0,-66 6,-74" stroke="#FFFFFF" stroke-width="2.5" fill="none" opacity=".7"/>')
+    if kit:
+        p.append('<rect x="-15" y="-12" width="13" height="7" rx="2" fill="#F5C518"/>'
+                 '<rect x="2" y="-12" width="13" height="7" rx="2" fill="#F5C518"/>')
+        p.append('<path d="M-21,-36 L21,-36 L21,-30 L-21,-30 Z" fill="#F5C518"/>')
+        p.append('<path d="M-9,-76 Q0,-66 9,-76" stroke="#F5C518" stroke-width="4.5" fill="none" stroke-linecap="round"/>')
+        p.append('<text x="0" y="-50" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" '
+                 'font-size="22" font-weight="900" fill="#F5C518">7</text>')
     # Arme
     if pose == "up":
         p.append(f'<path d="M-18,-70 Q-44,-96 -40,-128" stroke="{shirt}" stroke-width="11" stroke-linecap="round" fill="none"/>')
@@ -463,6 +474,114 @@ def szene10():
     return wrap("".join(b), g)
 
 
+# ---------- Leonidas im Trikot (eigene Bilderserie) ----------
+def vignette():
+    return (f'<rect width="{W}" height="{H}" fill="url(#vig)"/>')
+
+
+def pitch(y0=400):
+    """Rasen mit Spielfeldlinien, unten im Bild."""
+    return (f'<rect x="0" y="{y0}" width="{W}" height="{H-y0}" fill="url(#grass)"/>'
+            f'<path d="M0,{y0+30} Q400,{y0+10} 800,{y0+30}" stroke="#FFFFFF" stroke-width="4" fill="none" opacity=".85"/>'
+            f'<ellipse cx="400" cy="{y0+80}" rx="120" ry="30" fill="none" stroke="#FFFFFF" stroke-width="4" opacity=".7"/>'
+            f'<line x1="0" y1="{y0+95}" x2="800" y2="{y0+95}" stroke="#FFFFFF" stroke-width="0" opacity="0"/>')
+
+
+def ball(x, y, r=18):
+    pent = ('<path d="M0,-6 L5.7,-1.9 L3.5,4.8 L-3.5,4.8 L-5.7,-1.9 Z" fill="#1C1C1C"/>')
+    return (f'<g transform="translate({x},{y})">'
+            f'<ellipse cx="2" cy="{r*0.9:.1f}" rx="{r*0.9:.1f}" ry="{r*0.28:.1f}" fill="#000000" opacity=".18" filter="url(#blur2)"/>'
+            f'<circle r="{r}" fill="url(#ballg)" stroke="#9A9A9A" stroke-width="1"/>'
+            f'<g transform="scale({r/18:.2f})">{pent}</g></g>')
+
+
+def trikot_grads():
+    return (lin("grass", "#A9D98C", "#6FAE5E")
+            + '<radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset=".6" stop-color="#000" stop-opacity="0"/>'
+              '<stop offset="1" stop-color="#2A2030" stop-opacity=".35"/></radialGradient>'
+            + '<radialGradient id="ballg" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#FFFFFF"/>'
+              '<stop offset="1" stop-color="#D9D9D9"/></radialGradient>'
+            + '<radialGradient id="bokeh"><stop offset="0" stop-color="#FFF6C8" stop-opacity=".9"/>'
+              '<stop offset="1" stop-color="#FFF6C8" stop-opacity="0"/></radialGradient>')
+
+
+def bokeh_lights(seed=3):
+    import random
+    rnd = random.Random(seed)
+    out = []
+    for _ in range(14):
+        x, y = rnd.randint(0, W), rnd.randint(0, 300)
+        r = rnd.randint(18, 48)
+        out.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="url(#bokeh)" opacity="{rnd.uniform(.3,.8):.2f}"/>')
+    return "".join(out)
+
+
+def trikot_portrait():
+    b = [f'<rect width="{W}" height="{H}" fill="url(#tsky)"/>',
+         bokeh_lights(5),
+         pitch(420),
+         '<circle cx="400" cy="250" r="190" fill="#FFFFFF" opacity=".12"/>',
+         leo(400, 500, 2.0, "happy", "stand", kit=True),
+         ball(230, 470, 22),
+         sparkle(590, 170, 1.4, "#FFE27A"), sparkle(190, 150, 1.0, "#FFE27A"),
+         vignette()]
+    return wrap("".join(b), trikot_grads() + lin("tsky", "#2B2F4A", "#8C7AA6"))
+
+
+def trikot_dribbeln():
+    b = [f'<rect width="{W}" height="{H}" fill="url(#tsky)"/>',
+         bokeh_lights(9),
+         '<path d="M0,300 Q400,260 800,300 L800,420 L0,420 Z" fill="#3B3F61" opacity=".6"/>',
+         pitch(400),
+         '<path d="M90,470 L210,470" stroke="#FFFFFF" stroke-width="5" opacity=".55" stroke-linecap="round"/>',
+         '<path d="M50,500 L170,500" stroke="#FFFFFF" stroke-width="4" opacity=".4" stroke-linecap="round"/>',
+         '<path d="M120,540 L200,540" stroke="#FFFFFF" stroke-width="3" opacity=".3" stroke-linecap="round"/>',
+         leo(420, 500, 2.0, "brave", "stand", flip=True, kit=True),
+         ball(330, 520, 22),
+         sparkle(640, 190, 1.2, "#FFE27A"),
+         vignette()]
+    return wrap("".join(b), trikot_grads() + lin("tsky", "#2B2F4A", "#8C7AA6"))
+
+
+def trikot_jubel():
+    b = [f'<rect width="{W}" height="{H}" fill="url(#tsky)"/>',
+         bokeh_lights(12),
+         pitch(430),
+         leo(400, 510, 2.1, "happy", "up", kit=True),
+         ball(560, 520, 20),
+         sparkle(200, 150, 1.5, "#FFE27A"), sparkle(640, 120, 1.2, "#FFE27A"), sparkle(420, 60, 1.0, "#FFF0B0")]
+    konfetti = ["#F5C518", "#FFFFFF", "#F5C518", "#7FB8E8"]
+    import random
+    rnd = random.Random(4)
+    for _ in range(26):
+        x, y = rnd.randint(40, 760), rnd.randint(40, 300)
+        b.append(f'<rect x="{x}" y="{y}" width="8" height="14" rx="2" fill="{rnd.choice(konfetti)}" '
+                 f'transform="rotate({rnd.randint(0,180)} {x} {y})" opacity=".9"/>')
+    b.append(vignette())
+    return wrap("".join(b), trikot_grads() + lin("tsky", "#2B2F4A", "#8C7AA6"))
+
+
+def trikot_kompass():
+    b = [f'<rect width="{W}" height="{H}" fill="url(#tsky)"/>',
+         '<path d="M0,380 Q200,330 400,380 T800,370 L800,560 L0,560 Z" fill="#4E7A6A" opacity=".7"/>',
+         pine(120, 420, 1.1, "#3E6A5A"), pine(690, 430, 1.3, "#3E6A5A"), pine(620, 440, .9, "#4E7A6A"),
+         fog(400, 440, 400, 50, .25),
+         pitch(470),
+         leo(360, 520, 2.0, "brave", "hold", kit=True),
+         compass(346, 440, 1.0),
+         sparkle(372, 418, 1.1, "#FFFFFF"), sparkle(500, 360, .8, "#FFE27A"),
+         vignette()]
+    return wrap("".join(b), trikot_grads() + lin("tsky", "#2B2F4A", "#9FB5C8") + lin("gnd", "#A9D98C", "#6FAE5E"))
+
+
+TRIKOT = [
+    ("portrait", trikot_portrait),
+    ("dribbeln", trikot_dribbeln),
+    ("jubel", trikot_jubel),
+    ("kompass", trikot_kompass),
+]
+
+
 SZENEN = [
     ("seite-01", szene1),
     ("seite-02", szene2),
@@ -552,6 +671,10 @@ def main():
         f.write(szene_cover())
     for name, fn in SZENEN:
         with open(os.path.join(HERE, name + ".svg"), "w", encoding="utf-8") as f:
+            f.write(fn())
+    os.makedirs(os.path.join(HERE, "trikot"), exist_ok=True)
+    for name, fn in TRIKOT:
+        with open(os.path.join(HERE, "trikot", name + ".svg"), "w", encoding="utf-8") as f:
             f.write(fn())
     titel, kapitel = md_kapitel(os.path.join(BUCH, "01-geschichte.md"))
     with open(os.path.join(BUCH, "03-buch.html"), "w", encoding="utf-8") as f:
