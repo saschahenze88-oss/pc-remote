@@ -11,10 +11,23 @@ const fmtUp = s => { const d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=
 /* ---------- Speicher ---------- */
 const store = {
   get devices() { try { return JSON.parse(localStorage.devices || '[]'); } catch { return []; } },
-  set devices(v) { localStorage.devices = JSON.stringify(v); },
+  set devices(v) { localStorage.devices = JSON.stringify(v); backupState(); },
   get cur() { return localStorage.cur || ''; },
-  set cur(v) { localStorage.cur = v; },
+  set cur(v) { localStorage.cur = v; backupState(); },
 };
+function backupState() {
+  try { if (window.Native && window.Native.saveState) window.Native.saveState(JSON.stringify({ devices: localStorage.devices || '[]', cur: localStorage.cur || '', apps: localStorage.hist || '[]' })); } catch {}
+}
+// Geräte aus der App-Sicherung zurückholen, falls der Browser-Speicher leer ist
+(() => {
+  try {
+    if (!window.Native || !window.Native.loadState) return;
+    const st = JSON.parse(window.Native.loadState() || '{}');
+    const have = JSON.parse(localStorage.devices || '[]');
+    if (!have.length && st.devices && JSON.parse(st.devices).length) { localStorage.devices = st.devices; localStorage.cur = st.cur || ''; }
+    else if (have.length) backupState();
+  } catch {}
+})();
 const devs = () => store.devices;
 const cur = () => devs().find(d => d.id === store.cur) || devs()[0];
 function saveDev(d) { const l = devs(); const i = l.findIndex(x => x.id === d.id); if (i >= 0) l[i] = d; else l.push(d); store.devices = l; }

@@ -381,6 +381,17 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void uiOk() { uiConfirmed = true; }
 
+        /** Sicherung der gekoppelten Geraete im privaten App-Speicher (ueberlebt Updates/Portwechsel). */
+        @JavascriptInterface
+        public void saveState(String json) {
+            getSharedPreferences("pcremote", MODE_PRIVATE).edit().putString("state", json).apply();
+        }
+
+        @JavascriptInterface
+        public String loadState() {
+            return getSharedPreferences("pcremote", MODE_PRIVATE).getString("state", "");
+        }
+
         @JavascriptInterface
         public String appVersion() {
             try {
