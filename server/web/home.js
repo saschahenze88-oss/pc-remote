@@ -1230,9 +1230,33 @@ const Home = (() => {
   async function irWizard() {
     if (!irInfo().has && N) return say('Dein Handy hat keinen Infrarot-Sender.', true);
     let idx; try { idx = await IR.index(); } catch { return say('Infrarot-Datenbank fehlt', true); }
-    sheet(`<h3>📡 Was möchtest du steuern?</h3><div class="grid g3">${idx.cats.map(c => `<button class="tile" data-c="${c.id}">${ICON[c.id] || '📦'}<span>${escH(c.name)}</span></button>`).join('')}</div><button class="btn" data-x>Abbrechen</button>`, box => {
+    sheet(`<h3>📡 Was möchtest du steuern?</h3><button class="btn" data-prov>📺 TV-Anbieter-Box (GigaTV, MagentaTV, Sky Q, waipu.tv)</button><div class="grid g3">${idx.cats.map(c => `<button class="tile" data-c="${c.id}">${ICON[c.id] || '📦'}<span>${escH(c.name)}</span></button>`).join('')}</div><button class="btn" data-x>Abbrechen</button>`, box => {
       box.querySelector('[data-x]').onclick = closeSheet;
+      box.querySelector('[data-prov]').onclick = providerWizard;
       box.querySelectorAll('[data-c]').forEach(b => b.onclick = () => pickBrand(b.dataset.c, idx.cats.find(c => c.id === b.dataset.c).name));
+    });
+  }
+  // TV-Anbieter: Android-TV-Boxen findet die App im WLAN; sonst Infrarot (nur mit echten Codes aus der Datenbank)
+  const PROVIDERS = [
+    { n: 'Vodafone GigaTV', ico: '📺', ir: null, txt: 'Die neuen GigaTV-Boxen (Net Box, Cable Box, GigaTV 4K) laufen mit Android TV und werden im WLAN gefunden. Ältere Kabel-Boxen haben nur Infrarot.' },
+    { n: 'Telekom MagentaTV', ico: '📺', ir: ['tv', 'Telekom'], txt: 'MagentaTV One / Stick laufen mit Android TV und werden im WLAN gefunden. Ältere Media Receiver (Entertain) haben Infrarot.' },
+    { n: 'Sky Q', ico: '📡', ir: ['settop', 'SkyQ'], txt: 'Sky Q hat eine Infrarot-Fernbedienung, die Codes sind in der Datenbank. Sky Stream / Sky Glass laufen mit eigener Software.' },
+    { n: 'waipu.tv', ico: '📺', ir: null, txt: 'waipu.tv läuft über Android-TV-Stick oder Fire TV. Der Stick wird im WLAN gefunden.' }
+  ];
+  function providerWizard() {
+    sheet(`<h3>📺 TV-Anbieter wählen</h3>${PROVIDERS.map((p, i) => `<button class="btn" data-p="${i}">${p.ico} ${escH(p.n)}</button>`).join('')}<button class="btn" data-x>Abbrechen</button>`, box => {
+      box.querySelector('[data-x]').onclick = closeSheet;
+      box.querySelectorAll('[data-p]').forEach(b => b.onclick = () => providerInfo(PROVIDERS[+b.dataset.p]));
+    });
+  }
+  function providerInfo(p) {
+    sheet(`<h3>${p.ico} ${escH(p.n)}</h3><p class="hint">${escH(p.txt)}</p><button class="btn pri" data-s>🔍 Im WLAN suchen</button>${p.ir ? '<button class="btn" data-i>📡 Mit Infrarot testen</button>' : '<button class="btn" data-i>📡 Infrarot: Marke suchen</button>'}<button class="btn" data-x>Abbrechen</button>`, box => {
+      box.querySelector('[data-x]').onclick = closeSheet;
+      box.querySelector('[data-s]').onclick = () => { closeSheet(); scan(); };
+      box.querySelector('[data-i]').onclick = async () => {
+        if (!p.ir) return pickBrand('settop', 'Receiver');
+        try { const db = await IR.load(p.ir[0]); testFlow(p.ir[0], p.ir[1], db[p.ir[1]]); } catch (e) { say(e.message, true); }
+      };
     });
   }
   async function pickBrand(cat, catName) {
