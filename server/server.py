@@ -2317,13 +2317,13 @@ async def setup_page(request):
 justify-content:center;padding:40px}}.c{{max-width:560px;text-align:center}}svg{{background:#fff;padding:16px;border-radius:16px;width:320px;height:320px}}
 code{{background:#1c2029;padding:4px 10px;border-radius:6px;font-size:1.2em}}li{{text-align:left;margin:8px 0;line-height:1.5}}</style>
 <div class=c><h1>PC Remote &ndash; {CFG['name']}</h1>
-<p>Scanne den QR-Code mit der Handy-Kamera:</p>{svg}
+<p>In der App <b>QR-Code scannen</b> (oder mit der Handy-Kamera):</p>{svg}
 <p>Adresse: <code>{ip}</code> &nbsp; PIN: <code>{CFG['pin']}</code><br><br>
 Sicherheitscode: <code>{short_code(fp)}</code></p>
 <p style="color:#2ecc71">&#128275; Kopplung ist jetzt 10 Minuten offen.</p>
-<ol><li>In der <b>PC Remote App</b> auf dem Handy: <b>Geraete &rarr; Suchen</b> (oder QR-Code scannen).</li>
-<li>PIN eingeben.</li>
-<li>Pruefen, dass der <b>Sicherheitscode</b> in der App genauso aussieht wie hier. Nur dann ist die Verbindung wirklich mit diesem PC.</li></ol>
+<ol><li>In der <b>PC Remote App</b> auf dem Handy: <b>Geraete &rarr; + Geraet hinzufuegen &rarr; &#128247; QR-Code scannen</b>.</li>
+<li>Diesen QR-Code in den Rahmen halten &ndash; fertig. Keine PIN, keine Adresse noetig.</li>
+<li>Ohne Kamera: &bdquo;Andere Wege&ldquo; &rarr; Im WLAN suchen, PIN eingeben und pruefen, dass der <b>Sicherheitscode</b> in der App genauso aussieht wie hier.</li></ol>
 <p style="color:#8b93a5">Ohne App: im Handy-Browser {url} oeffnen (Zertifikatswarnung bestaetigen).</p>
 </div></html>"""
     return web.Response(text=html, content_type="text/html")

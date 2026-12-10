@@ -178,11 +178,19 @@ public class MainActivity extends Activity {
                 runOnUiThread(new Runnable() {
                     public void run() {
                         if (!r.getOrigin().toString().startsWith("http://127.0.0.1:" + uiPort)) { r.deny(); return; }
-                        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                        // Mikrofon (Durchsage) und Kamera (QR-Code scannen) nur fuer die eigene Oberflaeche
+                        List<String> need = new ArrayList<>();
+                        for (String res : r.getResources()) {
+                            String perm = PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(res) ? Manifest.permission.RECORD_AUDIO
+                                    : PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(res) ? Manifest.permission.CAMERA : null;
+                            if (perm != null && checkSelfPermission(perm) != PackageManager.PERMISSION_GRANTED) need.add(perm);
+                        }
+                        if (need.isEmpty()) {
                             r.grant(r.getResources());
                         } else {
+                            if (pendingPerm != null) pendingPerm.deny();
                             pendingPerm = r;
-                            requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REQ_MIC);
+                            requestPermissions(need.toArray(new String[0]), REQ_MIC);
                         }
                     }
                 });
@@ -242,6 +250,7 @@ public class MainActivity extends Activity {
             return;
         }
         if (req == REQ_MIC && pendingPerm != null) {
+            for (int g : res) ok = ok && g == PackageManager.PERMISSION_GRANTED;
             if (ok) pendingPerm.grant(pendingPerm.getResources());
             else pendingPerm.deny();
             pendingPerm = null;
@@ -320,6 +329,7 @@ public class MainActivity extends Activity {
         if (web == null) { super.onBackPressed(); return; }
         web.evaluateJavascript("(function(){var s=document.getElementById('sheet');if(s&&!s.classList.contains('hidden')){closeSheet();return 1}" +
                 "var v=document.getElementById('voiceOv');if(v&&!v.classList.contains('hidden')){Voice.close();return 1}" +
+                "var q=document.getElementById('qrOv');if(q&&!q.classList.contains('hidden')){QR.close();return 1}" +
                 "if(document.body.classList.contains('fs')){document.getElementById('fsBtn').click();return 1}return 0})()", new ValueCallback<String>() {
             public void onReceiveValue(String v) {
                 if (!"1".equals(v)) moveTaskToBack(true);

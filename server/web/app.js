@@ -242,7 +242,7 @@ async function pingAll() {
 }
 function renderDevices() {
   const l = devs(), c = cur();
-  if (!l.length) { $('#devList').innerHTML = '<p class="hint">Noch kein Gerät. Tippe auf „Gerät hinzufügen“ und gib die Adresse und PIN ein, die am PC angezeigt werden.</p>'; return; }
+  if (!l.length) { $('#devList').innerHTML = '<p class="hint">Noch kein Gerät. Am PC im Startmenü „PC Remote koppeln“ öffnen, dann hier „Gerät hinzufügen“ → „QR-Code scannen“.</p>'; return; }
   $('#devList').innerHTML = l.map(d => {
     const st = status[d.id], i = st?.info;
     const on = st ? st.online : null;
@@ -319,12 +319,15 @@ function scanNet() {
 }
 $('#addDevBtn').onclick = () => {
   sheet(`<h3>Gerät hinzufügen</h3>
-    ${NATIVE ? '<button class="btn primary" id="scanBtn">🔍 Im WLAN suchen</button><div id="scanRes" class="list"></div>' : ''}
+    <p class="hint" style="margin:0">Am PC/Laptop: Startmenü → <b>„PC Remote koppeln“</b>. Dort erscheint ein QR-Code.</p>
+    <button class="btn primary" id="qrBtn">📷 QR-Code scannen</button>
+    <details id="otherWays"><summary class="hint" style="margin:6px 0;cursor:pointer">Andere Wege (WLAN-Suche oder Adresse eintippen)</summary>
+    ${NATIVE ? '<button class="btn" id="scanBtn">🔍 Im WLAN suchen</button><div id="scanRes" class="list"></div>' : ''}
     <input id="aUrl" placeholder="Adresse, z. B. 192.168.178.25" inputmode="url">
     <input id="aPin" placeholder="PIN (6 Ziffern)" inputmode="numeric">
-    <p class="hint" style="margin:0">Am PC/Laptop zuerst die Kopplung freigeben: Startmenü → <b>PC Remote koppeln</b>. Dort stehen Adresse, PIN und Sicherheitscode.</p>
-    <button class="btn primary" id="aOk">Verbinden</button>`, box => {
-    if (NATIVE) { box.querySelector('#scanBtn').onclick = scanNet; scanNet(); }
+    <button class="btn" id="aOk">Verbinden</button></details>`, box => {
+    box.querySelector('#qrBtn').onclick = () => { closeSheet(); QR.open(); };
+    if (NATIVE) box.querySelector('#scanBtn').onclick = scanNet;
     box.querySelector('#aOk').onclick = act(async () => {
       const host = normHost(box.querySelector('#aUrl').value);
       const d = await login(host, box.querySelector('#aPin').value.trim(), devs().find(x => hostOf(x) === host));
@@ -332,6 +335,48 @@ $('#addDevBtn').onclick = () => {
     });
   });
 };
+
+/* ---------- QR-Code scannen (Kopplung ohne Tippen) ---------- */
+const QR = {
+  stream: null, timer: 0, busy: false,
+  async open() {
+    const ov = $('#qrOv');
+    try {
+      this.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 } }, audio: false });
+    } catch (e) {
+      return toast(NATIVE && !NATIVE.confirm ? 'Für den QR-Scanner bitte zuerst das App-Update installieren (🔄 Updates)' : 'Kamera nicht verfügbar – bitte Kamera-Zugriff erlauben', true);
+    }
+    if (!window.jsQR && !('BarcodeDetector' in window)) await new Promise(r => { const s = document.createElement('script'); s.src = 'jsqr.js'; s.onload = s.onerror = r; document.head.appendChild(s); });
+    const v = $('#qrVideo'); v.srcObject = this.stream; await v.play().catch(() => {});
+    ov.classList.remove('hidden');
+    let det = null; try { if ('BarcodeDetector' in window) det = new BarcodeDetector({ formats: ['qr_code'] }); } catch {}
+    const c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true });
+    this.timer = setInterval(async () => {
+      if (this.busy || !v.videoWidth) return; this.busy = true;
+      try {
+        let txt = null;
+        if (det) { const r = await det.detect(v).catch(() => []); if (r.length) txt = r[0].rawValue; }
+        if (!txt && window.jsQR) {
+          const w = Math.min(800, v.videoWidth), h = Math.round(v.videoHeight * w / v.videoWidth);
+          c.width = w; c.height = h; g.drawImage(v, 0, 0, w, h);
+          const r = jsQR(g.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' }); if (r) txt = r.data;
+        }
+        if (txt) this.found(txt);
+      } finally { this.busy = false; }
+    }, 250);
+  },
+  found(txt) {
+    if (!/^pcremote:\/\/pair\?/.test(txt)) { $('#qrHint').textContent = 'Das ist kein PC-Remote-Code. Bitte den Code auf der Kopplungsseite am PC scannen.'; return; }
+    this.close(); if (navigator.vibrate) navigator.vibrate(60);
+    toast('Code erkannt – verbinde…'); handlePairLink(txt);
+  },
+  close() {
+    clearInterval(this.timer); this.timer = 0;
+    if (this.stream) this.stream.getTracks().forEach(t => t.stop()); this.stream = null;
+    $('#qrOv').classList.add('hidden');
+  },
+};
+$('#qrClose').onclick = () => QR.close();
 
 /* ---------- Energie & Steuerung ---------- */
 const POWER = [
@@ -1280,5 +1325,5 @@ function refreshAll() { pingAll().then(() => show(view)); }
   if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { Screen.stop(); Cam.stop(); } else if (view === 'screen') Screen.start();
+  if (document.hidden) { Screen.stop(); Cam.stop(); QR.close(); } else if (view === 'screen') Screen.start();
 });

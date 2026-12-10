@@ -1,2 +1,2 @@
-Version 2.3: Mehr Sicherheit und neue Funktionen.
-🛡 Gefährliches (Ausschalten, Terminal, Löschen, Prozess beenden) nur mit Fingerabdruck · PC Remote zieht in einen geschützten Ordner · 📜 Protokoll: wer hat wann was gemacht · 🩺 Selbsttest mit Fehlerbericht · 🚑 Update-Notbremse · 📤 Teilen → PC Remote: Fotos, Dateien und Links direkt an den PC · 🔔 Benachrichtigungen (PC an, Anmeldung, Spiel gestartet) · 🌍 Von unterwegs steuern mit Tailscale.
+Version 2.3.1: Koppeln per QR-Code direkt in der App – Gerät hinzufügen → „📷 QR-Code scannen“ und den Code am PC in den Rahmen halten. Keine Adresse, keine PIN mehr nötig.
+Außerdem in 2.3: Fingerabdruck bei gefährlichen Aktionen, Protokoll, Selbsttest, Update-Notbremse, geschützte Installation, Teilen → PC Remote, Benachrichtigungen und Zugriff von unterwegs (Tailscale).

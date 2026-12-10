@@ -18,11 +18,11 @@ SCHRITT 2 - LAPTOP und PC (je einmal)
    - Es oeffnet sich die Kopplungsseite mit QR-Code, PIN und Sicherheitscode.
 
 SCHRITT 3 - KOPPELN
-   - In der App: Geraete -> "+ Geraet hinzufuegen" -> "Im WLAN suchen"
-     -> Geraet antippen -> PIN eingeben.
-   - Die App zeigt einen Sicherheitscode. NUR bestaetigen, wenn er genauso
-     auf der Kopplungsseite am PC steht.
-   - (Alternativ den QR-Code mit der Handy-Kamera scannen -> "In PC Remote oeffnen".)
+   - In der App: Geraete -> "+ Geraet hinzufuegen" -> "QR-Code scannen"
+     und den QR-Code auf der Kopplungsseite am PC in den Rahmen halten.
+     Fertig - keine Adresse, keine PIN noetig.
+   - Ohne Kamera: "Andere Wege" -> "Im WLAN suchen" -> PIN eingeben und
+     den Sicherheitscode vergleichen.
    - Spaeter ein weiteres Handy koppeln: am PC Startmenue -> "PC Remote koppeln".
 
 FUNKTIONEN
