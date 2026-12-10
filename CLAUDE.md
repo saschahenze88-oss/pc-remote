@@ -51,4 +51,4 @@ Nutzer: spricht Deutsch, kein Entwickler. Antworten einfach und auf Deutsch halt
 - Nicht signiert (SmartScreen-Warnung möglich). Nicht auf echtem Windows getestet; install.ps1 selbst ist unverändert.
 
 ## Infrarot automatisch finden (2.13)
-- `autoFind`/`autoConfirm` in home.js: Infrarot hat keinen Rückkanal, daher sendet die App das Ein/Aus-Signal jeder Marke nacheinander (1,3 s Abstand), der Nutzer meldet die Reaktion, die letzten 3 Signale werden einzeln bestätigt, dann wird das Gerät benannt und gespeichert. UI-only, nicht auf echter Hardware getestet.
+- `autoFind`/`autoConfirm` in home.js: Infrarot hat keinen Rückkanal, daher sendet die App das Ein/Aus-Signal jeder Marke nacheinander (2,2 s Abstand), der Nutzer meldet die Reaktion, die letzten 4 Signale werden einzeln bestätigt, dann wird das Gerät benannt und gespeichert. UI-only, nicht auf echter Hardware getestet.

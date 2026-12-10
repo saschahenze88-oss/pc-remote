@@ -1272,7 +1272,7 @@ const Home = (() => {
         if (++i >= list.length) { stop(); closeSheet(); return say('Nichts hat reagiert. Ist das Gerät an und das Handy darauf gerichtet? Dann Marke von Hand wählen.', true); }
         try { IR.send(list[i].k[1]); } catch (e) { stop(); return say(e.message, true); }
         lbl.textContent = list[i].brand; bar.style.width = ((i + 1) / list.length * 100) + '%';
-        timer = setTimeout(tick, 1300);
+        timer = setTimeout(tick, 2200);
       };
       pb.onclick = () => { if (run) { stop(); pb.textContent = '▶ Weiter'; } else { run = true; pb.textContent = '⏸ Pause'; tick(); } };
       box.querySelector('#afYes').onclick = () => { stop(); autoConfirm(cat, list, i); };
@@ -1281,7 +1281,7 @@ const Home = (() => {
   }
   // Reaktion kam verzögert: die letzten drei gesendeten Signale einzeln bestätigen (neuestes zuerst)
   function autoConfirm(cat, list, last) {
-    const cands = []; for (let j = last; j >= Math.max(0, last - 2); j--) cands.push(list[j]);
+    const cands = []; for (let j = last; j >= Math.max(0, last - 3); j--) cands.push(list[j]);
     let n = 0;
     const step = () => {
       const c = cands[n];

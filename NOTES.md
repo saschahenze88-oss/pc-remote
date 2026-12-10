@@ -1,1 +1,1 @@
-Version 2.13.0: Neu: Infrarot-Geräte automatisch finden. Unter „Gerät hinzufügen → Per Infrarot → Gerät automatisch finden“: Kategorie wählen, Handy auf das Gerät richten, die App probiert Marke für Marke das Ein/Aus-Signal. Sobald das Gerät reagiert, tippst du auf „Hat reagiert“, bestätigst die Marke und gibst dem Gerät einen Namen. Noch nicht an echten Geräten getestet.
+Version 2.13.1: Automatische Infrarot-Suche langsamer (2,2 Sekunden pro Marke), damit du genug Zeit zum Tippen hast. Bei „Hat reagiert“ werden die letzten vier Signale zur Auswahl angeboten.
