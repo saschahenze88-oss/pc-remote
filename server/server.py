@@ -1704,7 +1704,9 @@ def install_update(m):
         if (BASE / "requirements.txt").read_text() != old_req:
             log("Installiere neue Pakete...")
             run([sys.executable.replace("pythonw.exe", "python.exe"), "-m", "pip", "install", "--disable-pip-version-check",
-                 "-q", "-r", str(BASE / "requirements.txt")], timeout=900)
+                 "-q", "setuptools", "wheel"], timeout=900)
+            run([sys.executable.replace("pythonw.exe", "python.exe"), "-m", "pip", "install", "--disable-pip-version-check",
+                 "--no-build-isolation", "-q", "-r", str(BASE / "requirements.txt")], timeout=900)
         log("Update installiert - uebergebe an neue Version")
         UPD["state"] = "restarting"
         handoff(m["version"], old_req)

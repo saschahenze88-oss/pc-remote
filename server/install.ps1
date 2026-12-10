@@ -147,7 +147,10 @@ try {
 
   # 3) Pakete (im geschuetzten Python)
   Step '[3/5] Installiere Python-Pakete (dauert einige Minuten)...'
-  & $Py -m pip install --disable-pip-version-check --no-warn-script-location -q -r (Join-Path $App 'requirements.txt')
+  # Einige Pakete (pyautogui & Co.) gibt es nur als Quelltext: dafuer setuptools bereitstellen und ohne isolierte Bauumgebung installieren
+  & $Py -m pip install --disable-pip-version-check --no-warn-script-location -q setuptools wheel
+  if ($LASTEXITCODE -ne 0) { throw 'setuptools konnte nicht installiert werden (Internet?)' }
+  & $Py -m pip install --disable-pip-version-check --no-warn-script-location --no-build-isolation -q -r (Join-Path $App 'requirements.txt')
   if ($LASTEXITCODE -ne 0) { throw 'Paketinstallation fehlgeschlagen (Internet?)' }
 
   # 4) Firewall (nur Heimnetz + Tailscale) und Autostart mit vollen Rechten

@@ -1,1 +1,1 @@
-Version 2.12.2: Windows-Installer repariert: pip wird jetzt direkt entpackt (die alte Methode wurde von neuem pip abgelehnt: „To modify pip, please run the following command“).
+Version 2.12.3: Windows-Installer repariert: Pakete wie pyautogui, die nur als Quelltext vorliegen, werden jetzt mit setuptools gebaut („backend-unavailable“).
