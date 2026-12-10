@@ -984,6 +984,7 @@ const Home = (() => {
       c.onclick = e => { if (e.target.closest('[data-p]')) return; open(c.dataset.id); };
       const p = c.querySelector('[data-p]'); if (p) p.onclick = () => press(get(c.dataset.id), 'power');
     });
+    if (typeof Auto !== 'undefined') Auto.render();
     const ir = irInfo();
     $h('#homeHint').textContent = ir.has ? '📡 Dein Handy hat einen Infrarot-Sender – damit lassen sich auch ältere Geräte steuern.' : (N ? 'ℹ️ Dein Handy hat keinen Infrarot-Sender – es gehen nur Geräte im WLAN.' : '');
   }
@@ -1291,13 +1292,44 @@ const Home = (() => {
     light: 'Licht', fireplace: 'Kamin', vacuum: 'Saugroboter', audio: 'Stereoanlage' };
 
   /* ---------- Start ---------- */
+
+  /* ================================================================ Aktionen für Automationen ================================================================ */
+  const KEYLBL = { power: '⏻ Ein/Aus-Taste', power_on: '⏻ Einschalten', power_off: '⏻ Ausschalten', mute: '🔇 Stumm', vol_up: '🔊 Lauter', vol_down: '🔉 Leiser', input: '⮂ Quelle', home: '⌂ Home' };
+  function actionsOf(d) {
+    const drv = drivers[d.kind]; if (!drv) return [];
+    if (drv.lights) return d.kind === 'govee' || d.kind === 'tasmota' || d.kind === 'wled' || d.kind === 'shelly' || d.kind === 'hue'
+      ? [['on', '💡 Einschalten'], ['off', '💡 Ausschalten'], ['bri:20', '🔅 Dimmen auf 20 %'], ['bri:50', '🔅 Dimmen auf 50 %'], ['bri:100', '🔆 Helligkeit 100 %']] : [];
+    if (drv.robot) return [['start', '🤖 Putzen starten'], ['dock', '🔌 Zurück zur Station'], ['pause', '⏸ Pause']];
+    if (d.kind === 'switchbot') {
+      const L = { press: '👆 Drücken', on: 'Einschalten', off: 'Ausschalten', open: 'Öffnen', close: 'Schließen' };
+      return Object.keys(L).filter(k => drv.cmd(d, k)).map(k => [k, L[k]]);
+    }
+    if (drv.console) return [];
+    const k = drv.keys(d); return Object.keys(KEYLBL).filter(x => k.has(x)).map(x => ['key:' + x, KEYLBL[x]]);
+  }
+  async function act(d, id) {
+    const drv = drivers[d.kind]; if (!drv) throw new Error('Gerät nicht mehr vorhanden');
+    if (id.startsWith('key:')) { const m = await drv.send(d, id.slice(4)); save(d); return m; }
+    if (drv.lights) {
+      const st = id === 'on' ? { on: true } : id === 'off' ? { on: false } : id.startsWith('bri:') ? { bri: +id.slice(4) } : null;
+      if (!st) throw new Error('Unbekannte Aktion');
+      if (d.kind === 'hue') return void await drv.set(d, 'all', st);
+      for (const l of await drv.list(d)) await drv.set(d, l.id, st);
+      return;
+    }
+    if (drv.robot) return void await drv.cmd(d, id);
+    if (d.kind === 'switchbot') return void await drv.send(d, id);
+    throw new Error('Das kann dieses Gerät nicht');
+  }
+
   function init() {
     const add = $h('#homeAdd'); if (!add) return;
     add.onclick = addMenu;
     $h('#rcBack').onclick = close;
     document.addEventListener('visibilitychange', () => { if (document.hidden) Object.keys(conns).forEach(dropConn); });
     render();
+    if (typeof Auto !== 'undefined') Auto.schedule();
   }
 
-  return { init, render, open, close, isOpen: () => !$h('#rcOv').classList.contains('hidden'), press, list: () => store.list, _t: { IR, canon, PB, drivers, discover, adopt, Sock, wsOpen, goveePkt, KB, Pad, Hid, typeOf } };
+  return { init, render, open, close, isOpen: () => !$h('#rcOv').classList.contains('hidden'), press, list: () => store.list, actionsOf, act, get, _t: { IR, canon, PB, drivers, discover, adopt, Sock, wsOpen, goveePkt, KB, Pad, Hid, typeOf } };
 })();

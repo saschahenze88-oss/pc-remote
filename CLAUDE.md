@@ -36,3 +36,7 @@ Nutzer: spricht Deutsch, kein Entwickler. Antworten einfach und auf Deutsch halt
 
 ## Controller / Tastatur (ab 2.7)
 - Das Handy kann sich per Bluetooth-HID (`HidPad.java`, `BluetoothHidDevice`, Android 9+) als Tastatur/Gamepad/Medientasten ausgeben. Oberfläche in `home.js` (`Hid`, `KB`, `Pad`, `showMode`). Typ-Erkennung `typeOf(d)`: Konsole → Controller, TV → Fernbedienung, umschaltbar. PlayStation-Suche per DDP (UDP 987/9302). Auf echter Hardware noch ungetestet.
+
+## Automationen (ab 2.8)
+- `server/web/auto.js` (Regeln in `localStorage.autos`, Oberfläche unter Zuhause) + `bg.html` (unsichtbare Seite für den Hintergrund). Der Wecker (`AutoService.schedule`, AlarmManager) startet `AutoService`; der lädt `bg.html` in einer WebView mit der schmalen `HomeBridge` (nur Heimnetz-Geräte), führt `Auto.runDue()` aus, meldet das Ergebnis und beendet sich. `HomeNet` arbeitet über das Interface `Host` (MainActivity oder AutoService). Aktionen pro Gerät: `Home.actionsOf/act` in home.js.
+- Verpasste Zeitpläne werden bis 30 Min. später nachgeholt (auch nach Neustart, `AutoService$Alarm` auf BOOT_COMPLETED). Auf echten Handys noch ungetestet (Akku-Optimierung kann Wecker bremsen).

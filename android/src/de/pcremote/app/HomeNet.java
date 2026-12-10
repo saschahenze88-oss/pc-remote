@@ -77,11 +77,11 @@ import javax.net.ssl.X509TrustManager;
  * Sicherheit: Verbindungen sind nur zu Adressen im eigenen Netz erlaubt (privat, link-local, Tailscale).
  */
 public class HomeNet {
-    final MainActivity act;
+    final Host act;
     final Map<String, Socket> socks = new HashMap<>();
     WifiManager.MulticastLock mlock;
 
-    HomeNet(MainActivity a) { act = a; }
+    HomeNet(Host a) { act = a; }
 
     // ------------------------------------------------------------ Hilfen
     static boolean localAddr(InetAddress a) {
@@ -401,7 +401,8 @@ public class HomeNet {
         if (android.os.Build.VERSION.SDK_INT < 28) { cb("nativeHid", "error", "Dafür braucht das Handy Android 9 oder neuer", ""); return; }
         needBle("hid", false, new Runnable() {
             public void run() {
-                if (pad == null) pad = new HidPad(act, HomeNet.this);
+                if (pad == null && act instanceof MainActivity) pad = new HidPad((MainActivity) act, HomeNet.this);
+                if (pad == null) return;
                 pad.start();
             }
         });
@@ -530,7 +531,7 @@ public class HomeNet {
             BluetoothAdapter ad = BluetoothAdapter.getDefaultAdapter();
             if (ad == null || !ad.isEnabled()) throw new IllegalStateException("Bluetooth ist ausgeschaltet");
             JSONArray steps = new JSONArray(stepsJson);
-            gatt = ad.getRemoteDevice(addr.toUpperCase(Locale.ROOT)).connectGatt(act, false, new BluetoothGattCallback() {
+            gatt = ad.getRemoteDevice(addr.toUpperCase(Locale.ROOT)).connectGatt(act.getApplicationContext(), false, new BluetoothGattCallback() {
                 public void onConnectionStateChange(BluetoothGatt g, int st, int ns) {
                     ev.add(new Object[]{ns == 2 ? "conn" : "disc", st, null});
                 }

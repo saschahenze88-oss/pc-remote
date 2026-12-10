@@ -2,6 +2,7 @@ package de.pcremote.app;
 
 import android.Manifest;
 import android.app.Activity;
+import android.content.Context;
 import android.app.KeyguardManager;
 import android.content.ContentResolver;
 import android.content.ContentValues;
@@ -68,7 +69,7 @@ import javax.net.ssl.X509TrustManager;
  * Die Oberflaeche kommt aus der App selbst (lokal), alle Verbindungen zum PC laufen
  * durch einen TLS-Tunnel, der ausschliesslich das gekoppelte Zertifikat akzeptiert.
  */
-public class MainActivity extends Activity {
+public class MainActivity extends Activity implements Host {
     static final int REQ_UNLOCK = 1, REQ_FILE = 2, REQ_MIC = 3, REQ_CONFIRM = 4, REQ_NOTIFY = 5, REQ_BLE = 6;
     static final int UI_PORT = 47831;
 
@@ -350,7 +351,7 @@ public class MainActivity extends Activity {
         return homeNet;
     }
 
-    void js(final String code) {
+    public void js(final String code) {
         runOnUiThread(new Runnable() {
             public void run() {
                 if (web != null) web.evaluateJavascript(code, null);
@@ -771,6 +772,12 @@ public class MainActivity extends Activity {
         public String irSend(int freq, String pattern) { return home().irSend(freq, pattern); }
 
         @JavascriptInterface
+        public void autoSchedule(String ms) { try { AutoService.schedule(MainActivity.this, Long.parseLong(ms)); } catch (Exception ignored) {} }
+
+        @JavascriptInterface
+        public void autoDone(String json) { }
+
+        @JavascriptInterface
         public String clientCert() { return home().clientCertInfo(); }
 
         @JavascriptInterface
@@ -1122,7 +1129,7 @@ public class MainActivity extends Activity {
         }
 
         /** /share/<key>/<nr> -> Inhalt der geteilten Datei streamen */
-        static boolean serveShare(Activity act, String path, OutputStream out) throws Exception {
+        static boolean serveShare(Context act, String path, OutputStream out) throws Exception {
             String key = shareKey;
             if (key == null || !path.startsWith("/share/")) return false;
             String[] p = path.split("/");
@@ -1140,7 +1147,10 @@ public class MainActivity extends Activity {
             return true;
         }
 
-        static int start(final Activity act, int port) {
+        static volatile int running = 0;
+
+        static synchronized int start(final Context act, int port) {
+            if (running != 0) return running;
             ServerSocket ss = null;
             for (int p = port; p < port + 10 && ss == null; p++) {
                 try { ss = new ServerSocket(p, 50, InetAddress.getByName("127.0.0.1")); } catch (Exception ignored) {}
@@ -1163,10 +1173,11 @@ public class MainActivity extends Activity {
             });
             t.setDaemon(true);
             t.start();
-            return server.getLocalPort();
+            running = server.getLocalPort();
+            return running;
         }
 
-        static void serve(Activity act, Socket c) {
+        static void serve(Context act, Socket c) {
             try {
                 InputStream in = c.getInputStream();
                 StringBuilder line = new StringBuilder();

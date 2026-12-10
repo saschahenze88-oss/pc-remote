@@ -1,2 +1,2 @@
-Version 2.7.0: Das Handy erkennt jetzt, ob ein Gerät ein Fernseher oder eine Konsole ist. Fernseher bekommen die Fernbedienung, Konsolen den Controller. Oben kannst du jederzeit zwischen Fernbedienung, Controller und Tastatur umschalten (per Bluetooth, Android 9 oder neuer). PlayStation-Konsolen werden im WLAN gefunden.
-Hinweis: PlayStation, Xbox und Switch nehmen meist nur ihre eigenen Controller an – am besten klappt es mit Android-TV, Fire TV, Shield und PCs. Neu unter „Zuhause“ → „＋“ → „Controller / Tastatur“.
+Version 2.8.0: Automationen! Unter „Zuhause“ gibt es jetzt „⏰ Automationen“: Zeitpläne (z. B. „22:00 alles ausschalten“, an frei wählbaren Wochentagen) und Szenen (ein Knopf, mehrere Aktionen). Sie laufen im Hintergrund, auch wenn die App zu ist. Das Handy muss dafür im Heim-WLAN sein. Nach dem Lauf kommt eine kurze Meldung.
+Außerdem: Controller/Tastatur per Bluetooth (2.7), Updates ohne PC (2.6).
