@@ -41,6 +41,10 @@ cp "$A/out/unsigned-aligned-signed.apk" "$D/PCRemote.apk"
 mkdir -p "$W/inst"; cp -r "$W/server" "$W/inst/PCRemote"; cp "$D/PCRemote.apk" "$W/inst/PCRemote/"
 (cd "$W/inst" && zip -qr -X "$D/PCRemote-Installation.zip" PCRemote -x '*/__pycache__/*')
 
+# ---- Ein-Klick-Installer fuer Windows (NSIS)
+command -v makensis >/dev/null || { echo "makensis fehlt (apt install nsis)"; exit 1; }
+makensis -V1 -DVERSION="$VERSION" -DSRC="$W/server" -DOUT="$D/PCRemote-Setup.exe" tools/setup.nsi
+
 # ---- Signiertes Manifest
 python3 tools/make_manifest.py "$VERSION" "$CODE" "$D"
 ls -la "$D"

@@ -9,6 +9,11 @@ SCHRITT 1 - HANDY (Honor Magic 8 Pro)
    - Beim Oeffnen fragt die App nach Fingerabdruck/Handy-PIN (App-Sperre).
 
 SCHRITT 2 - LAPTOP und PC (je einmal)
+   EINFACHSTER WEG: Datei PCRemote-Setup.exe starten -> "Installieren" klicken
+   -> Admin-Frage mit JA. Fertig, alles andere macht das Programm.
+   (Windows warnt evtl. "Unbekannter Herausgeber": "Weitere Informationen"
+   -> "Trotzdem ausfuehren".)
+   Alternative (ohne Setup.exe):
    - ZIP entpacken (Rechtsklick -> "Alle extrahieren").
    - Doppelklick auf  install.bat
    - Admin-Frage mit JA bestaetigen (gibt dem Programm volle Rechte).

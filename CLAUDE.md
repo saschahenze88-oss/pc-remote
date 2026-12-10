@@ -45,3 +45,7 @@ Nutzer: spricht Deutsch, kein Entwickler. Antworten einfach und auf Deutsch halt
 - Ausgangssprache der Texte im Code ist Deutsch. `server/web/i18n.js` übersetzt die Oberfläche zur Laufzeit (Text, placeholder, title; auch später erzeugte Texte per MutationObserver) mit Wörterbüchern `server/web/lang/<code>.js` (`window.I18N_DICT = {"deutscher Text": "Übersetzung"}`; Platzhalter `{1}`, `{2}`; `__prefix` = Textanfänge). `lang/_list.js` listet die vorhandenen Sprachen (`I18N_AVAIL`). Unbekannte Handysprache → Englisch, fehlender Eintrag → Deutsch.
 - Neue deutsche Texte im Code: Text im Wörterbuch jeder Sprache ergänzen. Dynamisch zusammengesetzte Texte (`'a' + x`) werden NICHT erkannt – lieber als ganzer Satz mit Platzhalter schreiben oder `I18N.t()` benutzen.
 - Neue Sprache = nur Wörterbuch + Eintrag in `_list.js` (UI-Update, kein APK nötig). Sprachbefehle (Parser in app.js) und Android-/PC-Server-Meldungen sind noch deutsch.
+
+## Windows-Installer (2.12)
+- `tools/setup.nsi` (NSIS, wird in `tools/build.sh` gebaut, CI installiert `nsis`) → `PCRemote-Setup.exe` im Release. Packt den server-Ordner, startet als Admin `install.ps1 -Elevated -From %LOCALAPPDATA%\PCRemote` mit Anzeige des Logs, öffnet danach `http://localhost:8766/setup`.
+- Nicht signiert (SmartScreen-Warnung möglich). Nicht auf echtem Windows getestet; install.ps1 selbst ist unverändert.

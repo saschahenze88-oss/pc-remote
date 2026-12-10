@@ -46,6 +46,10 @@ jobs:
           path: .tools
           key: build-tools-v1
 
+      - name: NSIS installieren
+        if: steps.v.outputs.skip != 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y nsis
+
       - name: Bauen und signieren
         if: steps.v.outputs.skip != 'true'
         env:
@@ -64,5 +68,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           V="${{ steps.v.outputs.version }}"
-          gh release create "v$V" dist/PCRemote.apk dist/pcremote-server.zip dist/webbundle.zip dist/PCRemote-Installation.zip dist/manifest.json dist/manifest.sig \
+          gh release create "v$V" dist/PCRemote.apk dist/pcremote-server.zip dist/webbundle.zip dist/PCRemote-Installation.zip dist/PCRemote-Setup.exe dist/manifest.json dist/manifest.sig \
             --title "PC Remote $V" --notes-file NOTES.md --latest
