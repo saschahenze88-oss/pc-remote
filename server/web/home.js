@@ -1230,11 +1230,79 @@ const Home = (() => {
   async function irWizard() {
     if (!irInfo().has && N) return say('Dein Handy hat keinen Infrarot-Sender.', true);
     let idx; try { idx = await IR.index(); } catch { return say('Infrarot-Datenbank fehlt', true); }
-    sheet(`<h3>📡 Was möchtest du steuern?</h3><button class="btn" data-prov>📺 TV-Anbieter-Box (GigaTV, MagentaTV, Sky Q, waipu.tv)</button><div class="grid g3">${idx.cats.map(c => `<button class="tile" data-c="${c.id}">${ICON[c.id] || '📦'}<span>${escH(c.name)}</span></button>`).join('')}</div><button class="btn" data-x>Abbrechen</button>`, box => {
+    sheet(`<h3>📡 Was möchtest du steuern?</h3><button class="btn pri" data-auto>🔍 Gerät automatisch finden</button><button class="btn" data-prov>📺 TV-Anbieter-Box (GigaTV, MagentaTV, Sky Q, waipu.tv)</button><div class="grid g3">${idx.cats.map(c => `<button class="tile" data-c="${c.id}">${ICON[c.id] || '📦'}<span>${escH(c.name)}</span></button>`).join('')}</div><button class="btn" data-x>Abbrechen</button>`, box => {
       box.querySelector('[data-x]').onclick = closeSheet;
       box.querySelector('[data-prov]').onclick = providerWizard;
+      box.querySelector('[data-auto]').onclick = () => autoFindPick(idx);
       box.querySelectorAll('[data-c]').forEach(b => b.onclick = () => pickBrand(b.dataset.c, idx.cats.find(c => c.id === b.dataset.c).name));
     });
+  }
+  /* ---------- Infrarot: Gerät automatisch finden ----------
+     Infrarot ist eine Einbahnstrasse (das Gerät antwortet nicht). Darum sendet die App nacheinander das Ein/Aus-Signal
+     vieler Marken, du tippst auf "Hat reagiert", dann wird das genaue Signal bestätigt und das Gerät benannt. */
+  function autoFindPick(idx) {
+    const cats = idx.cats.filter(c => ['tv', 'projector', 'soundbar', 'receiver', 'speaker', 'streaming', 'settop', 'bluray', 'ac', 'fan', 'light', 'audio', 'monitor', 'heater', 'purifier', 'humidifier'].includes(c.id));
+    sheet(`<h3>🔍 Was soll gefunden werden?</h3><div class="grid g3">${cats.map(c => `<button class="tile" data-c="${c.id}">${ICON[c.id] || '📦'}<span>${escH(c.name)}</span></button>`).join('')}</div><button class="btn" data-x>Abbrechen</button>`, box => {
+      box.querySelector('[data-x]').onclick = closeSheet;
+      box.querySelectorAll('[data-c]').forEach(b => b.onclick = () => autoFind(b.dataset.c, cats.find(c => c.id === b.dataset.c).name));
+    });
+  }
+  async function autoFind(cat, catName) {
+    let db; try { db = await IR.load(cat); } catch (e) { return say(e.message, true); }
+    const key = r => { for (const k of ['power', 'power_on']) { const h = r.codes.find(([n]) => canon(n) === k); if (h) return h; } return null; };
+    const top = ['Samsung', 'LG', 'Sony', 'Philips', 'Panasonic', 'Hisense', 'TCL', 'Xiaomi', 'Grundig', 'Telefunken', 'Toshiba', 'Sharp', 'Medion', 'Thomson', 'Loewe', 'Bose', 'Yamaha', 'Denon', 'Daikin', 'Mitsubishi', 'Dyson'];
+    const brands = [...top.filter(b => db[b]), ...Object.keys(db).filter(b => !top.includes(b))];
+    const seen = new Set(), list = [];
+    for (const b of brands) for (const [model, codes] of db[b]) {
+      const r = { brand: b, model, codes }; const k = key(r); if (!k || seen.has(k[1])) continue; seen.add(k[1]); list.push({ brand: b, model, codes, k });
+    }
+    if (!list.length) return say('Keine Codes in dieser Kategorie', true);
+    let i = -1, run = true, timer = null;
+    const stop = () => { run = false; clearTimeout(timer); };
+    sheet(`<h3>🔍 Suche läuft…</h3>
+      <p class="hint" style="font-size:15px;color:var(--txt)">Richte das Handy (Oberkante) auf das Gerät. Die App probiert jetzt Marke für Marke das Ein/Aus-Signal. <b>Sobald das Gerät reagiert (an/aus, Ton, Licht), tippe auf „Hat reagiert“.</b></p>
+      <p class="big" id="afN" style="text-align:center;font-size:20px;margin:10px 0">…</p>
+      <div class="bar"><i id="afB" style="width:0"></i></div>
+      <button class="btn primary big" id="afYes">✓ Hat reagiert</button>
+      <button class="btn" id="afPause">⏸ Pause</button><button class="btn" data-x>Abbrechen</button>`, box => {
+      box.querySelector('[data-x]').onclick = () => { stop(); closeSheet(); };
+      const lbl = box.querySelector('#afN'), bar = box.querySelector('#afB'), pb = box.querySelector('#afPause');
+      const tick = () => {
+        if (!run) return;
+        if (++i >= list.length) { stop(); closeSheet(); return say('Nichts hat reagiert. Ist das Gerät an und das Handy darauf gerichtet? Dann Marke von Hand wählen.', true); }
+        try { IR.send(list[i].k[1]); } catch (e) { stop(); return say(e.message, true); }
+        lbl.textContent = list[i].brand; bar.style.width = ((i + 1) / list.length * 100) + '%';
+        timer = setTimeout(tick, 1300);
+      };
+      pb.onclick = () => { if (run) { stop(); pb.textContent = '▶ Weiter'; } else { run = true; pb.textContent = '⏸ Pause'; tick(); } };
+      box.querySelector('#afYes').onclick = () => { stop(); autoConfirm(cat, list, i); };
+      tick();
+    });
+  }
+  // Reaktion kam verzögert: die letzten drei gesendeten Signale einzeln bestätigen (neuestes zuerst)
+  function autoConfirm(cat, list, last) {
+    const cands = []; for (let j = last; j >= Math.max(0, last - 2); j--) cands.push(list[j]);
+    let n = 0;
+    const step = () => {
+      const c = cands[n];
+      sheet(`<h3>🔍 Welche Marke war es?</h3>
+        <p class="hint" style="font-size:15px;color:var(--txt)">Tippe auf „Senden“ und schau aufs Gerät (${n + 1} von ${cands.length}).</p>
+        <button class="btn primary big" id="cSend">📡 Senden</button>
+        <p class="hint">Hat das Gerät reagiert?</p>
+        <div class="row"><button class="btn" id="cNo" style="flex:1">✗ Nein</button><button class="btn primary" id="cYes" style="flex:1">✓ Ja, das war es</button></div>
+        <p class="hint mut">Marke: ${escH(c.brand)} · ${escH(c.model)}</p><button class="btn" data-x>Abbrechen</button>`, box => {
+        box.querySelector('[data-x]').onclick = closeSheet;
+        box.querySelector('#cSend').onclick = () => { try { IR.send(c.k[1]); } catch (e) { say(e.message, true); } };
+        box.querySelector('#cNo').onclick = () => { if (++n >= cands.length) { closeSheet(); say('Nicht bestätigt. Suche nochmal starten oder Marke von Hand wählen.', true); } else step(); };
+        box.querySelector('#cYes').onclick = async () => {
+          const name = await ask('Wie soll das Gerät heißen?', (DEFNAME[cat] || 'Gerät') + ' ' + c.brand);
+          if (name == null) return;
+          const d = { id: newId(), kind: 'ir', cat, brand: c.brand, model: c.model, name: name || c.brand, codes: c.codes, type: cat === 'console' ? 'console' : 'tv' };
+          save(d); render(); say('„' + d.name + '“ hinzugefügt ✓'); open(d.id);
+        };
+      });
+    };
+    step();
   }
   // TV-Anbieter: Android-TV-Boxen findet die App im WLAN; sonst Infrarot (nur mit echten Codes aus der Datenbank)
   const PROVIDERS = [

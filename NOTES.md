@@ -1,1 +1,1 @@
-Version 2.12.3: Windows-Installer repariert: Pakete wie pyautogui, die nur als Quelltext vorliegen, werden jetzt mit setuptools gebaut („backend-unavailable“).
+Version 2.13.0: Neu: Infrarot-Geräte automatisch finden. Unter „Gerät hinzufügen → Per Infrarot → Gerät automatisch finden“: Kategorie wählen, Handy auf das Gerät richten, die App probiert Marke für Marke das Ein/Aus-Signal. Sobald das Gerät reagiert, tippst du auf „Hat reagiert“, bestätigst die Marke und gibst dem Gerät einen Namen. Noch nicht an echten Geräten getestet.

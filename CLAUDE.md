@@ -49,3 +49,6 @@ Nutzer: spricht Deutsch, kein Entwickler. Antworten einfach und auf Deutsch halt
 ## Windows-Installer (2.12)
 - `tools/setup.nsi` (NSIS, wird in `tools/build.sh` gebaut, CI installiert `nsis`) → `PCRemote-Setup.exe` im Release. Packt den server-Ordner, startet als Admin `install.ps1 -Elevated -From %LOCALAPPDATA%\PCRemote` mit Anzeige des Logs, öffnet danach `http://localhost:8766/setup`.
 - Nicht signiert (SmartScreen-Warnung möglich). Nicht auf echtem Windows getestet; install.ps1 selbst ist unverändert.
+
+## Infrarot automatisch finden (2.13)
+- `autoFind`/`autoConfirm` in home.js: Infrarot hat keinen Rückkanal, daher sendet die App das Ein/Aus-Signal jeder Marke nacheinander (1,3 s Abstand), der Nutzer meldet die Reaktion, die letzten 3 Signale werden einzeln bestätigt, dann wird das Gerät benannt und gespeichert. UI-only, nicht auf echter Hardware getestet.
