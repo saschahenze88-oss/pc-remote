@@ -623,17 +623,24 @@ def absaetze(rest):
     return "\n".join(out)
 
 
+TITELBILD = "bilder/final/cover.jpg" if os.path.isdir(os.path.join(HERE, "final")) else "bilder/cover.svg"
+BILD_SEITE = [
+    f"bilder/final/seite-{i+1:02d}." + ("png" if i == 9 else "jpg")
+    if os.path.isdir(os.path.join(HERE, "final")) else f"bilder/{SZENEN[i][0]}.svg"
+    for i in range(10)]
+
+
 def buch_html(titel, kapitel):
     seiten = []
     seiten.append(f'''
 <section class="seite cover">
-  <img src="bilder/cover.svg" alt="Titelbild: Leonidas mit dem Kompass">
+  <img src="{TITELBILD}" alt="Titelbild: Leonidas mit dem Kompass">
 </section>''')
     for i, (kopf, rest) in enumerate(kapitel):
-        bild = SZENEN[i][0] + ".svg"
+        bild = BILD_SEITE[i]
         seiten.append(f'''
 <section class="seite">
-  <div class="bild"><img src="bilder/{bild}" alt="Illustration zu {html.escape(kopf)}"></div>
+  <div class="bild"><img src="{bild}" alt="Illustration zu {html.escape(kopf)}"></div>
   <div class="text"><h2>{html.escape(kopf)}</h2>
 {absaetze(rest)}
   </div>
@@ -665,7 +672,51 @@ def buch_html(titel, kapitel):
 '''
 
 
+def buch_43_html(titel, kapitel):
+    """Querformat 4:3 (1024 x 768 px) für PDF. Bilder aus bilder/final/."""
+    seiten = [f'''
+<section class="page cover">
+  <img src="bilder/final/cover.jpg" alt="Titelbild">
+  <div class="titel"><h1>Leonidas</h1><p>und der Kompass im Nebelwald</p></div>
+</section>''']
+    for i, (kopf, rest) in enumerate(kapitel):
+        bild = BILD_SEITE[i]
+        seiten.append(f'''
+<section class="page">
+  <div class="bild"><img src="{bild}" alt=""></div>
+  <div class="text"><h2>{html.escape(kopf)}</h2>
+{absaetze(rest)}
+  </div>
+</section>''')
+    return f'''<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>{html.escape(titel)}</title>
+<style>
+  @page {{ size: 1024px 768px; margin: 0; }}
+  body {{ margin:0; font-family: Georgia, "Times New Roman", serif; color:#3D3128; }}
+  .page {{ width:1024px; height:768px; position:relative; overflow:hidden; page-break-after:always;
+          display:flex; background:#FFFDF8; }}
+  .cover img {{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }}
+  .cover .titel {{ position:absolute; left:0; right:0; top:36px; text-align:center; }}
+  .cover .titel h1 {{ display:inline-block; background:rgba(255,255,255,.72); padding:4px 40px 0; margin:0; font-size:72px; color:#3D4F66; border-radius:24px; }}
+  .cover .titel p {{ display:inline-block; background:rgba(255,255,255,.72); padding:0 28px 6px; margin:6px 0 0; font-size:28px; font-style:italic; color:#3D4F66; border-radius:14px; }}
+  .bild {{ width:540px; height:768px; flex:none; }}
+  .bild img {{ width:100%; height:100%; object-fit:cover; display:block; }}
+  .text {{ flex:1; padding:30px 38px; font-size:16px; line-height:1.5; overflow:hidden; }}
+  .text h2 {{ font-size:28px; color:#5B6E8A; margin:0 0 12px; }}
+  .text p {{ margin:0 0 11px; }}
+  .reim {{ font-style:italic; background:#F6F0E4; border-radius:10px; padding:10px 14px; }}
+  .ende {{ text-align:center; font-size:24px; color:#5B6E8A; margin-top:14px; }}
+</style></head>
+<body>
+{"".join(seiten)}
+</body></html>
+'''
+
+
 def main():
+    if os.path.isdir(os.path.join(HERE, "final")):
+        with open(os.path.join(HERE, "..", "04-buch-4-3.html"), "w", encoding="utf-8") as f:
+            f.write(buch_43_html(*md_kapitel(os.path.join(BUCH, "01-geschichte.md"))))
     os.makedirs(os.path.join(HERE), exist_ok=True)
     with open(os.path.join(HERE, "cover.svg"), "w", encoding="utf-8") as f:
         f.write(szene_cover())
