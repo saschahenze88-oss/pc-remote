@@ -1,2 +1,1 @@
-Version 2.9.0: Mehrere Sprachen! Die App gibt es jetzt auf Deutsch, Englisch, Türkisch, Chinesisch und Swahili. Sie nimmt automatisch die Sprache deines Handys. Zum Umstellen: Reiter „PCs“ → „🌐 Sprache / Language“. Weitere Sprachen folgen. Sprachbefehle verstehen vorerst nur Deutsch.
-Außerdem: Automationen (2.8), Controller/Tastatur per Bluetooth (2.7).
+Version 2.10.0: Sechs weitere Sprachen: Spanisch, Französisch, Arabisch, Russisch, Portugiesisch und Hindi. Damit gibt es jetzt elf Sprachen (dazu Deutsch, Englisch, Türkisch, Chinesisch, Swahili). Sprache wechseln: Reiter „PCs“ → „🌐 Sprache / Language“. Sprachbefehle verstehen vorerst nur Deutsch.
