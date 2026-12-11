@@ -66,7 +66,7 @@ Es war still. Der Beamte nahm die Brille ab.
 
 „Es fehlen vier Taler“, sagte er noch einmal, aber es klang jetzt wie eine Entschuldigung.
 
-Mira hatte das Geld in der Hand, bevor sie wusste, dass sie es getan hatte. Sie hatte fünf Taler gehabt, bevor Fenn sie ihr abgenommen hatte, und die vier, die sie jetzt hielt, waren das, was er ihr am Morgen mit einem schiefen Grinsen zurückgegeben hatte, *als Anzahlung auf den Eintritt*. Sie drängte sich durch die Schlange, die ihr schweigend Platz machte, und legte sie neben die Tasse.
+Mira hatte das Geld in der Hand, bevor sie wusste, dass sie es getan hatte. Es waren die vier Taler, die Brenna ihr am Morgen für Brot in die Hand gedrückt hatte, mit dem Satz: „Sieh zu, dass du etwas isst.“ Sie drängte sich durch die Schlange, die ihr schweigend Platz machte, und legte sie neben die Tasse.
 
 Der Beamte sah sie an. Dann sah er auf die Münzen.
 
