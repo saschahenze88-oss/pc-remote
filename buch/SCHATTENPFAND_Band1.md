@@ -1478,7 +1478,126 @@ Sie summte die erste Strophe. Die erste von sieben.
 Und dann hörte sie auf.
 
 
-# Kapitel 9: Das Archiv der Stille
+# Kapitel 9: Der Schalter für kleine Pfänder
+
+Der Weg zum Archiv führte am Kleinen Schalter vorbei, und Fenn hatte ihr nicht gesagt, dass er sie dort entlangführen würde.
+
+Es war kein Gebäude, nur ein Anbau an der Rückseite der Waage, ein niedriger Backsteinschuppen mit einer Reihe vergitterter Fenster. Davor stand eine Schlange. Sie begann an der Tür, zog sich um die Ecke, durch die Gasse und endete irgendwo im Regen, und niemand in ihr sprach. Frauen mit Körben auf dem Arm. Ein Mann in einer Hafenjacke, der einen Hut in den Händen drehte. Ein Junge, kaum älter als Lisbet, der seine Münzen immer wieder zählte, obwohl sie nicht mehr wurden.
+
+„Was ist das?“, fragte Mira.
+
+„Auslösung“, sagte Fenn. „Zweiter Tag der Woche, vormittags. Wer in den letzten Monaten etwas hinterlegt hat und es zurückhaben will, kommt her und legt das Geld auf den Tisch.“
+
+„Und dann bekommt er es zurück?“
+
+„Wenn er genug hat.“ Er blieb stehen, am Rand der Gasse, die Hände in den Taschen. „Die Waage leiht dir sechzig Taler für dein Lachen. Du kannst es jederzeit holen kommen, für hundertachtzig. Dreimal so viel. Das steht auf jedem Schein, und jeder unterschreibt es, weil er in dem Moment sechzig Taler braucht und keine hundertachtzig denkt.“
+
+„Das ist Wucher.“
+
+„Das ist Gesetz.“ Er zuckte mit den Schultern. „Und es ist ehrlicher, als es klingt. Die Waage hat nie gelogen. Das macht es ja so schlimm.“
+
+Sie sahen eine Weile zu.
+
+Die Fenster des Schuppens waren niedrig, man konnte hineinsehen, wenn man sich hinstellte, wo die Schlange sich bog. Drinnen saß ein Beamter in einem grauen Ärmelschoner hinter Gitterstäben, dünn, müde, mit einer Lesebrille auf der Nasenspitze. Vor ihm lag eine Waage, eine kleine, ganz gewöhnliche Küchenwaage, und jeder, der an die Reihe kam, legte sein Geld in die linke Schale. Der Beamte zählte nach. Dann sah er auf einen Zettel, nickte oder schüttelte den Kopf, und etwas geschah in der rechten Schale: ein leises Leuchten, ein Hauch, eine Spur Farbe. Der Mensch am Gitter schloss die Augen. Dann atmete er aus, wie jemand, der aus einem Keller steigt.
+
+Eine Frau lachte plötzlich, mitten in der Schlange. Es war ein kurzes, überraschtes Lachen, mit einem Schluckauf darin, und sie hielt sich sofort die Hand vor den Mund und sah sich um, als hätte sie jemand angerempelt. Dann lachte sie noch einmal, lauter. Die Leute neben ihr lächelten, ohne es zu wollen. Einer sagte leise: „Glückwunsch.“
+
+„Sie hat es geschafft“, sagte Fenn.
+
+„Wie lange hat sie gespart?“
+
+„Ein Jahr, ungefähr. Ich kenne sie vom Sehen, sie wäscht für die Hafenmeisterei. Sie hat ihr Lachen am Tag nach der Beerdigung ihres Mannes versetzt, weil sie die Miete nicht zahlen konnte.“ Er sagte es leichthin, aber er sah nicht hin. „Es klingt dumm, ich weiß. Aber man sieht ja nicht, was man verliert, wenn man es nicht braucht. Und an dem Tag brauchte sie es nicht.“
+
+Mira dachte an ihre Mutter. An das, was Odile erzählt hatte, wenn sie überhaupt etwas erzählte, und was sie im Brief gelesen hatte, und daran, wie wenig sie darüber wusste, was ein Mensch wirklich versetzen konnte, wenn alles knapp war.
+
+Vor dem Gitter stand jetzt eine ältere Frau. Sie hatte ein Kopftuch um und eine Tasche im Arm, die sie wie ein Kind hielt, und sie legte Münzen in die Schale, eine nach der anderen, behutsam, als könnten sie zerbrechen. Der Beamte zählte. Er zählte noch einmal.
+
+„Hundertsechsundsiebzig“, sagte er.
+
+„Ja.“
+
+„Es sind hundertachtzig.“
+
+„Ja.“ Die Frau sah ihn an. „Ich weiß.“
+
+„Dann fehlen Ihnen vier Taler.“
+
+Sie sagte nichts. Dann öffnete sie die Tasche und holte eine Tasse heraus, eine einfache, weiße, mit einem Sprung im Henkel, und stellte sie neben die Münzen.
+
+„Das ist keine Währung“, sagte der Beamte, nicht unfreundlich.
+
+„Sie ist vier Taler wert.“
+
+„Dann bringen Sie sie zum Trödler und kommen morgen wieder.“
+
+„Morgen ist es zu spät.“ Ihre Stimme zitterte nicht. „Der Schein läuft heute ab. Wenn ich es heute nicht auslöse, verfällt es. Dann gehört es der Waage, und die Waage verkauft es.“
+
+Der Beamte rührte sich nicht. Hinter ihr in der Schlange räusperte sich jemand, aber keiner drängelte. Das war das Seltsamste: dass niemand drängelte.
+
+„Frau Hanssen“, sagte der Beamte. „Ich darf nicht.“
+
+„Ich weiß, dass Sie nicht dürfen.“
+
+„Es steht in der Ordnung.“
+
+„Ich weiß, was in der Ordnung steht.“ Sie schob die Tasse ein Stück weiter in die Schale. „Mein Sohn war sieben, als ich ihn zuletzt singen gehört habe. Er ist jetzt dreißig. Ich habe vor dreiundzwanzig Jahren meine Ohren für Musik versetzt, damit er zu essen hatte. Ich habe nie wieder ein Lied gehört. Nicht einmal seines.“
+
+Es war still. Der Beamte nahm die Brille ab.
+
+„Es fehlen vier Taler“, sagte er noch einmal, aber es klang jetzt wie eine Entschuldigung.
+
+Mira hatte das Geld in der Hand, bevor sie wusste, dass sie es getan hatte. Sie hatte fünf Taler gehabt, bevor Fenn sie ihr abgenommen hatte, und die vier, die sie jetzt hielt, waren das, was er ihr am Morgen mit einem schiefen Grinsen zurückgegeben hatte, *als Anzahlung auf den Eintritt*. Sie drängte sich durch die Schlange, die ihr schweigend Platz machte, und legte sie neben die Tasse.
+
+Der Beamte sah sie an. Dann sah er auf die Münzen.
+
+„Das ist ein Geschenk?“, fragte er.
+
+„Ja“, sagte Mira.
+
+„Ein Geschenk wiegt die Waage nicht.“
+
+„Es ist Geld.“
+
+„Es ist Geld, das jemand schenkt.“ Er rieb sich den Nasenrücken. „Es zählt, weil es vier Taler sind. Es zählt nicht, weil es geschenkt ist. Aber ich werde es nicht unterscheiden können, und ich bin müde. Hundertachtzig. Der Nächste.“
+
+Er schob die Münzen mit dem Ärmelschoner in die Schale. Das Leuchten kam, ein kleines, goldenes, das sich in der Luft aufrollte wie Rauch.
+
+Frau Hanssen stand reglos. Dann hob sie den Kopf, als hätte jemand sie bei ihrem Namen gerufen. Irgendwo in der Gasse, weit hinten, klapperte eine Schaufel auf Pflaster, und ein Hund bellte, und irgendwo darüber sang ein Mann zur Arbeit. Es war ein schlechtes, krummes Lied, ohne Melodie. Sie lauschte ihm mit offenem Mund.
+
+„Oh“, sagte sie. Und dann, ganz leise: „Oh, das ist ja …“
+
+Sie sagte nicht, was es war. Sie weinte, und es sah nicht aus wie Weinen, es sah aus wie ein Mensch, der nach langer Zeit satt wird. Sie nahm ihre Tasse, drückte Miras Hand mit beiden Händen, viel zu fest, und ging, ohne ein Wort zu sagen, in den Regen hinaus.
+
+Mira kam zurück zu Fenn. Sie spürte, dass ihr Gesicht heiß war.
+
+„Das war dumm“, sagte er.
+
+„Ich weiß.“
+
+„Du hast jetzt kein Geld mehr, und du hast die Waage nicht einmal geschwächt. Du hast nur einer Frau ein Lied gegeben.“
+
+„Ich weiß.“
+
+„Es hat überhaupt nichts verändert.“
+
+„Doch.“
+
+Er sah sie an. Er sah sie lange an, auf die Art, wie er sie manchmal ansah, wenn er dachte, sie merke es nicht.
+
+„Ja“, sagte er schließlich. „Doch.“
+
+Sie gingen weiter. Sie sagten beide nichts, bis die Gasse enger wurde und die Mauer begann, und Mira hörte, hinter sich, in der Schlange, noch einmal das kurze, überraschte Lachen der Wäscherin, das immer wieder ansetzte, als müsse es jahrelang Versäumtes nachholen.
+
+„Und die, die es nicht schaffen?“, fragte sie, als sie schon fast am Archiv waren.
+
+„Die Waage verkauft ihr Pfand“, sagte Fenn. „An die Häuser. An Aschfeld, wenn es Kraft ist. An Morrow, wenn es Zeit ist. An Vael, wenn es etwas ist, das man sich ansehen will.“ Er hielt kurz inne. „Meinen Namen hat Lucien Vael gekauft. Ich bin keine Ausnahme. Ich bin der Normalfall. Der Normalfall hat nur nie Zeit, es zu erzählen.“
+
+Sie waren am Spalt in der Mauer angekommen. Fenn legte die Hand auf den feuchten Stein.
+
+„Von hier an flüsterst du“, sagte er.
+
+
+# Kapitel 10: Das Archiv der Stille
 
 Das Stadtarchiv von Vellmoor hatte kein Schild, keine Klingel und keine Tür, die man hätte aufmachen können. Es hatte einen Spalt in einer Mauer, durch den man sich seitwärts schieben musste, und dahinter eine Treppe, die so steil nach unten führte, dass Mira unwillkürlich an die Schubladen der Waage dachte.
 
@@ -1632,7 +1751,7 @@ Aber in diesem Augenblick sah sie, ganz klar, eine kleine, runde Gestalt auf ein
 Es war nicht Odile, die ihr das Heft gegeben hatte. Aber Odile war es, die das Licht gehalten hatte.
 
 
-# Kapitel 10: Die Gedenkhalle
+# Kapitel 11: Die Gedenkhalle
 
 Die Schmelzen von Vellmoor lagen am Ende der Stadt, dort, wo die Häuser aufhörten und die Kamine anfingen. Es war kein Ort, an den man ging, wenn man es sich aussuchen konnte. Der Himmel über ihnen war ständig rot, wie eine Wunde, die sich nicht schließt, und die Luft schmeckte nach Metall und verbranntem Haar.
 
@@ -1811,7 +1930,7 @@ Es war der zweite Abend.
 Vierundzwanzig Stunden noch.
 
 
-# Kapitel 11: Bis sieben zählen
+# Kapitel 12: Bis sieben zählen
 
 *Siebzehn Jahre zuvor, in der Nacht zum dreizehnten Herbstmond*
 
@@ -2002,7 +2121,7 @@ Der Junge saß lange neben dem Toten, die Hand in der Hand. Er zählte weiter, i
 Und am Abend dieses Tages, allein, ging er zur Schwarzen Waage und sagte, mit einer Stimme, die zu groß war für seinen Körper: *Nehmt es mir ab.*
 
 
-# Kapitel 12: Das Theater Vael
+# Kapitel 13: Das Theater Vael
 
 Am Abend des zweiten Tages war Fenn nicht mehr witzig.
 
@@ -2194,7 +2313,7 @@ Dann nahm sie seine Hand, ohne nachzudenken, und sagte: „Gehen wir.“
 Draußen schlug die Glocke elfmal. In einer Stunde war Mitternacht, und in dieser Stunde wollte Mira Kessel in den Tresor der Morrow-Bank einbrechen.
 
 
-# Kapitel 13: Ein Brief, den niemand liest
+# Kapitel 14: Ein Brief, den niemand liest
 
 Fenn stand im Regen vor dem Theater und hatte das Gefühl, dass jemand ihm einen Stein in die Hosentasche gelegt hatte.
 
@@ -2285,7 +2404,7 @@ Er hatte es nicht gesagt. Lucien hatte es für ihn getan. Aber das hatte sie nic
 Draußen regnete es noch immer. Die Glocke schlug. Fenn setzte sich die Mütze auf, mit dem Brief darin, und folgte ihr in die Nacht, und hatte, zum ersten Mal in seinem Leben, das Gefühl, etwas verloren zu haben, das er nie besessen hatte.
 
 
-# Kapitel 14: Das Kleingedruckte
+# Kapitel 15: Das Kleingedruckte
 
 Die Morrow-Bank hatte keine Fenster. Das fiel Mira zuerst auf. Ein Gebäude, das alles besaß, was in Vellmoor Wert hatte, und dessen Fassade aus nacktem grauem Stein bestand, ohne Verzierung, ohne Tür, nur mit einem schmalen Messingschild in der Silbergasse:
 
@@ -2453,7 +2572,7 @@ Er hob die Kerze. Die Flamme, die plötzlich daran brannte, war nicht rot und ni
 Im Tresor der Morrow-Bank erstarb jedes Flüstern. Dann stürzten die Papiere ein, alle auf einmal, wie ein Gebirge aus Schnee.
 
 
-# Kapitel 15: Die schwarze Flamme
+# Kapitel 16: Die schwarze Flamme
 
 Papier kann töten. Das wusste Mira, seit sie sich als Kind an einer Seite geschnitten hatte und drei Tage lang nicht sprechen konnte, weil die Wunde so wehtat. Sie hatte aber nie gewusst, wie es ist, wenn ein ganzes Gebirge davon auf einen niederstürzt.
 
@@ -2586,7 +2705,7 @@ Die Küchentür flog auf. In der Öffnung standen sechs Gestalten mit weißen Po
 „Verzeihen Sie die Störung“, sagte Lucien Vael. „Das Stück verlangt nach einem Finale.“
 
 
-# Kapitel 16: Was man für Mitleid bekommt
+# Kapitel 17: Was man für Mitleid bekommt
 
 „Ich habe immer gesagt, das Schönste am Theater ist der zweite Auftritt“, sagte Lucien Vael. „Wenn alle schon glauben, es sei vorbei.“
 
@@ -2735,7 +2854,7 @@ Dann ging die Sonne auf.
 Und alles, was Mira Kessel in den letzten Stunden nicht gefühlt hatte, kam zurück, in einer einzigen Welle.
 
 
-# Kapitel 17: Der Morgen danach
+# Kapitel 18: Der Morgen danach
 
 Es war das Geräusch, das sie zuerst hörte.
 
@@ -2896,7 +3015,7 @@ Er lächelte. Und sie sah das Lächeln, als wäre es ihres: schief, mutig, ein b
 Dann traten sie auf die Straße, und die Dämmerung hing über Vellmoor wie ein Vorhang, kurz bevor das Stück beginnt.
 
 
-# Kapitel 18: Der Vertrag
+# Kapitel 19: Der Vertrag
 
 *Siebzehn Jahre zuvor, eine Woche später*
 
@@ -3127,7 +3246,7 @@ Dann drehte sie sich um, ging zur Schale und setzte sich hinein. Das schwarze Li
 Und sie gab ihren Namen in die Flamme.
 
 
-# Kapitel 19: Die Laternen der Lampengasse
+# Kapitel 20: Die Laternen der Lampengasse
 
 Sie gingen nicht sofort los.
 
@@ -3312,7 +3431,7 @@ Mira öffnete den Mund, um zu widersprechen. Dann sah sie das Gesicht ihrer Tant
 So gingen sie in das Feuer, sechs Menschen auf einem schmalen dunklen Pfad, und hinter ihnen brannten, klein und gelb, die Laternen der Lampengasse.
 
 
-# Kapitel 20: Der Mann, der nichts fühlte
+# Kapitel 21: Der Mann, der nichts fühlte
 
 Der Platz vor der Schwarzen Waage brannte.
 
@@ -3429,7 +3548,7 @@ Hinter ihr, in einem Rahmen aus Dunkelheit, trat der Pfandmeister aus dem Schatt
 „Wie ergreifend“, sagte er. „Und wie schade, dass ich schon alles vorbereitet habe.“
 
 
-# Kapitel 21: Das Verhör der Schubladen
+# Kapitel 22: Das Verhör der Schubladen
 
 „Ich habe zugesehen, wie ihr hereinkamt“, sagte der Pfandmeister. „Fünf Häuser in einem Raum. Die Letzten, die es versuchen. Ich habe euch lange nicht so versammelt gesehen. Das letzte Mal war es eine Beerdigung.“
 
@@ -3668,7 +3787,7 @@ Das Gesicht lächelte.
 Es war das Schönste, was Mira je gesehen hatte.
 
 
-# Kapitel 22: Siebzehn Jahre im Dunkel
+# Kapitel 23: Siebzehn Jahre im Dunkel
 
 *In der Waage*
 
@@ -3855,7 +3974,7 @@ Und in einem Bett, unter einer Decke, atmete ein Mädchen im Schlaf tief und ruh
 *Ich bin hier*, dachte Elena. *Ich habe dich nie verlassen. Ich konnte es dir nur nicht sagen.*
 
 
-# Kapitel 23: Nichts wird geschenkt
+# Kapitel 24: Nichts wird geschenkt
 
 „Mama“, sagte Mira.
 
@@ -4042,7 +4161,7 @@ Ein Licht flammte auf. Es war nicht schwarz, nicht rot, nicht golden. Es war *we
 Und als sie die Hände sinken ließ, lag auf der Schale nur noch eine Mütze.
 
 
-# Kapitel 24: Was man zurückbekommt
+# Kapitel 25: Was man zurückbekommt
 
 Niemand sprach. Es gab nichts, das man hätte sagen können.
 
@@ -4171,7 +4290,7 @@ Der Wind strich über die Dächer. Irgendwo ganz weit weg schlug eine Glocke. Es
 Es war ein Abend wie ein tiefer Atemzug, und sie wusste, dass sie diesen Abend nie vergessen würde.
 
 
-# Kapitel 25: Das Heft
+# Kapitel 26: Das Heft
 
 Es dauerte drei Tage, bis Mira die Kraft hatte, es zu öffnen.
 
@@ -4372,7 +4491,7 @@ Es war nur ein Windzug. Er strich über die Dächer und blies ihr das Haar aus d
 Aber in der Mütze, ganz tief unten, in einer Falte des Stoffs, flüsterte etwas zurück.
 
 
-# Kapitel 26: Die Rechnung
+# Kapitel 27: Die Rechnung
 
 Am Hafen von Vellmoor lag in der dritten Nacht danach kein Schiff. Die Kais waren leer, die Kräne ruhten, und das Wasser des Hafenbeckens war so still, dass es den Himmel spiegelte, den es zum ersten Mal seit dreihundert Jahren gab. Sterne standen darin. Es sah aus, als läge unter der Stadt eine zweite.
 
