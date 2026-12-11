@@ -4,310 +4,473 @@ subtitle: "Band 1: Die Stadt, die alles beleiht"
 lang: de
 ---
 
+
 # Prolog: Es war einmal
 
-Es war einmal eine Stadt, die hatte keinen Himmel, nur einen Deckel aus Wolken, und unter diesem Deckel regnete es seit dreihundert Jahren, weil niemand je die Rechnung dafür bezahlt hatte.
+Es war einmal eine Stadt am Meer, in der es immer regnete.
 
-Die Stadt hieß Vellmoor. Sie hatte siebenundvierzig Brücken, eine Million Schornsteine und ein einziges Gesetz. Man konnte es auf jedes Kissen sticken und über jede Wiege hängen, und die Mütter taten es auch:
+Das hatte keinen besonderen Grund. Der Wind kam von Westen, die Wolken blieben an den Hügeln hängen, und die Menschen hatten sich daran gewöhnt, wie man sich an einen Nachbarn gewöhnt, den man nicht mag. Die Stadt hieß Vellmoor. Sie hatte siebenundvierzig Brücken, einen Hafen, Schmelzöfen, die Tag und Nacht rauchten, und viel zu viele Menschen, die kein Geld hatten.
 
-*Nichts wird geschenkt. Alles wird beliehen.*
+Sie hatte auch ein Haus, in dem man Geld bekam.
 
-Wollte man in Vellmoor zaubern, so zahlte man mit sich selbst. Das war ein fairer Handel, sagten die, die ihn anboten. Es war ein sehr schlechter Handel, sagten die, die ihn schon geführt hatten, aber die sagten es leise, denn manchmal hatte man dabei auch die Stimme verpfändet.
+Es war ein niedriger Bau aus schwarzem Stein, am Rand des großen Platzes, und über der Tür hing eine Waage. Man nannte es die Schwarze Waage. Wer in Vellmoor Geld brauchte und keins hatte, ging dorthin, und die Waage zahlte, bar auf die Hand, in guten Talern. Sie fragte nicht nach Sicherheiten. Sie wollte nur eine Kleinigkeit. Etwas, das man nicht in der Hand halten konnte.
 
-Es war einmal ein Bäcker, der verpfändete seinen Geruchssinn, um schneller reich zu werden, und buk fortan das beste Brot der Stadt, ohne es je zu riechen. Es war einmal eine Witwe, die verpfändete ihre Trauer, weil sie sich die Beerdigung nicht leisten konnte, und lachte auf dem Friedhof so laut, dass die Raben aufflogen. Es war einmal ein Kind, das verpfändete sein Lied, und die Mutter hörte nie wieder, wie es im Schlaf summte.
+Man konnte ihr sein Lachen geben, oder den Geruch von frischem Brot, oder den Namen seiner ersten Liebe. Den Mut, die Angst, den Schmerz. Ein Stück Heimweh. Einen Teil von dem, was man fühlte. Für die meisten war es kein schlechter Handel. Wer sein Lachen verpfändet hatte, lachte eben nicht mehr, und dafür waren die Schulden bezahlt und die Kinder satt. Man vermisste ja nur, was man kannte, und mit der Zeit kannte man es nicht mehr.
 
-So gingen die Geschichten in Vellmoor. Sie waren hübsch erzählt und endeten schlecht, und deshalb erzählte man sie gern.
+Es war einmal ein Bäcker, der seinen Geruchssinn verpfändete, um schnell zu Geld zu kommen, und fortan das beste Brot der Stadt buk, ohne es je zu riechen. Es war einmal eine Witwe, die ihre Trauer verpfändete, weil sie die Beerdigung nicht bezahlen konnte, und auf dem Friedhof so laut lachte, dass die Raben aufflogen. Es war einmal ein Mädchen, das sein Singen verpfändete, für ein Paar Schuhe.
 
-Doch die Stadt hielt zusammen, wie eine Naht, die man zu fest gezogen hat. Denn in ihrer Mitte stand ein Haus aus schwarzem Stein, und in dem Haus stand eine Waage, die alles trug, was die Menschen ihr gaben. Dreihundert Jahre lang hatte sie getragen. Dreihundert Jahre lang hatte niemand gefragt, *wer die Waage trägt*.
+Man konnte alles auch wieder auslösen, wenn man das Geld hatte, und das Dreifache dazu. Aber wer das Geld hatte, brauchte die Waage nicht. So blieb, was einmal drin war, meistens drin.
 
-Es war einmal ein Mädchen, das fragte.
+Und weil es so viel gab, das in den Schubladen der Schwarzen Waage lag, hatte sie noch eine Gabe, über die man nicht gern sprach. Wer ihr eine Kleinigkeit auf Zeit überließ, konnte sich dafür ein wenig von ihrer Kraft leihen. Eine Stunde, bis zum nächsten Glockenschlag. Nicht viel. Gerade genug, um ein Schloss zu öffnen, einen Sprung zu schaffen oder eine Nacht lang nicht zu frieren.
 
-Dieses Mädchen hatte einen Namen, der ihm nicht mehr gehörte, eine Mutter, die es nicht mehr kannte, und drei Nächte, um beides zurückzubekommen. Ihre Geschichte ist nicht hübsch und endet nicht gut. Aber sie ist wahr, soweit das in Vellmoor möglich ist.
+Dreihundert Jahre ging das gut. Die Häuser, die das Geld verwalteten, wurden reich, und die Waage wurde schwer, und niemand fragte, was sie eigentlich trug.
 
-Wenn du weiterliest, zahlst du dafür. Das ist das Gesetz.
+Dies ist die Geschichte von drei Tagen, in denen es jemand fragte.
+
+Wenn du weiterliest, zahlst du dafür, wie alle in Vellmoor. Es ist nur eine Kleinigkeit.
 
 Du wirst nicht merken, was.
 
-\newpage
 
-# 1
+# Kapitel 1: Siebzehn
 
-## Der Preis eines Namens
+Der Pfannkuchen war schwarz.
 
-Der Regen in Vellmoor fiel nie einfach so. Er fiel, als hätte er etwas zu verbergen.
+„Er ist nicht schwarz“, sagte Odile. „Er ist *kräftig gebacken*.“
 
-Mira Kessel stand in der Gasse hinter dem *Gläsernen Hahn*, den Kragen hochgeschlagen, und zählte Schritte. Siebenundvierzig bis zur Tür der Schwarzen Waage. Sie hatte sie schon oft gezählt, jedes Mal in der Hoffnung, es wären weniger.
+„Er qualmt.“
 
-Heute Nacht wurde sie siebzehn. Heute Nacht ging jedes Kind der Stadt diese siebenundvierzig Schritte, und keines kam als dasselbe Kind zurück.
+„Das tun frische Dinge.“
 
-So lautete das Gesetz von Vellmoor, älter als die Brücken und älter als die fünf Häuser. *Nichts wird geschenkt, alles wird beliehen.* Wer Magie wollte, musste zahlen, und gezahlt wurde nicht mit Münzen. Man zahlte mit einem Stück von sich selbst: einem Namen, einem Geruch, einem Lachen. Die alte Frau, die am Kanal Blumen verkaufte, hatte ihre Farben verpfändet und sah die Welt nur noch in Grau. Der Metzger an der Ecke hatte seine Angst verpfändet. Deshalb war er so gut in seinem Beruf, und deshalb ging man ihm besser aus dem Weg.
+Mira saß am Küchentisch über der Schneiderei, in einem Nachthemd, das ihr zu kurz geworden war, und sah ihrer Tante dabei zu, wie sie mit dem Pfannenwender auf eine Teigscheibe einschlug, die sich nicht lösen wollte. Draußen regnete es, wie jeden Morgen. Vom Fenster aus sah man die Lampengasse, die Dächer gegenüber, einen Streifen grauen Himmel und den Rauch der Schmelzen weit hinten.
 
-„Du zählst laut“, sagte eine Stimme über ihr.
+Es war ihr siebzehnter Geburtstag. Odile hatte seit Tagen darüber nicht gesprochen, und das war in dieser Familie das sicherste Zeichen, dass sie etwas vorhatte.
 
-Mira fuhr herum und griff nach dem Messer in ihrem Stiefel. Auf dem Dachsims saß ein Junge mit baumelnden Beinen und einer Schiebermütze tief in der Stirn. Zwischen seinen Fingern glomm eine Zigarette, obwohl der Regen sie hätte löschen müssen. Er sah sie an, und sobald sie den Blick abwandte, wusste sie nicht mehr, wie er aussah. Nase, Augen, Mund, alles zerfloss wie Tinte in Wasser.
+„Setz dich aufrecht“, sagte Odile. „Und iss.“
 
-„Dein Gesicht“, sagte sie. „Du hast es verpfändet.“
+„Er ist schwarz.“
 
-„Mit sechzehn.“ Er grinste, und sie spürte das Grinsen mehr, als sie es sah. „Beste Entscheidung meines Lebens. Niemand kann mich beschreiben. Nicht die Polizei, nicht die Familien und nicht die Mädchen, die ich enttäusche.“ Er sprang hinab und landete lautlos auf dem nassen Pflaster. „Nenn mich Fenn. Das ist nicht mein Name, aber ich habe keinen anderen mehr, der mir gehört.“
+„Dann iss den Rand nicht.“
 
-„Ich habe kein Geld.“
+Mira lachte und schnitt ein Stück ab. Es schmeckte nach Kohle und Zucker. Sie aß es trotzdem, aus Gewohnheit. Seit siebzehn Jahren frühstückte sie hier, in dieser engen Küche zwischen Nähmaschine und Kohleofen, mit einer Frau, die nie einen Pfannkuchen hinbekommen hatte und es jedes Jahr wieder versuchte.
 
-„Ich will auch keins.“ Er schnippte die Asche weg. „Ich verkaufe Hinweise. Heute Nacht habe ich einen billigen. Ganz billig, weil ich dich mag.“
+Odile stellte die Pfanne ab. Sie wischte die Hände an der Schürze ab, länger als nötig, und setzte sich ihr gegenüber.
 
-„Du kennst mich nicht.“
+„Ich habe etwas für dich“, sagte sie.
 
-„Mira Kessel. Wohnt über der Schneiderei in der Lampengasse. Hat seit heute Morgen einen Zettel in der Tasche, den sie nicht versteht.“
+Auf dem Tisch lag plötzlich ein Umschlag. Mira hatte nicht gesehen, woher. Er war alt, gelblich, die Ecken weich vom vielen Anfassen, und auf der Vorderseite stand in einer schrägen, hastigen Schrift ein einziges Wort: *Mira.*
 
-Miras Finger schlossen sich um das Papier. Sie hatte es beim Aufwachen unter ihrem Kopfkissen gefunden, gefaltet, mit ihrem Namen darauf. Es war ihre eigene Handschrift. Sie konnte sich nicht erinnern, es geschrieben zu haben.
+„Das ist von deiner Mutter“, sagte Odile.
 
-*Verpfände nicht deine Mutter.*
+Es war so still in der Küche, dass man den Regen auf dem Blech hörte.
 
-Darunter, schräger und hastiger, als hätte die Hand gezittert:
+„Meine Mutter ist tot“, sagte Mira.
 
-*Wenn du das liest, ist es vielleicht schon zu spät.*
+„Das habe ich dir erzählt.“
 
-Sie hatte keine Mutter. Sie war bei ihrer Tante Odile aufgewachsen, und die Tante hatte nie von einer Mutter gesprochen. Trotzdem lag seit dem Morgen ein Loch in ihr, genau in der Form eines Menschen. Sie spürte seine Ränder, wenn sie atmete.
+„Du hast gesagt, sie ist gestorben, als ich ein Baby war. Wie Papa.“
 
-„Woher weißt du von dem Zettel?“
+„Ich habe gesagt, dass sie weg ist.“ Odile sah auf ihre Hände. „Das stimmt. Für alles andere habe ich dir keine ehrliche Antwort gegeben, weil sie es nicht wollte. Sie hat mich gebeten, dir das hier an deinem siebzehnten Geburtstag zu geben. Nicht früher und nicht später.“
 
-„Ich weiß vieles.“ Fenn lehnte sich an die Mauer. „Zum Beispiel, dass heute die Nacht der offenen Bücher ist. Einmal im Jahr, nur für ein paar Stunden, darf jeder in der Waage nachsehen lassen, was er schon verpfändet hat. Die meisten tun es nicht. Sie wollen nicht wissen, was ihnen fehlt.“
+„Warum erst heute?“
 
-„Ich habe noch nichts verpfändet. Ich werde heute erst siebzehn.“
+„Weil man dann in dieser Stadt volljährig ist. Mit siebzehn darfst du zur Waage.“
 
-Fenn sagte nichts. Der Regen trommelte auf die Blechdächer. Irgendwo schlug eine Glocke dreimal, tief und schief. Er sah sie so lange an, wie man jemanden ansieht, dem man gleich etwas Schlimmes sagen muss.
+Mira starrte den Umschlag an. Sie hatte nie viel über ihre Eltern gewusst. Der Vater: Laternenanzünder, bei einem Unglück gestorben, mehr nicht. Die Mutter: eine Frau mit schwarzen Haaren, so hatte Odile es einmal gesagt, mehr nicht. Es gab kein Foto. Es gab im ganzen Haus nichts, das ihnen gehört hatte, außer einem kleinen roten Kinderschuh in der Nähkiste, den Mira als Kind gefunden und nie wieder hergegeben hatte.
 
-„Geh hinein“, sagte er schließlich. „Aber frag nicht, was du verpfänden darfst. Frag, was du schon verpfändet hast.“
+Sie öffnete den Umschlag. Es steckten ein Blatt und ein Schlüssel darin. Der Schlüssel war aus dunklem Metall, mit einem Griff in Form einer winzigen Waagschale.
 
-Er trat zurück in den Schatten und war fort, noch bevor sie ihn anrufen konnte.
+Das Blatt war nur halb beschrieben.
+
+*Liebe Mira,*
+
+*wenn du das liest, bist du siebzehn, und ich habe es nicht geschafft, dir all das selbst zu erzählen. Das tut mir leid. Ich hatte mir mehr Zeit gewünscht.*
+
+*Ich kann dir nicht alles in einen Brief schreiben. Vieles weiß ich selbst nicht sicher. Aber eins sollst du wissen: Ich habe dich nicht verlassen. Ich bin dort, wo ich gebraucht werde, und ich habe dafür bezahlt, dass du leben kannst. Mehr verrät dir deine Tante, wenn sie Mut hat.*
+
+*Geh nicht zur Waage. Nicht heute, nicht später. Wenn du es doch tust, dann hör genau zu und glaube nicht, dass jemand dort dein Freund ist.*
+
+*Der Schlüssel gehört zu unserem Haus in der Lampengasse, dem mit den grünen Läden. Es steht leer, aber es ist noch deins. Geh hin, wenn du die Wahrheit willst. Aber nicht allein.*
+
+*Ich liebe dich. Das war nie ein Pfand.*
+
+*Mama*
+
+Mira las es zweimal. Dann legte sie das Blatt auf den Tisch, glatt, mit beiden Händen, als könnte es sonst wegfliegen.
+
+„Was heißt das?“, fragte sie. „Dass sie dafür bezahlt hat?“
+
+„Ich weiß es nicht ganz.“
+
+„Du weißt es.“
+
+„Ich weiß, dass sie etwas Großes verpfändet hat, in der Nacht, als sie ging.“ Odile sprach langsam, als balanciere sie etwas. „Ich weiß, dass es mit dir zu tun hat. Ich weiß, dass die Häuser dabei waren. Mehr hat sie mir nicht erzählt, und ich habe es nicht erfahren wollen. Ich war jung und wütend und hatte ein Kind, das ich füttern musste.“
+
+„Das ist nicht fair.“
+
+„Nein.“
+
+„Siebzehn Jahre, Tante.“
+
+„Ich weiß.“ Odile hob den Blick, und Mira sah, dass sie geweint haben musste, in der Nacht, in der Küche, allein, während sie schlief. „Ich habe sie gefragt, ob ich dich nicht doch einweihen darf. Sie hat gesagt: *Noch nicht. Wenn sie es weiß, wird sie nicht aufhören zu fragen.* Und dann hat sie gelacht und gesagt: *Aber sie wird sowieso nicht aufhören. Lass ihr ein bisschen Kindheit.*“
+
+Mira schluckte. Sie wollte wütend sein. Sie wollte schreien, den Tisch umwerfen, den verbrannten Pfannkuchen an die Wand schleudern. Aber da war ein Wort in dem Brief, an dem sie hängen blieb wie ein Rock an einem Nagel. *Mama.* Sie hatte es nie schreiben müssen. Es stand einfach da, in Tinte, in der Schrift einer Frau, die sie nie gesehen hatte.
+
+„Erzähl es mir heute Abend“, sagte Odile. „Alles, was ich weiß. Ich schwöre es. Ich mache dir richtiges Essen, und wir sitzen, so lange du willst. Aber geh jetzt nicht los und tu nichts Unüberlegtes.“
+
+„Ich tue nichts Unüberlegtes.“
+
+„Du tust *immer* etwas Unüberlegtes.“
+
+„Das ist nicht wahr.“
+
+„Du hast dich mit zwölf aus einem Fenster abgeseilt, um herauszufinden, ob die Laternenanzünder nachts schlafen.“
+
+„Das war Forschung.“
+
+Odile lachte. Es klang erschöpft und erleichtert. Dann stand sie auf, zog Mira an sich, mitten in der Küche, und hielt sie fest, mit dem Kinn auf ihrem Kopf, wie sie es seit Jahren nicht mehr getan hatte. Sie roch nach Seife und Kohle und Teig.
+
+„Alles Gute zum Geburtstag“, sagte sie in ihr Haar.
 
 ---
 
-Siebenundvierzig Schritte.
+Odile schickte sie trotzdem hinaus. Das war ihre Art: Wenn etwas zu groß wurde, gab sie einem eine Aufgabe.
 
-Die Schwarze Waage stand nicht auf dem Platz, sie lag auf ihm, wie ein Tier, das sich dort zusammengerollt hat. Ein niedriges Gebäude aus Basalt, die Fenster mit Eisenläden verschlossen, über der Tür eine Waagschale aus schwarzem Metall, die sich drehte, obwohl kein Wind ging. Davor drängten sich Siebzehnjährige in ihren besten Kleidern, bleich und kichernd, und taten, als hätten sie keine Angst.
+„Frau Voss wartet auf ihren Mantel“, sagte sie. „Der blaue, mit den Knöpfen. Du bringst ihn zum Markt, sie steht beim Fischstand, und du kommst nicht auf dumme Gedanken. Danach geh spazieren. Atme. Und dann komm heim.“
 
-Mira reihte sich ein. Niemand sprach mit ihr. In Vellmoor redete man vor der Tür nicht, aus Aberglauben. *Wer redet, bevor er zahlt, zahlt mehr.*
+„Und wenn ich auf dumme Gedanken komme?“
 
-Die Tür öffnete sich ohne Hand und ohne Geräusch. Drinnen war es warm und roch nach Kerzenwachs, Kupfer und etwas Süßlichem, das Mira nicht benennen konnte. Es war ein langer Raum, die Wände bedeckt mit Schubladen, Tausenden, bis hinauf in die Dunkelheit der Decke. Jede trug ein Schild mit einem Namen. In jeder lag etwas, das jemand nie wiederbekommen hatte.
+„Dann denk daran, dass es heute Abend Kuchen gibt.“
 
-Am Ende des Raumes stand die Waage selbst. Zwei Schalen, groß wie Wagenräder, hingen an einer Kette, die aus der Finsternis kam. Dahinter, auf einem hohen Stuhl, saß der Pfandmeister.
+Mira lief durch die Lampengasse, den Mantel in Papier gewickelt unter dem Arm, den Umschlag in der Tasche, in der anderen Hand den Schlüssel. Der Regen war schwach, nur ein Nieseln, und die Laternen brannten noch, obwohl es hell wurde. Odile hatte sie schon angezündet. Das tat sie immer, jeden Abend und jeden Morgen löschte sie sie wieder, und Mira hatte nie gefragt, warum eine Schneiderin das machte.
 
-Er war uralt und sehr klein und trug einen Anzug, der aussah, als wäre er aus Zeitungspapier genäht. Seine Augen waren zwei Münzen. Als Mira vortrat, schlug er das Buch vor sich auf und fuhr mit dem Finger über die Seite.
+Sie überquerte die Brücke am Kanal und bog in den Markt ein.
 
-„Kessel, Mira“, sagte er. Seine Stimme klang wie Papier, das man leise zerreißt. „Siebzehn Jahre alt, seit wenigen Stunden. Pünktlich. Das mag ich.“
+Der Markt von Vellmoor war an Regentagen ein Ort aus Planen und Lärm. Händler riefen, Frauen feilschten, Kinder rannten zwischen den Ständen. Über den Fischkisten kreisten Möwen, und an der Ecke, bei den Blumen, stand wie jeden Tag die alte Frau mit dem grauen Schal.
 
-„Ich bin nicht gekommen, um zu verpfänden“, sagte Mira. Ihr Mund war trocken. Hinter ihr tuschelten die anderen. „Ich will mein Buch sehen. Die Nacht der offenen Bücher.“
+Mira kannte sie vom Sehen. Alle kannten sie. Sie verkaufte Blumen, aber keine, die man sich in eine Vase stellte. Sie hatte vor vielen Jahren ihre Farben verpfändet, alle, und sah die Welt grau in grau. Trotzdem band sie die schönsten Sträuße der Stadt. Sie sagte, das sei Gedächtnis.
 
-Ein Raunen lief durch die Schlange. Der Pfandmeister legte den Kopf schief wie ein Vogel, der ein Korn gefunden hat.
+Mira blieb stehen, um den Mantel kurz umzuschichten. Und sah, wie die Frau eine Rose in die Hand nahm und erstarrte.
 
-„Das verlangt niemand“, sagte er sanft. „Seit dreißig Jahren hat niemand danach gefragt.“
+Es war keine besondere Rose. Eine einfache, kleine, die sie gerade aus dem Eimer gezogen hatte. Aber sie hielt sie vor ihr Gesicht und sah sie an, und ihr Mund ging auf.
 
-„Dann frage ich.“
+„Rot“, sagte sie.
 
-„Es kostet etwas.“
+Niemand achtete darauf. Es war laut.
 
-„Hier kostet alles etwas.“
+„Das ist *rot*“, sagte die Blumenfrau noch einmal, lauter. „Die ist rot! Seht ihr das? Sie ist …“ Ihre Stimme brach. Sie ließ die Rose fallen, griff nach dem nächsten Strauß, einem gelben, und schrie auf, als hätte sie sich verbrannt. „Gelb! Das ist Gelb! Mein Gott, das ist *Gelb*!“
 
-Er lächelte. Es war das erste Mal, dass sie seine Zähne sah, und sie wünschte, es wäre nicht so.
+Jetzt sahen die Leute hin. Ein Mann lachte, weil er dachte, es sei ein Scherz. Eine Frau sagte: „Gertrud, was hast du?“ Die Blumenfrau stand mitten zwischen ihren Eimern, mit weit aufgerissenen Augen, und drehte sich im Kreis, als sähe sie die Stadt zum ersten Mal. Die Planen. Die Fische. Den Himmel, der nicht mehr grau war, sondern ein dünnes, weiches Blaugrün.
 
-„Dann leg die Hand auf die Waage.“
+Sie fing an zu weinen. Und sie lachte dabei.
 
-Mira trat an die linke Schale. Das Metall war eiskalt. Sie legte die Finger darauf. Die Schale senkte sich, als läge ein schweres Gewicht darin, dabei war da nur ihre Hand. Die Kette knirschte. Und von irgendwoher, aus den Schubladen oder aus dem Boden, kam ein Flüstern, tausend Stimmen, die sich überlagerten, und aus ihnen löste sich eine einzige:
+„Was ist mit ihr?“, fragte jemand.
 
-*Mira.*
+„Sie sieht Farben“, flüsterte ein Kind.
 
-Sie riss die Hand weg. Das Flüstern brach ab.
+Dann hörte Mira vom Fischstand her ein dumpfes, metallisches Klirren. Der Metzger, ein breiter Mann mit blutiger Schürze, der in Vellmoor als der furchtloseste Mensch galt, hatte sein Beil fallen lassen. Er stand da, die Hände vor dem Gesicht, die Knie zitternd. Er sagte etwas, was niemand verstand. Dann schrie er, kurz und hoch, wie ein Kind, das einen Schatten sieht, drehte sich um und rannte, zwischen den Ständen hindurch, über eine Kiste, eine Gans, einen umgestürzten Korb, und verschwand um die Ecke.
 
-„Was war das?“
+Es dauerte nicht lange, bis die Ersten verstanden. Eine Frau begann, an ihrem Hals zu tasten. „Ich rieche etwas“, sagte sie. „Ich rieche … Zimt?“ Ein Junge lachte, zum ersten Mal seit Jahren, laut und heiser, und hielt sich erschrocken die Hand vor den Mund. Ein alter Mann stand mit offenem Mund da und sagte immer wieder einen Namen, einen Frauennamen, und weinte.
 
-„Die Waage“, sagte der Pfandmeister. „Sie kennt dich.“ Er blätterte, Seite um Seite, dann hielt er inne. Sein Finger blieb stehen, und etwas veränderte sich in seinem Gesicht. Die Freundlichkeit fiel ab wie ein Mantel, darunter war nur noch Wachsamkeit.
+„Es kommt zurück“, sagte jemand. „Alles kommt zurück.“
 
-„Interessant“, flüsterte er.
+„Das ist unmöglich.“
 
-„Was steht da?“
+„Es ist die Waage! Etwas stimmt nicht mit der Waage!“
 
-„Es steht da“, sagte er langsam, „dass du heute Morgen um vierzehn Minuten nach sieben schon einmal hier gewesen bist.“
+Und dann, wie eine Welle, die von hinten kommt, begann die ganze Menge sich zu bewegen. Marktfrauen ließen ihre Stände liegen. Männer rannten los. Kinder wurden auf Arme gerissen. Jemand rief: „Zur Waage! Wir müssen zur Waage!“ Und alle strömten in dieselbe Richtung, den Weg hinunter zum Platz, in einer Masse aus Mänteln und Regenschirmen.
 
-Die Luft wich aus Miras Lunge.
+Mira stand mit dem blauen Mantel unter dem Arm und sah ihnen nach.
 
-„Das ist nicht möglich. Heute Morgen war ich zu Hause. Ich bin aufgewacht, ich habe den Zettel gefunden, ich …“
+Sie fasste in die Tasche. Der Umschlag war noch da. Der Schlüssel in ihrer Faust war warm.
 
-„Du standest allein vor dieser Waage, bevor das Haus öffnete.“ Er drehte das Buch zu ihr. Die Schrift im Buch war schwungvoll und alt, aber die Unterschrift am Rand war es nicht. Sie war Miras eigene, mit demselben schiefen K, das sie seit der Schule schrieb.
+*Geh nicht zur Waage.*
 
-*Pfand: Erinnerung, vollständig.*
-*Gegenstand: Kessel, Elena, Mutter der Verpfänderin.*
-*Gegenwert: Eine Auskunft.*
-*Freiwillig und bei klarem Verstand.*
+Sie dachte an Odile, an den Kuchen, an den Pfannkuchen, und sie dachte: *Ich habe es versprochen, nichts Unüberlegtes zu tun.*
 
-Mira starrte auf die Zeilen, bis sie verschwammen.
+Dann ließ sie den Mantel auf einen Fischstand fallen, wo Frau Voss ihn später finden würde, und lief mit der Menge los.
 
-*Elena.*
 
-Der Name sagte ihr nichts. Er klang wie ein Wort in einer Sprache, die sie nie gelernt hatte. Und doch zuckte etwas in dem Loch in ihrer Brust, wie ein Fisch, der nach Luft schnappt.
+# Kapitel 2: Die Schwarze Waage
 
-„Welche Auskunft?“, flüsterte sie. „Was habe ich dafür bekommen?“
+Auf dem Platz vor der Waage standen mehr Menschen, als Mira je an einem Ort gesehen hatte.
 
-Der Pfandmeister schlug das Buch zu. Der Knall hallte durch den Raum, und die Schubladen an den Wänden klapperten leise, alle zugleich.
+Sie drängten sich bis an die Treppe, Männer in Arbeitskleidung, Frauen mit Kindern auf dem Arm, alte Leute in Decken, und alle redeten durcheinander. Manche lachten, manche weinten. Eine Frau stand einfach nur da und roch an einem Stück Seife, wieder und wieder, mit geschlossenen Augen. Ein Mann tastete an seinen Ohren herum und sagte: „Ich höre die Glocken. Ich höre die Glocken, verdammt, ich höre sie.“
 
-„Das steht nicht im Buch. Das steht in dir. Und ich darf es dir nicht sagen, solange du es nicht selbst weißt.“
+Vor der Tür der Schwarzen Waage hatte man eine Kette gespannt. Daneben standen ein Dutzend Männer in rußgrauen Mänteln, die Arme verschränkt, ein Zeichen am Ärmel: eine kleine rote Flamme. Das Haus Aschfeld. Es hieß, die Aschfelds sorgten für Ordnung in Vellmoor, wo immer es nötig war und manchmal auch, wo es nicht nötig war.
 
-„Dann gib mir die Erinnerung zurück! Ich kaufe sie zurück!“
+„Zurück! Alle zurück!“
 
-„Zurückkaufen.“ Er sprach das Wort aus, als wäre es etwas Schmutziges. „Das geht nicht so einfach, Kind. Ein Pfand kann man auslösen, solange es in der Schublade liegt. Dein Pfand liegt nicht mehr dort.“ Er beugte sich vor. „Es wurde gekauft.“
+„Ich will mit dem Pfandmeister sprechen!“
 
-Es wurde still. Die Kerzen flackerten.
+„Er kommt, wenn er kommt!“
 
-„Gekauft?“
+Mira schob sich zwischen zwei breite Rücken. Jemand trat ihr auf den Fuß. Jemand drückte ihr einen Ellbogen in die Rippen. Und jemand zog, ganz leise, an der Tasche ihres Mantels.
 
-„Jemand hat deine Mutter gekauft“, sagte der Pfandmeister. „Heute Morgen um einunddreißig Minuten nach sieben. Siebzehn Minuten, nachdem du gegangen bist.“
+Sie packte zu. Sie hielt ein dünnes Handgelenk fest.
 
-In der Schlange hinter ihr erstarb das Flüstern. Selbst der Regen schien den Atem anzuhalten.
+„Autsch“, sagte der Junge, dem es gehörte.
 
-„Wer?“, fragte Mira. Ihre Stimme zitterte. „Wer hat sie gekauft?“
+Er war vielleicht achtzehn, schmal, mit einer Schiebermütze, die ihm tief in die Stirn hing, und einem Gesicht, das so freundlich dreinsah, dass man ihm sofort misstrauen wollte. Er hatte in der anderen Hand ihren Geldbeutel. Es waren fünf Taler darin, Odiles Geburtstagsgeschenk, eingerollt in ein Taschentuch.
 
-Die Münzaugen des Pfandmeisters glänzten, und zum ersten Mal hatte Mira das Gefühl, dass er sich fürchtete. Nicht vor ihr. Vor etwas hinter ihr.
+„Ich übe nur“, sagte er.
 
-„Das darf ich nicht sagen“, flüsterte er. „Aber ich kann dir zeigen, wer gerade zur Tür hereinkommt.“
+„Gib das her.“
 
-Er hob die Hand und deutete an ihr vorbei.
+„Natürlich. Selbstverständlich.“ Er reichte ihr den Beutel zurück, ohne zu zögern, und lächelte. „Du hast gute Reflexe. Das merke ich mir. Ich heiße Fenn.“
 
-Mira drehte sich um.
+„Das ist kein Name.“
 
-Die Tür der Schwarzen Waage stand weit offen. Der Regen war verschwunden, als hätte jemand ihn abgestellt. Auf dem Platz draußen standen fünf Gestalten in langen, dunklen Mänteln, schweigend, in einer Reihe. Vier von ihnen kannte sie von Plakaten und aus Geschichten: die Aschfelds, die Morrows, die Vaels, die Quints. Die fünfte Gestalt trug eine Kapuze, und unter dem Stoff war kein Gesicht zu sehen.
+„Das ist mein Name, solange ich keinen anderen habe.“ Er zwinkerte. „Und du? Ein Mädchen, das ohne Regenschirm zur Waage rennt, ist entweder sehr mutig oder sehr dumm.“
 
-Aus den Falten der Kapuze drang ein Flüstern, das Mira sofort erkannte. Es war dieselbe Stimme, die vorhin ihren Namen gesagt hatte.
+„Ich will nur …“, begann Mira und wusste nicht, wie der Satz enden sollte.
 
-*Mira.*
+In diesem Moment öffnete sich die Tür der Waage.
 
-Diesmal klang sie nicht wie die Waage. Sie klang wie jemand, der sehr lange auf sie gewartet hatte.
+---
 
-\newpage
+Der Pfandmeister trat heraus. Er war kleiner, als sie ihn sich vorgestellt hatte, ein alter Mann in einem Anzug, der aus Zeitungsseiten genäht zu sein schien. Die Schlagzeilen waren verblasst, die Ränder zerfasert, und er trug keine Schuhe, nur Strümpfe, auf denen man die Nässe sah. Seine Augen waren hell und glatt wie alte Münzen, und sehr müde.
 
-# 2
+Er hob die Hände. Es wurde nicht ruhig, aber leiser.
 
-## Die fünf Häuser
+„Bürger von Vellmoor“, sagte er. Seine Stimme war dünn und trocken, wie Papier, das man durch die Finger zieht. „Es hat in den letzten Stunden Unregelmäßigkeiten gegeben. Das ist bekannt. Es handelt sich um einen Fehler in der Buchführung. Die Waage ist in Ordnung. Ich bitte Sie, nach Hause zu gehen.“
 
-Die Gestalten betraten die Waage nicht gemeinsam. Sie kamen einzeln herein, im Abstand von je einem Atemzug, und jede brachte ihre eigene Kälte mit.
+„Ich rieche!“, rief jemand.
 
-Die Siebzehnjährigen drückten sich an die Wände. Niemand kicherte mehr. Mira stand mitten im Raum neben der Waage, und es gab keinen Ort, an dem sie hätte verschwinden können.
+„Das ist eine vorübergehende Störung.“
 
-Als Erster trat ein hochgewachsener Mann ein, vielleicht vierundzwanzig, mit rußschwarzem Mantel und Händen, die aussahen, als hätten sie schon oft Dinge zerbrochen. Unter seinem Hut glühte ein dünner roter Strich, wie die Glut in einem Kamin. *Cassian Aschfeld.* Sein Haus besaß die Kohlegruben und die Schmelzen. Wer in Vellmoor etwas wärmen wollte oder etwas verbrennen, ging zu den Aschfelds. Man erzählte, er habe seinen Schmerz verpfändet. Seitdem könne er ihn nur noch anderen zufügen.
+„Meine Frau hat ihr Lachen zurück!“
 
-Hinter ihm kam eine Frau in einem grauen Kostüm, so gerade geschnitten, dass es aussah wie ein Messer in Stoffform. Ottoline Morrow trug eine Aktenmappe unter dem Arm und kein einziges Schmuckstück. Dem Haus Morrow gehörte die Bank der Stadt und jeder Vertrag, der je darin geschlossen worden war. Ihr Blick glitt über Mira, als schätze er ihren Wert, und blieb einen Augenblick zu lange auf ihrer Manteltasche liegen. Dort steckte der Zettel.
+„Das wird sich legen.“
 
-Dann kam ein schlanker Mann im Samtmantel, der lächelte, noch bevor er im Raum war. Lucien Vael verbeugte sich vor dem Pfandmeister, dann vor Mira, dann vor den Schubladen. Das Haus Vael besaß die Theater, die Maskenläden und jedes Geheimnis, das man jemals auf einer Bühne verraten hatte. Er sah aus, als amüsiere er sich über etwas, das nur er kannte.
+„Ich habe meine Tochter verpfändet! Sie hat gesprochen, heute Morgen, zum ersten Mal seit sieben Jahren!“ Ein Mann drängte sich nach vorn, heiser und verzweifelt. „Sie hat *Papa* gesagt! Und jetzt weiß ich nicht, ob ich mich freuen soll!“
 
-Zuletzt trat eine junge Frau mit nassen Haaren ein. Sie trug Männerstiefel und einen Schal, der nach Kanalwasser roch. Brenna Quint. Sie nickte Mira kurz zu, ganz knapp, wie jemand, der einem Fremden im Gedränge zuzwinkert. Mira wusste nicht, was sie davon halten sollte.
+Der Pfandmeister senkte den Blick. Er sah aus, als wolle er etwas antworten, und fand nichts.
 
-Die fünfte Gestalt kam als Letzte. Sie ging nicht, sie glitt. Die Kapuze warf einen Schatten, der dunkler war, als er sein durfte. Als sie das Ende des Raumes erreichte, blieb sie neben der Waage stehen, und die Kette über ihr summte leise.
+„Bitte gehen Sie nach Hause“, sagte er noch einmal, leiser.
 
-„Die Hüterin“, flüsterte jemand in der Schlange. „Die Stille Hüterin. Ich dachte, die gibt es nur im Märchen.“
+Dann drehte er sich um und ging zurück in die Waage. Die Tür blieb offen, und die Aschfeld-Männer schlossen die Kette enger.
 
-Der Pfandmeister war aufgestanden. Er wirkte kleiner als zuvor.
+Mira blieb stehen. Sie dachte an den Brief. *Geh nicht zur Waage.* Sie dachte an die Frau mit den Farben, an den Metzger, der gerannt war, als hätte er den Tod gesehen. Sie dachte: *Wenn etwas mit der Waage nicht stimmt, dann hat meine Mutter es gewusst.*
 
-„Hohe Häuser“, sagte er mit brüchiger Stimme. „Es ist die Nacht der offenen Bücher. Sie haben keine Einladung bekommen.“
+„Du willst da rein“, sagte Fenn neben ihr.
 
-„Wir haben keine gebraucht“, sagte Cassian Aschfeld. Seine Stimme klang, als schabe jemand über Stein. „Das Gesetz sagt: Wird ein Buch geöffnet, dürfen die Häuser Zeugen sein. Und dieses Buch“, er zeigte auf Mira, „wurde geöffnet. Von einem Mädchen, das heute Morgen schon einmal hier war.“
+„Nein.“
 
-Mira spürte, wie alle Köpfe sich ihr zuwandten.
+„Doch. Du hast diesen Blick.“
 
-„Ich weiß nicht, wovon Sie reden“, sagte sie.
+„Welchen Blick?“
 
-„Natürlich nicht.“ Ottoline Morrow trat vor und klappte ihre Aktenmappe auf. Ihre Stimme war kühl und genau wie eine Rechnung. „Fräulein Kessel, wir haben ein Problem, und Sie sind der Teil davon, den wir sehen können. Um sieben Uhr einunddreißig heute Morgen ist aus dieser Waage etwas verschwunden. Etwas, das in keinem Buch steht, in keiner Schublade liegt und das niemand außer dem Pfandmeister und der Hüterin je sehen durfte.“
+„Den, den man hat, wenn man etwas nicht tun soll und es trotzdem tut.“ Er sah zu den Aschfeld-Männern hinüber. „Es gibt eine Seitentür. Für fünf Taler zeige ich sie dir.“
 
-„Das Erstpfand“, sagte der Pfandmeister leise.
+„Das ist mein ganzes Geld.“
 
-Es war das erste Mal, dass Mira die Siebzehnjährigen hinter sich nach Luft schnappen hörte.
+„Dann sind es sehr gute Taler.“
 
-„Das Erstpfand ist das, was die Waage zusammenhält“, fuhr Ottoline fort. „Jedes Pfand in diesen Schubladen ist an dieses eine gebunden. Fehlt es, kippt die Waage. Nicht sofort. Es gibt eine Frist, die *Schlussbilanz*. Wenn bis Mitternacht der dritten Nacht von heute an das Erstpfand nicht zurückgelegt ist, kippt die Waage, und alles, was in dieser Stadt je beliehen wurde, wird gleichzeitig fällig.“
+Sie sah ihn an. Er grinste, schief, mit etwas Vertrautem und etwas Fremdem darin, als hätte er dieses Lächeln von jemandem geliehen. Sie hatte Odiles Stimme im Kopf: *Du tust immer etwas Unüberlegtes.*
 
-Lucien Vael seufzte theatralisch. „Auf Deutsch, meine Liebe: Alle verlieren alles. Die Blumenfrau ihre Farben. Der Metzger seine Angst. Und sie bekommen sie nicht zurück, sondern *etwas anderes* dafür. Niemand weiß, was. Die Chroniken sind an dieser Stelle sehr … diskret.“
+Sie gab ihm die Taler.
 
-„Das ist unser Problem“, sagte Brenna Quint trocken. „Und dein Problem, Mädchen, ist, dass zwischen vierzehn und einunddreißig nach sieben nur zwei Menschen im Haus waren. Der Pfandmeister. Und du.“
+---
 
-Mira schüttelte den Kopf. „Ich habe nichts genommen. Ich kann mich nicht einmal erinnern, hier gewesen zu sein!“
+Die Seitentür lag hinter einem Stapel Fässer in einer schmalen Gasse und war nicht mehr als eine Eisenklappe, durch die man auf allen vieren kriechen musste. Dahinter war ein dunkler Gang, der nach Kerzenwachs und kaltem Stein roch, und dann eine hohe, lange Halle.
 
-„Weil du es verpfändet hast“, sagte der Pfandmeister bitter. „Die Erinnerung an deine Mutter. Und mit ihr alles, was du an diesem Morgen wusstest.“
+Es war der größte Raum, den Mira je betreten hatte.
 
-„Und die Auskunft?“, fragte Cassian. Seine Augen glühten rot unter der Hutkrempe. „Die Auskunft, die du dafür erhalten hast? Wo ist das Erstpfand, Mädchen?“
+Die Wände bestanden fast nur aus Schubladen. Tausende, Zehntausende, von der Erde bis zur Decke, aus dunklem Holz, jede mit einem Messingschild. Man sah keine Leitern, keine Gänge. Sie schienen einfach so über einander zu wachsen, wie Schuppen. In der Mitte des Raumes hing von der Decke eine Kette, so dick wie ein Arm, und an der Kette zwei Schalen aus schwarzem Metall, groß wie Wagenräder. Sie bewegten sich nicht. Aber in der Luft lag ein feines Summen, als hielte jemand einen Atem an.
 
-„Ich weiß es nicht!“
+„Das ist sie“, flüsterte Fenn. „Die Waage.“
 
-„Dann holen wir es aus dir heraus.“
+„Sie ist größer, als ich dachte.“
 
-Er machte einen Schritt, und die Luft wurde heiß. Die Kerzen bogen sich ihm entgegen, als wollten sie in ihn hineinkriechen. Brenna Quint zog eine Hand aus der Tasche, eine kleine Klinge blitzte. Ottoline Morrow hob die Mappe wie einen Schild. Lucien Vael lehnte sich zurück und sah gespannt zu, als beginne endlich der interessante Teil des Stücks.
+„Alles hier ist größer, als man denkt. Das ist Absicht.“
+
+An den Schalen standen ein paar Leute, Besucher und Bittsteller, und sprachen aufgeregt miteinander. Auf einer Bank saß der Pfandmeister, vornübergebeugt, die Hände vor dem Gesicht. Neben ihm stand ein schmaler Tisch, und darauf lag ein dickes Buch, aufgeschlagen.
+
+Mira trat vor.
+
+„Entschuldigung“, sagte sie.
+
+Der Pfandmeister hob den Kopf. Er sah sie an, und etwas in seinem Gesicht änderte sich so schnell, dass sie nicht erkannte, was.
+
+„Wir haben heute geschlossen“, sagte er.
+
+„Ich möchte mein Buch sehen.“
+
+„Wie bitte?“
+
+„Mein Buch. Jeder Mensch darf nachsehen, was für ihn eingetragen ist. Das steht an der Tür.“ Sie atmete ein. „Ich bin heute siebzehn geworden.“
+
+„Gratuliere“, sagte der Pfandmeister müde. „Ich habe heute keine Zeit für …“
+
+„Kessel, Mira.“
+
+Das Wort blieb in der Luft hängen. Der Pfandmeister saß ganz still, wie in einem Bild, das jemand vergessen hatte zu bewegen.
+
+„Wie war der Name?“, fragte er leise.
+
+„Mira Kessel. Meine Mutter heißt Elena.“
+
+„Heißt“, wiederholte er.
+
+Er stand auf. Er ging zu dem Tisch, blätterte in dem schweren Buch, ohne hinzusehen, Seite um Seite, als wüsste er genau, wo er hin musste. Dann blieb er stehen und legte die Handfläche flach auf das Papier.
+
+„Das ist ein sehr altes Buch“, sagte er. „Es fasst fünfhundert Seiten. Für jeden Namen eine Zeile. Aber dein Name hat eine ganze Seite.“
+
+Er drehte das Buch zu ihr.
+
+*KESSEL, MIRA.*
+*Pfand: Die Krankheit (Waagenfieber, angeboren).*
+*Verpfändet von: Kessel, Elena, Mutter.*
+*Gegenwert: ohne. Als Gabe an die Waage übergeben.*
+*Fällig: mit der Schlussbilanz.*
+
+Mira las es. Sie las es noch einmal. Die Buchstaben standen da, in schwarzer Tinte, ordentlich, wie jede andere Zeile in jedem anderen Buch.
+
+„Ich war krank?“, fragte sie.
+
+„Du warst todkrank“, sagte der Pfandmeister. „Du solltest in deinem ersten Jahr sterben. Deine Mutter hat die Krankheit hierher gebracht. Sie liegt seit siebzehn Jahren in einer Schublade. Du lebst, weil sie hier liegt.“
+
+„Und wenn sie nicht mehr hier liegt?“
+
+„Dann kehrt sie dorthin zurück, wo sie hingehört.“
+
+Sie hörte ihr eigenes Herz.
+
+„*Fällig mit der Schlussbilanz*“, las sie laut. „Wann ist die?“
+
+„Das weiß ich nicht.“
+
+„Sie wissen es nicht.“
+
+„Man weiß nie, wann eine Waage kippt“, sagte der Pfandmeister, und seine Stimme war sanft und schwach, als spräche er gegen etwas an. „Man weiß nur, dass es irgendwann geschieht.“
+
+---
+
+Hinter ihnen schlug eine Tür.
+
+Es war das große Tor am Ende der Halle, und es war aufgeflogen. Durch die Öffnung traten fünf Gestalten, eine nach der anderen, mit dem Regen im Rücken. Fenn, der hinter Mira stand, sog scharf die Luft ein.
+
+„Die Häuser“, flüsterte er. „Wir sollten gehen.“
+
+Der Erste war ein großer, rothaariger Mann von etwa vierundzwanzig, in einem rußschwarzen Mantel, mit Händen, die aussahen, als hätten sie schon vieles zerbrochen. Cassian Aschfeld, Erbe der Schmelzen. Hinter ihm eine Frau von Mitte dreißig in einem grauen Kostüm, mit einer Aktenmappe unter dem Arm: Ottoline Morrow, die Bank. Dann ein schlanker Mann im Samtmantel, der lächelte, noch bevor er im Raum war: Lucien Vael, dem die Theater gehörten und angeblich jedes Gerücht der Stadt. Zuletzt eine junge Frau mit nassen Haaren und Männerstiefeln, die einen Kanalgeruch hinter sich herzog und Mira kurz zunickte, als kenne sie sie: Brenna Quint, Schmugglerin und Herrin der Wasserwege.
+
+Die fünfte Gestalt trug eine Kapuze. Sie trat als Letzte ein, ohne ein Geräusch, und blieb neben dem Eingang stehen. Mira hatte von ihr gehört, wie man von Gespenstern hört: die *Stille Hüterin*, die seit jeher in der Waage lebte und nie jemand sprechen sah.
+
+„Pfandmeister“, sagte Ottoline Morrow. Ihre Stimme war eisig und klar. „Wir haben Sie rufen lassen. Sie sind nicht erschienen.“
+
+„Ich war beschäftigt.“
+
+„Die ganze Stadt ist auf dem Platz.“
+
+„Ich weiß.“
+
+„Dann wissen Sie auch, dass in den letzten drei Stunden Hunderte Pfänder zurückgeflossen sind. Ohne Einlösung. Ohne Vertrag. Dass Menschen ihre Gerüche, ihre Namen, ihre Angst zurückbekommen, ohne einen Taler gezahlt zu haben. Das ist kein Fehler in der Buchführung.“
+
+„Nein“, sagte der Pfandmeister.
+
+„Was ist es dann?“
+
+Er schwieg. Er schaute zur Waage hinauf, zu den leeren, ruhig hängenden Schalen, und dann zu der Halterung, die über der linken hing. Mira sah sie erst jetzt. Es war ein dünner Haken aus Eisen, und er war leer.
+
+„Das Erstpfand ist fort“, sagte er.
+
+Es wurde so still, dass man den Regen hörte.
+
+„Das Erstpfand ist *fort*?“, wiederholte Cassian Aschfeld. Seine Augen leuchteten rot unter den Brauen. „Seit wann?“
+
+„Seit heute Morgen. Kurz nach sieben.“
+
+„Und das sagen Sie uns *jetzt*?“
+
+„Ich habe gehofft, es wieder zu finden.“
+
+„Gehofft!“ Ottoline schlug die Mappe auf, zog ein Blatt heraus und las, scharf wie eine Rechnung. „Das Erstpfand bindet jedes andere Pfand in dieser Stadt. Fehlt es, kippt die Waage. Nicht sofort, es gibt eine Frist, die Schlussbilanz. Wenn bis Mitternacht des dritten Tages von heute das Erstpfand nicht zurückgelegt ist, kippt sie. Und alles, was je beliehen wurde, wird gleichzeitig fällig.“
+
+„Das heißt, jeder bekommt zurück, was er abgegeben hat“, sagte Lucien Vael und lächelte schief. „Klingt doch wunderbar.“
+
+„Es heißt, jeder bekommt es *auf einmal* zurück“, sagte Ottoline. „Und niemand weiß, was dann geschieht. Die Chroniken sind sehr diskret. Aber ich würde vermuten, dass Menschen, die zwanzig Jahre Trauer in einer Sekunde fühlen, das nicht überleben.“
+
+„Und wer hat es genommen?“, fragte Brenna Quint. Sie sah sich um, kalt, die Hand an einem Messer unter der Jacke. „Das Erstpfand ist nicht einfach vom Haken gefallen.“
+
+Der Pfandmeister hob langsam den Arm. Er zeigte nicht auf Mira. Er zeigte auf das Buch, auf der Seite, die noch aufgeschlagen auf dem Tisch lag.
+
+„Dieses Mädchen“, sagte er, „ist die Tochter der Frau, die es gegeben hat.“
+
+Alle sahen sie an.
+
+Es war ein sehr unangenehmes Gefühl, von fünf Menschen gleichzeitig angesehen zu werden, die entweder Macht hatten oder Angst, und manchmal beides. Mira sah, wie Ottoline Morrow auf das Buch blickte, auf den Namen, und wie etwas in ihrem Gesicht kurz zuckte, als wäre ihr jemand auf einen empfindlichen Nerv getreten.
+
+„Die Tochter von Elena Kessel“, sagte sie langsam. „Sie lebt.“
+
+„Ich weiß nicht, wovon Sie reden“, sagte Mira. „Ich bin heute Morgen aufgewacht, und …“
+
+„Ich habe das Erstpfand nicht genommen!“ Es war Fenn, der das sagte, hinter ihr, mit hoher Stimme. „Und sie auch nicht. Wir sind gerade erst gekommen. Wir wollten nur …“
+
+„Wer ist das?“, fragte Cassian.
+
+„Niemand“, sagte Lucien Vael freundlich. „Ein Junge, der keinen Namen hat. Ein paar von meinen Leuten haben mir von ihm erzählt.“
+
+Fenn erstarrte. Mira spürte, wie er neben ihr atmete, flach und schnell.
+
+„Ich habe ihn verpfändet“, flüsterte er ihr zu. „Und er hat ihn gekauft. Das ist eine lange Geschichte.“
 
 „Genug.“
 
-Das Wort kam nicht laut. Es kam aus der Kapuze der Hüterin, und es klang, als hätten tausend dünne Stimmen es gleichzeitig gesprochen. Alle erstarrten. Selbst Cassians Glut zog sich zurück.
+Das Wort kam nicht laut. Es kam von der Tür, aus der Kapuze der Hüterin. Es klang wie viele Stimmen, die das Gleiche sagten, und es ließ alle verstummen.
 
-Die Hüterin hob einen Arm. Der Ärmel fiel zurück, und darunter war keine Haut, sondern etwas, das aussah wie gehämmertes, dunkles Metall, dünn wie Papier und durchzogen von feinen goldenen Adern.
+Die Hüterin trat vor. Sie hob einen Arm, und der Ärmel rutschte zurück. Darunter war keine Haut. Es war dunkles Metall, dünn wie ein Blatt Papier, durchzogen von feinen goldenen Linien. In der Halle flackerten alle Kerzen auf einmal.
 
-„Das Mädchen gehört der Waage“, flüsterte sie. „Niemand rührt sie an. Nicht heute, nicht morgen.“
+„Das Mädchen gehört der Waage“, flüsterte sie. „Drei Nächte lang darf niemand sie anrühren. Die Häuser dürfen suchen. Wer sie bis dahin lebend zu mir bringt, dem gewähre ich einen Wunsch. Wer ihr etwas tut, verliert, was er hat.“
 
-„Sie ist unsere einzige Spur“, sagte Ottoline scharf.
+„Ein Wunsch“, sagte Lucien leise. „Das hat die Waage seit hundert Jahren nicht mehr angeboten.“
 
-„Sie ist mehr als das.“ Die Kapuze neigte sich in Miras Richtung, und Mira spürte, wie die Stimme in ihrem Inneren klang, nicht in ihren Ohren. *Mira. Hör zu. Hör nur zu und sag nichts.*
+„Die Waage hat nichts vergessen.“
 
-Mira stand wie gelähmt.
+Cassian trat einen Schritt auf Mira zu. Man spürte seine Hitze, noch bevor man ihn berührte. „Dann sag mir, wo es liegt, Mädchen. Sag es jetzt, und ich lasse dich laufen.“
 
-*Du hast es gut versteckt. Aber sie werden dich jagen, alle vier. Lauf zum Haus mit den grünen Läden in der Lampengasse. Dort liegt, was du vergessen musst, um zu überleben, und erst dann kannst du es wiederfinden. Lauf, wenn das Licht ausgeht.*
+„Ich weiß nichts über …“
 
-„Welches Licht?“, hauchte Mira.
+„Lauf“, sagte jemand.
 
-Die Hüterin sagte laut und für alle hörbar: „Drei Nächte. Die Häuser dürfen suchen. Das Mädchen darf laufen. Wer sie vor Mitternacht der dritten Nacht tötet, verliert sein Pfand an die Waage. Wer sie lebend zur Waage bringt, erhält einen Wunsch.“
+Es war nicht Fenn. Es war nicht die Hüterin. Es war eine Stimme, die nicht in ihren Ohren war, sondern darunter, tief in der Brust, leise und müde und so vertraut, dass sie meinte, sie schon einmal im Traum gehört zu haben.
 
-„Einen Wunsch?“, wiederholte Lucien Vael, und zum ersten Mal verschwand das Lächeln aus seinem Gesicht. „Das haben Sie seit hundert Jahren nicht mehr angeboten.“
+*Mira. Lauf. Geh zum Haus mit den grünen Läden. Wenn das Licht ausgeht.*
 
-„Die Waage hat es nie vergessen.“
-
-Dann erlosch jede Kerze im Raum, alle zugleich.
+Dann gingen alle Kerzen in der Halle aus.
 
 ---
 
-Es war nicht dunkel. Es war *leer*. Jemand schrie, Schuhe schlugen auf Stein, ein Stuhl fiel um. Cassians Glut flammte auf und zeichnete rote Kreise in die Finsternis. Mira stolperte rückwärts, stieß gegen etwas Warmes, und eine Hand legte sich auf ihren Mund.
+Es wurde nicht dunkel. Es wurde *leer*. Jemand schrie. Schritte donnerten auf Stein, ein Tisch stürzte um, ein Stuhl krachte. Cassians Hände flammten rot auf und warfen zuckende Schatten an die Schubladen. Mira stolperte rückwärts, stieß mit etwas Warmem zusammen, und eine Hand legte sich auf ihren Mund.
 
-„Nicht schreien“, sagte eine Stimme dicht an ihrem Ohr. „Nicht fragen. Nicht stehen bleiben.“
+„Nicht schreien“, sagte Fenn dicht an ihrem Ohr. „Nicht fragen. Nicht stehen bleiben.“
 
-Fenn.
+Er zog sie zwischen die Schubladen, durch eine Lücke, die vorher nicht da gewesen war, in einen Gang, der nach Staub und Lampenöl roch. Hinter ihnen brüllte Cassian: „Das Mädchen! Sie läuft!“
 
-Sie wollte sich losreißen, aber er hielt sie mit überraschender Kraft und zog sie zwischen die Schubladen. Hinter einem Regal, das sich bei seiner Berührung lautlos zur Seite schob, öffnete sich ein schmaler Gang. Es roch nach Staub und Lampenöl.
+Sie rannten. Mira zählte instinktiv, nicht Schritte, sondern ihre Herzschläge, und es waren viel zu viele.
 
-„Wie bist du hier hereingekommen?“, zischte Mira.
+„Woher kennst du diesen Gang?“, keuchte sie.
 
-„Ich schulde der Waage noch etwas.“ Sie hörte das Grinsen in seiner Stimme. „Das gibt einem gewisse Hausschlüssel.“
+„Ich bin nicht zum ersten Mal in der Waage“, sagte Fenn. „Ich bin ein Dieb. Ich habe für Lucien Vael gearbeitet. Für ein paar Münzen, und für etwas, das er mir nicht gegeben hat.“
 
-Hinter ihnen brüllte Cassian: „Das Mädchen! Sie läuft!“
+„Du hast mir fünf Taler abgenommen!“
 
-Sie rannten. Der Gang führte abwärts, dann wieder aufwärts, an Türen vorbei, die leise flüsterten, wenn sie vorüberliefen. Mira zählte instinktiv, aber diesmal nicht Schritte, sondern ihre Herzschläge, und es waren viel zu viele.
+„Und ich bringe dich dafür sicher raus. Das ist ein ehrlicher Handel.“
 
-Ganz am Ende des Ganges stand eine Eisenluke offen, durch die kalter Regen hereinfiel.
+Am Ende des Ganges stand eine Luke offen, durch die kalter Regen hereinfiel. Fenn schob sie hinaus, und Mira kletterte, mit zitternden Beinen, auf ein nasses Dach.
 
-„Nach oben“, sagte Fenn. „Dann nach rechts, immer über die Dächer. Bis zu den grünen Läden.“
+Über ihr lag die ganze Stadt.
 
-Mira blieb stehen. „Woher weißt du von den grünen Läden?“
 
-Zum ersten Mal zögerte er. Es war nur eine Sekunde, aber sie spürte, wie er seine Antwort wog wie ein Händler, der nicht weiß, wie viel Wahrheit er sich leisten kann.
+# Kapitel 3: Das Haus mit den grünen Läden
 
-„Weil ich dich gestern Nacht dorthin gebracht habe“, sagte er. „Und du mich darum gebeten hast, es dir heute zu verschweigen.“
+Über den Dächern war die Stadt ein anderes Tier. Unten kroch sie, laut und eng. Hier oben lagen nur nasse Ziegel, Schornsteine wie schwarze Finger und weit hinten die Brücken, die sich über die Kanäle spannten.
 
-Hinter ihnen splitterte eine Tür.
-
-Fenn schob sie durch die Luke, und der Regen schlug ihr ins Gesicht wie eine Ohrfeige.
-
-\newpage
-
-# 3
-
-## Das Haus mit den grünen Läden
-
-Über den Dächern von Vellmoor war die Stadt ein anderes Tier. Unten kroch sie, laut und eng. Hier oben atmete sie. Schornsteine ragten wie schwarze Finger aus dem Regen, Kupferdächer glänzten wie nasse Schuppen, und weit hinten spannten sich die Brücken über die Kanäle wie Rippen.
-
-Mira sah nichts davon. Sie sah nur Fenns Rücken vor sich und den nächsten Dachfirst, den sie nicht verfehlen durfte.
+Mira sah nichts davon. Sie sah Fenns Rücken und den nächsten Dachfirst.
 
 „Da hinten!“, schrie jemand tief unter ihnen.
 
-Ein Funke stieg auf, dann noch einer. Cassian Aschfelds Leute waren schnell, und sie liefen nicht über Dächer, sondern *durch* sie. Wo ihre Hände eine Wand berührten, schwärzte sich der Stein und fiel in sich zusammen. Hinter ihnen blieb eine Spur aus Asche.
+Ein Funke stieg auf, dann noch einer. Die Aschfeld-Männer waren schnell, und sie liefen nicht über Dächer, sondern *durch* sie. Wo ihre Hände eine Mauer berührten, schwärzte sich der Stein und fiel in sich zusammen.
 
 „Kannst du nicht schneller?“, rief Fenn.
 
@@ -317,137 +480,160 @@ Ein Funke stieg auf, dann noch einer. Cassian Aschfelds Leute waren schnell, und
 
 Er blieb am Rand eines Hauses stehen. Zwischen ihnen und dem nächsten Dach klaffte eine Gasse, vier Meter breit, sechs Stockwerke tief. Unten glitzerte der Kanal.
 
-„Springen können wir nicht“, sagte Mira.
+„Springen kann ich das nicht.“
 
-„Du nicht.“ Er drehte sich zu ihr um, und sie ahnte unter der Mütze wieder dieses Grinsen, das sich nicht festhalten ließ. „Aber du kannst *leihen*. Hast du schon mal ein Leihpfand gegeben?“
+„Du nicht.“ Er drehte sich zu ihr um und grinste. „Aber du kannst leihen. Hast du das schon mal gemacht?“
 
-„Ich weiß nicht einmal, was das ist!“
+„Ich weiß nicht einmal, was das ist.“
 
-„Zwei Sorten Pfand.“ Er hielt zwei Finger hoch, schnell, wie ein Lehrer, der wenig Zeit hat. „Das echte Pfand ist für immer. Das gibt man in der Waage ab, und es gehört dann der Stadt. Und das Leihpfand ist kleiner. Du versprichst der Waage etwas von dir, nur bis zum nächsten Glockenschlag oder bis zum Morgen. Dafür bekommst du ein bisschen Magie. Wenn die Zeit um ist, bekommst du dein Stück zurück. Es sei denn, du bist dann tot. Oder die Waage hat inzwischen Schluss gemacht.“
+„Hat deine Tante dir nichts erzählt?“
 
-Hinter ihnen krachte ein Schornstein. Ein roter Schein tanzte über die Dachziegel.
+„Meine Tante sagt, Magie ist etwas für Leute, die sich nicht anders zu helfen wissen.“
 
-„Und was soll ich versprechen?“
+„Deine Tante hat recht.“ Er hielt zwei Finger hoch, schnell, wie jemand, der wenig Zeit hat. „Es gibt zwei Arten. Ein Pfand ist für immer, das gibt man ab, und die Waage zahlt dafür Geld. Und dann gibt es die Leihe: Du versprichst der Waage etwas von dir, nur bis zum nächsten Glockenschlag oder bis zum Morgen. Dafür gibt sie dir ein bisschen Kraft. Danach bekommst du dein Stück zurück. In den meisten Fällen.“
 
-„Etwas, das du für die nächsten Minuten nicht brauchst.“
+„In den meisten?“
 
-Mira überlegte nicht. Sie sagte das Erste, was ihr einfiel. „Mein Gewicht. Bis zum nächsten Glockenschlag.“
+„Wenn du nicht inzwischen tot bist. Oder die Waage umkippt.“ Er sah über die Schulter. Ein roter Schein tanzte über die Ziegel. „Entscheide dich. Ich zähle bis drei.“
 
-Fenn lachte laut und freudlos. „Oh, du bist gut. Sprich es laut aus. Und spring.“
+„Was soll ich geben?“
+
+„Etwas, das du die nächsten Minuten nicht brauchst.“
+
+Mira überlegte nicht. Sie sagte das Erste, was ihr einfiel.
+
+„Mein Gewicht. Bis zum nächsten Glockenschlag.“
+
+Fenn lachte laut und freudlos. „Oh, das ist gut. Sprich es aus. Und spring.“
 
 Sie holte Luft.
 
 „Ich leihe der Waage mein Gewicht, bis die Glocke schlägt.“
 
-Nichts geschah. Dann lief ein Kribbeln durch ihre Beine, als wäre sie aufgestanden, nachdem sie zu lange gesessen hatte. Ihre Füße hoben sich vom Dach, ohne dass sie es wollte. Sie schwebte. Der Regen fiel an ihr vorbei, nach unten, sie nicht.
+Nichts geschah. Dann lief ein Kribbeln durch ihre Beine, als wäre sie aufgestanden, nachdem sie zu lange gesessen hatte. Ihre Füße hoben sich vom Dach, ohne dass sie es wollte. Sie schwebte. Der Regen fiel an ihr vorbei nach unten, sie nicht.
 
 „Jetzt!“, rief Fenn und stieß sie an.
 
 Sie flog.
 
-Es war nicht wie Fliegen. Es war wie ein sehr langer, langsamer Sprung, bei dem der Boden vergaß, dass er existierte. Sie sah die Gasse unter sich, sah Aschfelds Männer als kleine rote Punkte, sah Fenn hinter sich anlaufen und springen, ohne jede Magie, nur mit einer Verwegenheit, die ihr den Atem nahm. Er landete neben ihr, rollte sich ab und stand sofort wieder.
+Es war nicht wie Fliegen, eher wie ein sehr langer, langsamer Sprung, bei dem der Boden vergisst, dass es ihn gibt. Sie sah die Gasse unter sich, die Aschfeld-Männer als rote Punkte, sah Fenn hinter sich anlaufen und ohne jede Magie springen, nur mit einer Verwegenheit, die ihr den Atem nahm. Er landete neben ihr, rollte sich ab und stand sofort wieder.
 
-Mira kam mit einem sanften Stoß auf dem Dachfirst an und hielt sich an einem Schornstein fest, weil ihr Körper nicht begreifen wollte, dass er wieder irgendwo war.
+Mira kam mit einem sanften Stoß auf dem First an und hielt sich an einem Schornstein fest, weil ihr Körper nicht begreifen wollte, dass er wieder irgendwo war.
 
-„Bin ich … tot?“, flüsterte sie.
+„Bin ich tot?“, flüsterte sie.
 
-„Nein. Nur federleicht. Die Glocke schlägt gleich. Wenn du dann noch nicht festen Boden unter dir hast, stürzt dein ganzes Gewicht auf einmal zurück.“ Er zog sie am Ärmel. „Also rennen wir.“
+„Nein. Nur federleicht. Wenn die Glocke schlägt, kommt dein Gewicht zurück, und du solltest dann festen Boden unter dir haben.“ Er zog sie am Ärmel. „Also rennen wir.“
 
-Sie liefen den First entlang, und mit jedem Schritt kehrte die Schwerkraft ein bisschen zurück, bis sie spürte, wie ihre Stiefel auf den Ziegeln knirschten. Als die Glocke irgendwo in der Stadt schlug, landete sie gerade auf dem flachen Dach eines Hauses und sackte keuchend auf die Knie.
+Sie liefen den First entlang, und mit jedem Schritt kehrte die Schwere zurück. Als die Glocke irgendwo in der Stadt schlug, kniete sie gerade auf einem flachen Dach und keuchte.
 
-„Das“, sagte Fenn und half ihr auf, „war dein erster Leihhandel. Gratuliere. Du hast gerade die verbotene Hälfte der Stadtgeschichte gelernt, und ich muss dir dafür nicht einmal etwas berechnen.“
+„Das“, sagte Fenn und half ihr auf, „war dein erster Leihhandel. Gratuliere. Du bist jetzt offiziell eine Straftäterin.“
 
-„Warum hilfst du mir?“, fragte Mira. Sie klang schärfer, als sie wollte. „Und warum sagst du, ich hätte dich gebeten, etwas zu verschweigen? Ich habe dich noch nie getroffen.“
+„Wieso?“
 
-„Doch“, sagte er. „Gestern Nacht. Du hast mich gefunden, und du hast mir einen Brief gegeben.“
+„Hast du eine Genehmigung? Nein. Siehst du.“
 
-Er griff in seinen Mantel und zog einen Umschlag hervor, nass, aber unversehrt. Auf der Vorderseite stand in ihrer eigenen Handschrift: *Für Fenn. Erst öffnen, wenn man mich jagt.*
-
-Mira nahm ihn mit zitternden Fingern.
-
-„Ich habe ihn nicht gelesen“, sagte Fenn. „Ich war neugierig. Aber ich habe ihn nicht gelesen. Du hast mir etwas versprochen, falls ich es täte.“
-
-„Was?“
-
-„Dass du mir mein Gesicht zurückkaufst.“
-
-Er sah sie an, und plötzlich, nur für einen Moment, wirkte er nicht mehr wie der Junge, der alles wusste. Er wirkte jung, und hungrig nach etwas, das man ihm vor langer Zeit genommen hatte.
-
-„Wir müssen weiter“, sagte er. „Dort drüben sind die grünen Läden.“
+Sie musste lachen, und es tat gut. Es war das erste Mal an diesem Tag.
 
 ---
 
-Das Haus stand in der Lampengasse, zwei Häuser weiter als die Schneiderei, in der Mira aufgewachsen war. Sie war an ihm unzählige Male vorbeigegangen und hatte es nie bemerkt. Das war das Merkwürdigste. Es fiel nicht auf, es *wich* aus. Sobald man den Blick darauf richtete, rutschte er ab, wie Wasser von Wachs.
+Sie fanden einen Unterschlupf unter einem Vordach, wo der Regen nicht hinkam. Fenn zog eine zerdrückte Zigarette aus der Mütze, besah sie mit Bedauern und steckte sie wieder weg.
 
-„Das ist ein Pfand“, sagte Fenn, als sie davorstanden. „Ein altes. Jemand hat dieses Haus der Stadt geliehen, damit die Stadt es vergisst. Es ist unsichtbar für alle, die nicht wissen, dass es da ist.“
+„Fünf Taler hast du bezahlt“, sagte er. „Damit bist du bis zur Straße versorgt. Für alles Weitere kostet es mehr.“
 
-„Und ich weiß, dass es da ist?“
+„Du verlangst Geld dafür, dass du mich nicht umbringen lässt?“
 
-„Du hast gestern Nacht den Schlüssel gefunden.“
+„Ich verlange Geld, weil ich Hunger habe.“ Er sah sie an, ganz ernst. „Und weil ich was von dir will.“
 
-Sie fasste in ihre Manteltasche. Neben dem Zettel steckte etwas Kleines, Kaltes. Ein Schlüssel aus dunklem Metall, mit einer winzigen Waagschale als Griff. Sie hatte ihn nie dort hineingelegt.
+„Was?“
 
-Die Tür öffnete sich beim ersten Drehen, ohne Knarren.
+„Meinen Namen.“
 
-Drinnen roch es nach Lavendel und nach Staub, der sehr lange ungestört gelegen hatte. Es war eine Wohnung wie aus einer anderen Zeit: ein Sessel mit Schonbezug, ein Schreibtisch, Regale voller Bücher, ein Kamin, in dem seit Jahren kein Feuer gebrannt hatte. An den Wänden hingen Bilder, aber jedes zeigte nur Landschaften, nie Menschen. Auf dem Boden lag ein Kinderschuh. Winzig, rot, ein Knopf am Riemen.
+„Deinen …“
 
-Mira hob ihn auf. Er passte in ihre Handfläche. Und etwas in der Leere ihrer Brust bewegte sich so heftig, dass sie sich am Schreibtisch festhalten musste.
+„Ich habe ihn vor drei Jahren verpfändet.“ Er sagte es leicht, wie man von einer Dummheit erzählt. „Ich war sechzehn und wollte weg von zu Hause. Ich brauchte Geld für die Fahrt und für ein Zimmer. Die Waage hat mir sechzig Taler für meinen Namen gegeben. Das war viel.“
 
-„Hier haben wir gewohnt“, flüsterte sie. „Sie und ich.“
+„Wie kann man einen Namen verpfänden?“
 
-„Sieht so aus“, sagte Fenn leise. Er blieb an der Tür stehen, als wäre er in einer Kirche.
+„Gar nicht, wenn man es nicht erlebt hat. Du weißt ihn noch, aber er geht nicht mehr aus deinem Mund. Du schreibst ihn auf, und die Buchstaben verschwimmen. Andere hören ihn, vergessen ihn aber sofort, als hätte jemand ein Fenster aufgemacht.“ Er zuckte die Schultern. „Ich weiß, dass es einen gab. Ich hab ihn nur nicht mehr. Fenn habe ich mir ausgedacht.“
 
-Auf dem Schreibtisch lag ein Umschlag. Die Schrift darauf kannte sie inzwischen. *Für mich.*
+„Und was hat Lucien Vael damit zu tun?“
 
-Sie öffnete ihn mit klammen Fingern. Das Papier war glatt und noch nicht vergilbt, die Tinte tiefschwarz.
+„Er hat die Pfänder von der Waage gekauft, wie ein Händler. Mein Name liegt in seiner Schublade. Wenn ich ihn auslösen will, muss ich das Dreifache zahlen, hundertachtzig Taler, und das ist …“ Er lachte kurz. „Nichts, wenn man es hat. Ein Berg, wenn nicht. Also arbeite ich für ihn. Ich stehle, ich beobachte, ich liefere. Aber er hält mich hin.“
 
-*Liebe Mira von heute Nacht,*
+„Und warum hilfst du mir?“
 
-*wenn du das liest, hast du deine Mutter vergessen, und das war meine Absicht. Verzeih mir. Ich habe sie verpfändet, weil Cassian Aschfeld, Ottoline Morrow und die anderen Erinnerungen aus Köpfen holen können, aus Schubladen aber nicht. In einer Schublade ist sie sicher. Ich hoffe nur, dass niemand sie kauft.*
+„Weil du die Tochter von Elena Kessel bist.“ Er hob die Augenbrauen. „Das hat Lucien mal erwähnt. Er hat gesagt: *Wenn je jemand Kessel heißt und zur Waage kommt, bringst du sie mir.* Damals dachte ich, das sei ein Scherz.“
 
-*Darum hier die Wahrheit, soweit ich sie kenne:*
+„Ich bin nicht zu verkaufen.“
 
-*1. Ich habe die Waage nicht bestohlen. Ich war um 7:14 fort.*
+„Das weiß ich. Ich bin ein schlechter Dieb, aber ein ziemlich guter Mensch.“ Er grinste. „Deshalb bin ich kein reicher.“
 
-*2. Was ich als Auskunft bekommen habe, ist dies: Das Erstpfand wird heute Morgen um 7:31 Uhr genommen werden, und zwar von dem, der es seit dreihundert Jahren bewacht.*
+Mira sah ihn an. Er hatte ein offenes, freches Gesicht mit einer Narbe an der Augenbraue, die aussah wie ein kleiner Mond, und eine Art, ein wenig zu viel zu reden, wenn er Angst hatte. Sie fand, dass es schlechtere Verbündete geben konnte.
 
-*3. Der Wächter ist der Dieb. Aber glaub niemandem, bevor du Elenas Lied gehört hast. Sie hat es für dich aufgezogen, in der Spieluhr unter dem Fenster. Sie spielt nur, wenn man sie ohne Angst öffnet.*
+„Ich habe kein Geld mehr“, sagte sie. „Aber ich habe einen Schlüssel.“
 
-*4. Fenn ist kein Verräter. Noch nicht.*
+---
 
-Mira ließ den Brief sinken.
+Das Haus lag in der Lampengasse, zwei Häuser weiter als die Schneiderei. Mira war an ihm unzählige Male vorbeigegangen und hatte es nie bemerkt, und das war das Merkwürdigste. Es sah aus wie jedes andere, mit Mauern, Fenstern und grünen Läden. Aber sobald man den Blick darauf richtete, rutschte er ab, wie Wasser von Wachs.
 
-„Was steht da?“, fragte Fenn. Er sagte es sehr ruhig, aber seine Hand lag fest am Türrahmen.
+„Das ist ein Pfand“, sagte Fenn. „Ein altes. Jemand hat das Haus der Stadt geliehen, damit die Stadt es vergisst.“ Er trat einen Schritt zurück. „Ich kann nur so lange hinsehen, wie ich mich darauf konzentriere. Es ist, als würde es sich bewegen.“
 
-„Dass du kein Verräter bist“, sagte Mira. „Noch nicht.“
+„Ich sehe es ganz klar.“
 
-Er lachte kurz. Es klang nicht fröhlich. „Das ist die ehrlichste Zeile, die je jemand über mich geschrieben hat.“
+„Weil es dein Haus ist.“
 
-Unter dem Fenster stand ein kleiner Tisch. Darauf eine Spieluhr aus dunklem Holz, mit einer winzigen Waagschale auf dem Deckel. Mira trat näher. Ihre Finger zitterten. Ohne Angst, hatte der Brief gesagt. Sie hatte aber nichts anderes als Angst.
+Der Schlüssel passte beim ersten Drehen. Die Tür öffnete sich ohne ein Geräusch.
 
-Sie atmete tief ein. Sie dachte an das Loch in ihr, das die Form eines Menschen hatte, und an den roten Schuh, und sie dachte: *Ich habe sie schon einmal losgelassen. Ich will sie wenigstens hören.*
+Es roch nach Lavendel und nach Staub, der sehr lange ungestört gelegen hatte. Eine Wohnung wie aus einer anderen Zeit: ein Sessel mit Schonbezug, ein Schreibtisch, Regale voller Bücher, ein Kamin, in dem seit Jahren kein Feuer gebrannt hatte. An den Wänden hingen Bilder, aber jedes zeigte nur Landschaften, nie Menschen. Auf dem Boden vor dem Kamin lag ein roter Kinderschuh, winzig, mit einem Knopf am Riemen.
 
-Dann hob sie den Deckel.
+Mira kniete sich hin. Ihre Hand fuhr in die Manteltasche, und sie holte einen zweiten Schuh hervor. Den, den sie als Kind in Odiles Nähkiste gefunden und nie hergegeben hatte. Sie hatte ihn heute Morgen eingesteckt, ohne zu wissen, warum.
 
-Eine Melodie erklang, dünn und zerbrechlich. Ein Wiegenlied, ohne Worte, in einer Tonart, die Mira nie gehört hatte und doch kannte, so wie man das Zimmer kennt, in dem man geboren wurde. Der Raum veränderte sich. Das Licht wurde weicher. Auf den leeren Bilderrahmen an der Wand schimmerten für einen Herzschlag Umrisse auf: eine Frau, die lachte. Eine Frau, die ein Kind hochhob. Eine Frau, die mit dem Rücken zu ihr stand und etwas in ein Buch schrieb.
+Sie stellte beide nebeneinander. Sie waren ein Paar.
 
-Dann brach die Melodie ab. Mitten in der Strophe.
+„Hier habe ich gewohnt“, flüsterte sie. „Sie und ich.“
 
-Von der Straße her kam das Geräusch zersplitternder Läden. Fenn drehte sich um, und seine Stimme war ganz flach.
+Fenn stand in der Tür und rührte sich nicht. „Soll ich draußen warten?“
 
-„Sie haben das Haus gefunden“, sagte er. „Aber das ist nicht Cassian.“
+„Nein. Bleib.“
 
-Mira trat ans Fenster. Unten, im Regen, stand eine einzige Gestalt in einem grauen Kostüm, die Aktenmappe unter dem Arm. Ottoline Morrow hob den Kopf, sah direkt zu ihr hinauf und lächelte nicht.
+Auf dem Schreibtisch stand eine kleine Spieluhr aus dunklem Holz, mit einer winzigen Waagschale auf dem Deckel. Daneben lag, unter einem Stein, ein einzelnes Blatt. Es war nicht lang.
 
-Neben ihr stand, gefesselt und mit einem Sack über dem Kopf, eine kleine, vertraute Gestalt. Mira erkannte die Schürze. Sie erkannte die Art, wie die Schultern zitterten.
+*Mira,*
 
-Tante Odile.
+*wenn du hier bist, hast du die Waage gesehen und mir nicht geglaubt. Gut. Ich hätte dir auch nicht geglaubt.*
 
-\newpage
+*Hör mir zu, auch wenn du wütend bist. Ich bin nicht fort, ich bin in der Waage. Ich halte etwas, das sonst zerbricht. Ich kann dir nicht erklären, wie. Du wirst es verstehen, wenn du es siehst.*
 
-# 4
+*Die Häuser haben mir versprochen, dass sie dich beschützen. Sie haben es vergessen. Das war so abgemacht. Ich bin nicht sicher, ob ich ihnen trauen soll, aber ich habe nichts anderes gehabt.*
 
-## Ein Angebot, das man nicht ablehnen kann
+*Die Spieluhr spielt nur, wenn man sie ohne Angst öffnet. Ich dachte, du solltest wenigstens ein Lied von mir haben.*
+
+*Elena*
+
+Mira setzte sich auf den Boden, mit dem Blatt in der Hand, und las es noch einmal. Dann hob sie, sehr vorsichtig, den Deckel der Spieluhr.
+
+Eine Melodie erklang, dünn und zerbrechlich. Ein Wiegenlied, ohne Worte, in einer Tonart, die Mira nie gehört hatte und doch kannte, wie man das Zimmer kennt, in dem man geboren wurde. Sie schloss die Augen. Sie dachte nicht an die Waage, nicht an die Häuser, nicht an die Aschfeld-Männer, die irgendwo durch die Stadt jagten. Sie dachte nur: *Das ist ihre Stimme. So hätte sie geklungen, wenn sie gesungen hätte.*
+
+Fenn, hinter ihr, räusperte sich leise.
+
+„Ich bin ein Dieb“, sagte er. „Ich habe nicht viel Ahnung von Müttern. Aber ich glaube, du hast eine gute erwischt.“
+
+Mira lachte, ein nasses, kleines Lachen. Sie wischte sich mit dem Ärmel übers Gesicht.
+
+„Danke“, sagte sie.
+
+In diesem Augenblick brach unten, auf der Straße, jemand eine Tür auf.
+
+Mira sprang auf und trat ans Fenster. Im Regen standen zwei Männer in grauen Mänteln, mit einem Sack zwischen sich. Der Sack zappelte und schimpfte, mit einer Stimme, die sie in ihrem Leben noch nie so gehört hatte, so laut und so unflätig, dass ein Hund an der Ecke zu bellen anfing.
+
+Daneben stand eine Frau im grauen Kostüm, die Aktenmappe unter dem Arm, und sah zu ihr hinauf. Ottoline Morrow lächelte nicht.
+
+Einer der Männer zog dem Sack die Haube vom Kopf. Es war eine kleine, runde Gestalt in einer Schürze, mit grauen Strähnen, die ihr ins Gesicht hingen.
+
+„Tante Odile“, flüsterte Mira.
+
+
+# Kapitel 4: Ein Angebot, das man nicht ablehnen kann
 
 „Lauf nicht runter“, sagte Fenn. „Das ist genau das, was sie will.“
 
@@ -465,7 +651,7 @@ Ottoline Morrow stand zehn Schritte entfernt, vollkommen gerade, die Mappe unter
 
 „Das klingt vernünftig“, sagte Fenn, der hinter Mira aus dem Haus getreten war. Seine Hände steckten in den Taschen, und seine Stimme war freundlich. „Und trotzdem stehen Sie hier mit einer gefesselten alten Frau.“
 
-Ottoline würdigte ihn keines Blickes. „Wer hat Sie eingeladen? Ach, richtig, niemand. Vielleicht möchten Sie sich einen anderen Gesprächspartner suchen, junger Mann ohne Gesicht.“
+Ottoline würdigte ihn keines Blickes. „Wer hat Sie eingeladen? Ach, richtig, niemand. Vielleicht möchten Sie sich einen anderen Gesprächspartner suchen, junger Mann ohne Namen.“
 
 „Er bleibt“, sagte Mira.
 
@@ -477,7 +663,7 @@ Fenn nahm das Blatt entgegen, überflog es und pfiff leise. „Das ist sehr sch�
 
 Mira nahm ihm das Papier aus der Hand. Die Schrift war klein und regelmäßig. Sie las:
 
-*Die Verpfänderin Mira Kessel tritt dem Haus Morrow alle Auskünfte ab, die sie in der Nacht zum heutigen Tag erworben hat. Im Gegenzug erhält sie: erstens die Freiheit ihrer Tante Odile Kessel, zweitens Unterkunft und Schutz im Haus Morrow bis zur Schlussbilanz, drittens die Zusicherung, dass kein Haus ihr Schaden zufügt.*
+*Die Verpfänderin Mira Kessel tritt dem Haus Morrow alle Auskünfte ab, die sie über die Waage und ihre Mutter erhält oder bereits besitzt. Im Gegenzug erhält sie: erstens die Freiheit ihrer Tante Odile Kessel, zweitens Unterkunft und Schutz im Haus Morrow bis zur Schlussbilanz, drittens die Zusicherung, dass kein Haus ihr Schaden zufügt.*
 
 Es klang gut. Es klang fast zu gut.
 
@@ -589,11 +775,8 @@ Mira sah an sich herab. Der Stoff qualmte an den Säumen. Sie fror so heftig, da
 
 Brenna grinste, schief und gefährlich. „Das erzähle ich dir, wenn du aufgetaut bist.“
 
-\newpage
 
-# 5
-
-## Odile und die Dame mit der Mappe
+# Kapitel 5: Odile und die Dame mit der Mappe
 
 Es gibt Gefangenschaften, die sind Folter, und es gibt Gefangenschaften, die sind ein Stuhl mit hoher Lehne in einem sehr warmen Büro. Odile Kessel, achtundvierzig Jahre alt, Schneiderin, Schwester einer verschwundenen Frau, hatte noch nie in ihrem Leben so gesessen wie in dieser Nacht, und sie fand es unerträglich.
 
@@ -755,11 +938,8 @@ Odile blieb sitzen. Sie sah die Tür an, die nicht verschlossen war. Sie sah die
 
 Und zum ersten Mal seit siebzehn Jahren sprach sie den Namen ihrer Schwester laut aus, ohne dass jemand es verbot, und die Wände der Morrow-Bank zuckten nicht einmal zusammen.
 
-\newpage
 
-# 6
-
-## Der Laternenmann
+# Kapitel 6: Der Laternenmann
 
 *Siebzehn Jahre zuvor*
 
@@ -933,11 +1113,8 @@ Er lächelte und trat hinaus in den Regen. Sie sah ihm nach, bis er um die Ecke 
 
 Es war das letzte Mal, dass sie ihn lebend sah.
 
-\newpage
 
-# 7
-
-## Die Suppe, die nach nichts schmeckt
+# Kapitel 7: Die Suppe, die nach nichts schmeckt
 
 Das Versteck der Quints war ein gesunkenes Lastschiff, das man im Kanal nie gehoben hatte. Sie hatten ihm einen Bauch aus Holz und Segeltuch eingezogen, mit Hängematten, Öllampen und einem Kanonenofen, der aussah, als hätte er schon mehrere Besitzer überlebt. Auf dem Ofen schlief eine dicke, einäugige Katze.
 
@@ -1031,73 +1208,84 @@ Es war eine Lüge. Und trotzdem sah sie, wie Brenna sich abwandte und ihre Händ
 
 ---
 
-Später, als das Schiff im Dunkeln lag und die Quints sich in ihre Hängematten gelegt hatten, saß Mira mit Fenn auf dem Vorderdeck. Er hatte die Mütze abgenommen. Es machte keinen Unterschied. Sie sah ihn an und sah ihn nicht.
+Später, als das Schiff im Dunkeln lag und die Quints sich in ihre Hängematten gelegt hatten, saß Mira mit Fenn auf dem Vorderdeck. Der Regen hatte aufgehört. Der Kanal plätscherte gegen den Rumpf, und irgendwo am anderen Ufer sang jemand betrunken ein Lied.
 
-„Warum hast du dein Gesicht verkauft?“, fragte sie.
+„Warum hast du deinen Namen verpfändet?“, fragte sie.
 
-Er lachte kurz. „Ich habe es nicht verkauft. Ich habe es *verpfändet*. Das ist ein Unterschied. Ein Pfand kann man einlösen. Ich hatte vor, es einzulösen.“ Er zog die Knie an. „Mein Vater war ein Mann, der gern zuschlug. Er hatte ein bestimmtes Gesicht, das er machte, bevor er es tat. Eine Art Lächeln. Ich hatte es auch. Ich sah es im Spiegel an meinem sechzehnten Geburtstag, und ich dachte: *Ich werde so enden wie er.* Also bin ich zur Waage gegangen und habe es abgegeben. Damit er es nie wieder in mir sehen kann.“
+Er lachte kurz. „Ich habe ihn nicht verkauft. Ich habe ihn *beliehen*. Das ist ein Unterschied. Ein Pfand kann man einlösen. Ich hatte vor, es einzulösen.“ Er zog die Knie an. „Ich hieß wie mein Vater. Derselbe Name, Buchstabe für Buchstabe. Und mein Vater war ein Mann, der gern zuschlug. Wenn er mich rief, wusste ich, was kam. Sechzehn Jahre lang habe ich meinen Namen nur gehört, wenn jemand wütend war. Da bin ich zur Waage gegangen und habe ihn abgegeben, für sechzig Taler und das Gefühl, dass er mir nicht mehr nachlaufen kann.“
 
 „Und?“
 
-„Er ist ein Jahr später gestorben. Ich habe es nicht gemerkt, weil ich bei der Beerdigung nicht erkannt wurde. Meine Mutter ging an mir vorbei. Sie hat mir die Hand gegeben, so wie man jemandem die Hand gibt, den man nicht kennt.“
+„Er ist ein Jahr später gestorben. Von der Kohlenlunge, nicht von mir, falls du dich das fragst. Ich habe ihn beerdigt.“ Er zupfte an der Mütze. „Meine Mutter ist letztes Jahr gestorben. Ich war bei ihr, die ganze Zeit. Sie war sehr müde und wusste nicht mehr viel, und eines Nachts hat sie gesagt: *Wie heißt du eigentlich, mein Junge? Ich komm nicht drauf.*“
 
-Mira schwieg. Der Kanal plätscherte gegen den Schiffsrumpf.
+Mira hielt den Atem an.
 
-„Sie ist letztes Jahr gestorben“, sagte Fenn leise. „Ich stand die ganze Zeit neben ihrem Bett. Ich habe sie gehalten. Sie hat mich gefragt, ob ich eine Krankenschwester sei, und hat sich bedankt.“
+„Ich konnte es ihr nicht sagen“, sagte Fenn. „Ich habe den Mund aufgemacht, und es kam nichts. Es geht nicht. Ich kann ihn nicht aussprechen, ich kann ihn nicht schreiben, ich kann ihn nicht hören. Und andere sagen ihn nicht, wenn ich dabei bin, es bleibt ihnen im Hals stecken. Sie hat mich lange angesehen. Dann hat sie gesagt: *Egal. Du bist ein guter Junge.*“
 
 Er sagte es ohne Klage. Das machte es unerträglich.
 
-„Du hast gesagt, du schuldest mir etwas“, sagte Mira nach einer Weile. „Das Gesicht zurückkaufen. Das habe ich dir versprochen?“
+„Das tut mir leid“, flüsterte Mira.
 
-„Ja.“
+„Das muss es nicht.“ Er sah zum Wasser. „Das ist es, was ich dir sagen wollte. Ich habe dir vorhin einen Handel angeboten, auf dem Dach. Ich helfe dir, du hilfst mir, an meinen Namen zu kommen. Das stimmt. Aber ich habe nicht gesagt, wie viel mir daran liegt. Ich würde fast alles tun.“
 
-„Warum?“
+„Fast?“
 
-„Das war das, was ich dir als Gegenleistung für den Hausschlüssel abverlangt habe. Ich bin nicht stolz darauf.“ Er sah zu den Sternen, die es nicht gab. „Ich wollte etwas, das ich nicht hatte. Etwas von dem, was du hast.“
+„Ich überlege noch, was dazugehört.“ Er grinste schief. „Das ist das Ehrlichste, was ich habe.“
 
-„Was habe ich?“
+Mira lehnte sich zurück und sah in die Dunkelheit hinauf, wo es keine Sterne gab, nur eine tiefe, regenschwere Decke.
 
-„Du erinnerst dich nicht an deine Mutter, aber du *vermisst* sie. Das ist mehr, als ich je hatte. Ich habe meinen Vater verpfändet, damit ich ihn nicht vermisse. Und jetzt vermisse ich sogar das.“
+„Wenn ich ihn erfahre“, sagte sie, „deinen Namen, und ich sage ihn dir, geht es dann?“
 
-Mira rückte näher. Sie legte, ohne zu überlegen, den Kopf an seine Schulter. Er erstarrte einen Augenblick, dann entspannte er sich. Sie spürte seine Wärme nicht, aber sie spürte, dass sie da war.
+„Nein. Ein Pfand löst man mit Geld, nicht mit Worten.“
 
-„Ich bin dein Gesicht, wenn du willst“, flüsterte sie. „Für heute Nacht. Ich merke es mir. Nase, Augen, Mund. Wenn ich dich morgen beschreiben kann, hast du eins.“
+„Dann zahle ich es dir.“
 
-Fenn lachte, und es klang wie ein Schluchzen, das sich verlaufen hatte.
+„Hundertachtzig Taler.“ Er lachte, leise. „Du hast gerade deine letzten fünf bei mir gelassen.“
 
-„Das war der schönste Handel, den mir je jemand angeboten hat“, sagte er. „Und er ist völlig sinnlos.“
+„Dann verdiene ich sie.“
+
+„Das ist ein sehr schöner Gedanke, und er ist völlig sinnlos.“
 
 „Dann ist er genau richtig für diese Stadt.“
 
-Sie blieben lange sitzen. Irgendwann, als Fenn schon eingeschlafen war, öffnete Brenna die Luke hinter ihnen und kam leise heraus. Sie trug eine Rolle unter dem Arm, eng gewickelt und mit einem Band verschnürt. Sie setzte sich neben Mira und sagte sehr leise:
+Sie saßen lange so. Irgendwann, als Fenn eingeschlafen war, den Kopf an eine Taurolle gelehnt, kam Brenna aus der Luke geklettert. Sie trug eine Decke und legte sie ihm um die Schultern, ohne ihn zu wecken. Dann setzte sie sich neben Mira.
 
-„Das hier wollte ich dir erst morgen zeigen. Aber ich glaube, du hast es heute verdient.“
+„Er mag dich“, sagte sie leise.
 
-Sie rollte das Papier auf. Es war ein Abdruck, grob und dunkel, wie von einer Gravur. Eine Reihe von Schildern, Namen, Daten, in kleiner, enger Schrift.
+„Er hat mir fünf Taler abgenommen.“
 
-„Wir haben vor zwei Jahren eine Schublade aus der Waage gestohlen“, sagte Brenna. „Eine einzige. Sie war leer, aber sie hatte ein Schild. Ich habe es abgerieben, und dann habe ich vergessen, warum. Heute Nacht habe ich dein Gesicht gesehen, als der Pfandmeister dein Buch aufschlug, und mir ist eingefallen, wo ich es schon einmal gesehen habe.“
+„Das tut er bei allen, die er mag.“ Brenna zog die Knie an. „Aber ich muss dir etwas sagen, und es wird dir nicht gefallen. Fenn arbeitet für Lucien Vael. Seit zwei Jahren. Er ist ein guter Junge, aber er hat einen Preis, und Lucien kennt ihn.“
 
-Sie zeigte auf die Zeile ganz unten.
+„Er hat mir gesagt, dass er für Lucien arbeitet.“
 
-*KESSEL, MIRA. Verpfändet von Kessel, Elena. Gegenstand: …*
+„Hat er auch gesagt, dass Lucien ihm angeboten hat, den Namen zu schenken, wenn er dich bringt?“
 
-Der Rest war abgeschabt. Nur das Datum stand noch da.
+Mira schwieg.
 
-*Siebzehn Jahre vor dem heutigen Tag.*
+„Ich glaube nicht, dass er es tut“, sagte Brenna. „Aber ich dachte, du solltest es wissen.“
 
-Mira starrte darauf. Siebzehn Jahre. Ihr Geburtstag.
+„Danke.“
 
-„Das ist unmöglich“, flüsterte sie. „Ich war ein Baby. Ich habe nichts verpfändet.“
+„Und dann ist da noch das.“ Brenna zog ein Blatt aus der Jacke. Es war das Blatt, das Mira vorhin in der Waage gesehen hatte, aus dem Buch, in einer sauberen Abschrift. Jemand hatte eine einzelne Zeile darunter rot umrandet.
 
-„Nein“, sagte Brenna. „Das hast du nicht. *Sie* hat es getan.“
+*Fällig: mit der Schlussbilanz.*
 
-Auf dem Wasser knackte etwas. Weit weg schlug eine Glocke. Und Mira Kessel, die zum ersten Mal in ihrem Leben begriff, dass nicht nur ihre Mutter ein Pfand gewesen war, sondern *sie selbst*, saß in einem fremden Mantel auf einem versunkenen Schiff und fragte sich, was in aller Welt eine Mutter dazu bringt, ihr eigenes Kind zu beleihen.
+„Drei Nächte“, sagte Brenna. „Das war heute die erste. Wenn das Erstpfand bis zur dritten Mitternacht nicht zurück ist, kippt die Waage. Und dann kommt deine Krankheit zurück. Auf einmal. Mit allem, was seit siebzehn Jahren hätte sein sollen.“
 
-\newpage
+„Ich weiß.“
 
-# 8
+„Wir wissen noch nicht, wer es genommen hat. Aber wenn wir es herausfinden, und wenn wir es zurückbringen, dann stirbst du nicht. Dann bleibt alles, wie es ist.“
 
-## Fünf Quints und ein Eimer Pfand
+„Und deine Mutter?“
+
+Brenna sah sie an. In ihren Augen war nichts, was Mira benennen konnte.
+
+„Meine Mutter bleibt, wie sie ist“, sagte sie. „Das ist der Preis.“
+
+Sie standen beide auf. Die Glocke schlug weit entfernt zweimal. Mira blieb noch an der Reling stehen und zählte, ohne es zu wollen: eine Nacht war fast vorbei, zwei lagen noch vor ihr, und sie hatte in ihrem ganzen Leben noch nie so viel Angst vor dem Wort *Mitternacht* gehabt.
+
+
+# Kapitel 8: Fünf Quints und ein Eimer Pfand
 
 Am nächsten Morgen wachte Mira von einem Geräusch auf, das sie zuerst für einen Albtraum hielt. Es klang wie fünf Katzen, die gleichzeitig eine Treppe hinunterfielen.
 
@@ -1265,7 +1453,7 @@ Am Nachmittag kam Fenn von einer Erkundung zurück. Er ging mit gesenktem Kopf, 
 
 „Worüber?“
 
-„Über dich. Über das hier.“ Er zeigte vage um sich, auf das Schiff, die Kinder, die Stadt. „Ich dachte immer, ich hätte nichts zu verlieren. Ich habe mein Gesicht verpfändet, ich habe keine Familie, ich habe nicht einmal einen eigenen Namen. Man kann sich sehr frei fühlen, wenn man nichts hat.“
+„Über dich. Über das hier.“ Er zeigte vage um sich, auf das Schiff, die Kinder, die Stadt. „Ich dachte immer, ich hätte nichts zu verlieren. Ich habe meinen Namen verpfändet, ich habe keine Familie, ich habe nicht einmal einen eigenen Namen. Man kann sich sehr frei fühlen, wenn man nichts hat.“
 
 „Und jetzt?“
 
@@ -1289,11 +1477,8 @@ Sie summte die erste Strophe. Die erste von sieben.
 
 Und dann hörte sie auf.
 
-\newpage
 
-# 9
-
-## Das Archiv der Stille
+# Kapitel 9: Das Archiv der Stille
 
 Das Stadtarchiv von Vellmoor hatte kein Schild, keine Klingel und keine Tür, die man hätte aufmachen können. Es hatte einen Spalt in einer Mauer, durch den man sich seitwärts schieben musste, und dahinter eine Treppe, die so steil nach unten führte, dass Mira unwillkürlich an die Schubladen der Waage dachte.
 
@@ -1446,11 +1631,8 @@ Aber in diesem Augenblick sah sie, ganz klar, eine kleine, runde Gestalt auf ein
 
 Es war nicht Odile, die ihr das Heft gegeben hatte. Aber Odile war es, die das Licht gehalten hatte.
 
-\newpage
 
-# 10
-
-## Die Gedenkhalle
+# Kapitel 10: Die Gedenkhalle
 
 Die Schmelzen von Vellmoor lagen am Ende der Stadt, dort, wo die Häuser aufhörten und die Kamine anfingen. Es war kein Ort, an den man ging, wenn man es sich aussuchen konnte. Der Himmel über ihnen war ständig rot, wie eine Wunde, die sich nicht schließt, und die Luft schmeckte nach Metall und verbranntem Haar.
 
@@ -1628,11 +1810,8 @@ Es war der zweite Abend.
 
 Vierundzwanzig Stunden noch.
 
-\newpage
 
-# 11
-
-## Bis sieben zählen
+# Kapitel 11: Bis sieben zählen
 
 *Siebzehn Jahre zuvor, in der Nacht zum dreizehnten Herbstmond*
 
@@ -1822,380 +2001,291 @@ Der Junge saß lange neben dem Toten, die Hand in der Hand. Er zählte weiter, i
 
 Und am Abend dieses Tages, allein, ging er zur Schwarzen Waage und sagte, mit einer Stimme, die zu groß war für seinen Körper: *Nehmt es mir ab.*
 
-\newpage
 
-# 12
+# Kapitel 12: Das Theater Vael
 
-## Das Theater der fremden Gesichter
+Am Abend des zweiten Tages war Fenn nicht mehr witzig.
 
-Am nächsten Abend, dem zweiten, wehte der Regen schräg, und Fenn war nicht mehr witzig.
+Er sprach seit dem Morgen kaum. Er aß nichts, er scherzte nicht, und als Brenna ihm eine Mütze zuwarf und sagte, er solle sich gefälligst kämmen, antwortete er nicht einmal. Mira kannte ihn erst einen Tag. Trotzdem wusste sie, dass das schlimmer war als jede Drohung.
 
-Er sprach seit dem Morgen kaum. Er aß nichts, er lachte nicht, und als Brenna ihm eine Mütze hinwarf und sagte, er solle sich gefälligst die Haare kämmen, hatte er sie nicht einmal beschimpft. Mira kannte ihn erst einen Tag. Trotzdem wusste sie, dass das schlimmer war als jede Drohung.
+„Wohin gehen wir?“, fragte sie, als sie durch die nasse Dämmerung eilten.
 
-„Wohin gehen wir?“, fragte sie, als sie durch die nasse Dämmerung eilten, vier Gassen von der Waage entfernt.
+„Zu Lucien Vael.“
 
-„Zum Haus Vael“, sagte Fenn. „Wir brauchen jemanden, der redet. Lucien redet für sein Leben gern. Man muss nur dafür bezahlen.“
+„Der uns jagt.“
 
-„Womit?“
+„Der uns *einlädt*. Das ist ein Unterschied.“ Fenn bog um die Ecke. „Er hat mir heute Mittag ausrichten lassen, dass ein Platz in seiner Loge frei ist. Das macht er nie. Er weiß etwas über deine Mutter, und er will, dass wir es wissen. Er gibt es nur nicht gratis.“
 
-„Mit Eintritt.“ Er bog um die Ecke. „Fünf Silberstücke, und er lässt uns sitzen, wo wir wollen.“
+„Und wir gehen trotzdem hin?“
 
-Das Theater stand mitten in der Stadt wie ein Märchen, das man einem Kind erzählt hat und das niemand mehr abstellen konnte. Eine rote Fassade, überladen mit goldenen Masken, die die Zunge herausstreckten. Zwei Türme, von denen einer schief hing. Über dem Eingang prangte ein Schild, das in schwungvollen Buchstaben ankündigte:
+„Natürlich. Ich muss ihm außerdem etwas sagen, schon lange.“
 
-**HEUTE ABEND: DAS PFAND DER MUTTER.**
-**Ein Schauspiel in drei Akten. Mit Tränen garantiert. Mit unseren eigenen Gesichtern nicht garantiert.**
+Das Theater stand mitten in der Stadt, eine rote Fassade, überladen mit goldenen Masken, die die Zungen herausstreckten. Zwei Türme, von denen einer schief hing. Über dem Eingang prangte ein Schild:
+
+**HEUTE ABEND: DAS PFAND DER MUTTER**
+*Ein Schauspiel in drei Akten. Mit Tränen garantiert.*
 
 „Das ist ein Scherz“, sagte Mira.
 
-„Das ist ein Haus Vael“, sagte Fenn. „Bei denen ist alles ein Scherz, bis jemand stirbt.“
+„Das ist das Haus Vael“, sagte Fenn. „Bei denen ist alles ein Scherz, bis jemand stirbt.“
 
 ---
 
-Der Zuschauerraum roch nach Samt, Staub und Schweiß. Die Logen waren voll von feinen Leuten, und im Parkett saßen die Arbeiter der Stadt, Schulter an Schulter, und tauschten Flaschen und Brote. Auf der Bühne wehte ein roter Vorhang, an dem Motten fraßen. Man sah, dass der Vorhang einmal prächtig gewesen war. Er hatte sein Pfand wohl auch gegeben.
+Der Zuschauerraum roch nach Samt, Staub und Schweiß. In den Logen saßen feine Leute, und im Parkett die Arbeiter der Stadt, Schulter an Schulter, mit Brot und Bierflaschen. Über der Bühne hing ein roter Vorhang, den die Motten gefressen hatten.
 
-Fenn führte sie an die Seite, wo eine kleine Loge im Halbdunkel lag. Er setzte sich in die hinterste Ecke und zog die Mütze tief ins Gesicht.
+Ein Platzanweiser in einer Livree, die ihm zu klein war, führte sie in eine Loge am Rand. Er hatte keinen Namen, das sah Mira an seinem Schild: *Nr. 14*. Viele der Angestellten trugen nur Nummern. In Luciens Theater arbeiteten vor allem Menschen, die ihre Namen beliehen hatten, hatte Fenn ihr unterwegs erklärt. Das war billig für sie und praktisch für ihn. Wer keinen Namen hat, kann nicht verklagt werden, nicht gesucht, nicht vermisst.
 
-„Du musst nicht hier sein“, sagte Mira.
+„Und du bist einer von ihnen“, sagte Mira.
 
-„Doch.“ Seine Stimme war rau. „Ich muss wissen, ob er es wagt.“
-
-„Wer?“
-
-„Lucien.“
+„Ich bin ein Freiberufler.“
 
 Der Vorhang hob sich.
 
-Zuerst war da nur ein Spiegel. Dann trat ein Schauspieler ins Licht, ein junger Mann in einem Seidenhemd, mit einem dunklen Haarschopf und einem Gesicht, das so ebenmäßig war, dass es fast künstlich wirkte. Das Publikum seufzte. Eine Frau in der ersten Reihe fiel in Ohnmacht und wurde diskret hinausgetragen, was offenbar zur Vorstellung gehörte.
+Zuerst kam ein Spiegel auf die Bühne, dann ein dicker Mann mit einem Papierbart, der den Pfandmeister spielte, einen Schurken, der Kinder in Schubladen sperrte. Das Publikum johlte. Es folgten ein Ballett aus tanzenden Münzen, ein Lied über die Tugend der Sparsamkeit, in dem alle Mitwirkenden falsche Zähne trugen, und ein Streit zwischen zwei Statisten in einem Pferdekostüm, der damit endete, dass das Hinterteil das Vorderteil verklagte.
 
-„Er ist der Star“, flüsterte Mira.
+Mira musste lachen, obwohl sie es nicht wollte. Es war ein bitteres, überraschtes Lachen. Alles war aufgeblasen, dreist und albern, und doch tat darunter etwas weh. Als der Hauptdarsteller sang: *Ich gab mein Lachen für ein Stück Brot, und jetzt hab ich Brot und kein Lachen*, merkte sie, dass Fenn neben ihr aufgehört hatte zu atmen.
 
-„Er ist *ich*“, sagte Fenn.
+„Ist das gut?“, flüsterte sie.
 
-Sie drehte sich zu ihm. Seine Hände umklammerten die Lehne.
-
-„Mein Gesicht“, sagte er. „Dieses da. Die Nase, der Kiefer, die kleine Narbe an der Augenbraue, die ich mir beim Kohleklauen geholt habe. Alles Teil des Pfands. Lucien hat es beliehen, und jetzt trägt es jeden Abend ein anderer. Sie nennen ihn den *Schönen Jungen von Vellmoor*. Ich habe seine Plakate gesehen. Ich habe nicht gewusst, dass er ausgerechnet das trägt.“
-
-Mira sah wieder auf die Bühne. Der junge Mann sprach in einem Vers, der sich reimte und schmerzte, von einer Mutter, die ihr Kind für ein Stück Brot hergab. Das Publikum lachte, an den richtigen Stellen, und weinte, an den richtigen Stellen. In der ersten Reihe schluchzte ein Mann in den Taschentuch-Ärmel. Der Schauspieler verbeugte sich nach jedem Satz, so, als säße ein Haken in ihm.
-
-„Er kann gar nichts“, flüsterte Fenn. „Er hat bloß mein Gesicht.“
-
-„Sie haben ihm eine Narbe aufgemalt“, sagte Mira. „Sieht aus wie ein Tintenfleck.“
-
-Fenn gab einen Laut von sich, halb Lachen, halb Würgen. „Danke. Das hilft tatsächlich.“
-
-Ein zweiter Schauspieler trat auf, mit einem prächtigen Bart und einer Stimme wie Donner. Er spielte den Pfandmeister, einen Bösewicht, der Kinder in Schubladen sperrte, was mit Gelächter quittiert wurde. Es folgten ein Ballett aus tanzenden Münzen, eine Szene mit einer sprechenden Waage, die von zwei Statisten in einem Kostüm gespielt wurde, und ein Lied über die Tugend der Sparsamkeit, in dem alle Mitwirkenden falsche Zähne trugen.
-
-Mira musste lachen, obwohl sie es nicht wollte. Es war ein bitteres, überraschtes Lachen. Alles war absurd, aufgeblasen, dreist, und doch spürte sie, wie unter dem Klamauk etwas wehtat. Als der Hauptdarsteller sang, *Ich gab mein Herz für einen Tag, und jeder Tag war zu schwer*, hielt sie die Luft an.
-
-„Ist das gut?“, fragte sie leise.
-
-„Es ist sehr gut“, sagte Fenn. „Das ist das Schlimme daran.“
+„Es ist sehr gut“, sagte er. „Das ist das Schlimme daran.“
 
 ---
 
 Im zweiten Akt wurde es dunkel.
 
-Das Licht ging aus. Eine einzelne Kerze brannte auf der Bühne. Dahinter erschien eine Frau in einem langen, hellen Kleid, und sie hatte kein Gesicht. Man sah nur eine glatte, weiße Maske, ohne Augen, ohne Mund.
+Auf der Bühne brannte nur eine Kerze. Dahinter erschien eine Frau in einem langen, hellen Kleid, ohne Maske, ohne Schminke, mit nassen Wangen. Sie war Mitte dreißig, nicht schön, aber mit einem Gesicht, das einen nicht losließ. Das Publikum, das eben noch gejohlt hatte, wurde still.
 
-„Das ist die Mutter“, flüsterte jemand hinter Mira. „Jetzt kommt die Stelle, bei der man nicht atmen darf.“
+„Ich habe ein Kind“, sagte sie.
 
-Die Frau auf der Bühne breitete die Arme aus. Sie sprach ohne Reim, in schlichten Worten, und der ganze Saal wurde still.
+Mira beugte sich vor.
 
-„Ich habe ein Kind“, sagte sie. „Ich habe es auf der Welt, und ich habe es im Arm. Es riecht nach Milch und nach etwas, für das es kein Wort gibt. Ich habe es nicht verdient. Nichts auf dieser Welt hat jemand verdient, und trotzdem liegt es hier.“
+„Es liegt in meinem Arm. Es riecht nach Milch und nach etwas, wofür es kein Wort gibt. Ich habe es nicht verdient. Nichts auf dieser Welt hat jemand verdient, und trotzdem liegt es hier.“
+
+Eine Stille ging durch den Saal. In der ersten Reihe schluchzte ein Mann.
+
+„Man hat mir gesagt, dass ich es retten kann. Dass die Waage es schützen wird, wenn ich ihr etwas gebe. Man hat mir gesagt, die Waage braucht jemanden, der sie hält. Jemanden, der nicht mehr gehen kann. Ich habe lange überlegt, was ich dafür geben will. Und dann habe ich begriffen, dass die Antwort nicht lautet: *etwas.* Die Antwort lautet: *mich.*“
 
 Mira merkte nicht, dass sie aufgestanden war.
-
-„Man hat mir gesagt, dass ich es retten kann“, fuhr die Frau fort. „Dass die Stadt es schützen wird, wenn ich ihr etwas gebe. Man hat mir gesagt, die Waage braucht jemanden, der sie hält. Jemanden, der nicht mehr weggehen kann. Ich habe lange überlegt, was ich dafür geben will. Und dann habe ich begriffen, dass die Antwort nicht lautet: *etwas*. Die Antwort lautet: *mich*.“
-
-Die Maske hob sich. Dahinter zeigte sich ein echtes Gesicht, eine Schauspielerin mit nassen Wangen. Im Saal weinte jemand laut. Mira hielt sich am Geländer fest, und ihre Knöchel knackten.
 
 „Ich bin Elena“, sagte die Schauspielerin. „Und ich werde nicht wiederkommen.“
 
 Ein einziger Ton von einer Geige. Dunkelheit.
 
-Als das Licht zurückkehrte, saß Lucien Vael neben Mira in der Loge.
+---
 
-Er hatte sich lautlos genähert. Sein Samtmantel schimmerte im Halbdunkel, und in seiner Hand drehte er eine kleine Maske aus Perlmutt, deren Augen aus schwarzem Glas waren.
+Als das Licht zurückkehrte, saß Lucien Vael in ihrer Loge.
 
-„Gefällt es Ihnen?“, fragte er leise. „Ich habe die Rolle selbst geschrieben. Es ist meine liebste Szene.“
+Er hatte sich lautlos genähert. Sein Samtmantel schimmerte im Halbdunkel, und in der Hand drehte er eine kleine Perlmuttmaske, deren Augenlöcher mit schwarzem Glas gefüllt waren. Er sah aus wie jemand, der gerne gut aussah und es sich nicht anmerken lassen wollte.
+
+„Gefällt es Ihnen?“, fragte er leise. „Ich habe die Rolle selbst geschrieben.“
 
 „Woher wissen Sie, was meine Mutter gesagt hat?“, fragte Mira. Ihre Stimme war schwach, aber ihre Hände waren zu Fäusten geballt. „Woher wissen Sie, *wie* sie es gesagt hat?“
 
-„Ich war dabei.“
+„Ich war dabei.“ Er klappte die Maske auf und zu, auf und zu. „Wir alle waren dabei. Das hat Ihnen die Waage nicht erzählt, nicht wahr? Vor siebzehn Jahren, im Hinterzimmer der Morrow-Bank. Cassian war sieben, sein Vater Grimald saß für ihn am Tisch. Ottoline war achtzehn und hielt das Protokoll. Brennas Vater, der alte Jonas Quint, kam mit einem Messer im Ärmel. Und ich war zwanzig, und mein Vater hatte mich zum Zuhören mitgebracht.“
 
-Lucien klappte die Maske auf und zu, auf und zu. „Wir alle waren dabei. Es war der Abend vor siebzehn Jahren, im Hinterzimmer der Morrow-Bank. Cassian war damals sieben, und sein Vater Grimald saß für ihn am Tisch. Ich war ein hübscher, ungeduldiger Junge. Ottoline hielt das Protokoll. Und Brenna, nun ja, die kam später dazu.“ Er lächelte, aber seine Augen blieben ernst. „Eure Mutter kam herein. Sie trug dich auf dem Arm. Sie legte einen Vertrag auf den Tisch und sagte: *Ich beende das. Ihr könnt mitmachen oder zusehen.*“
+„Was war da?“
+
+„Ihre Mutter kam herein. Sie trug Sie auf dem Arm. Sie legte einen Vertrag auf den Tisch und sagte: *Ich beende das. Ihr könnt mitmachen oder zusehen.*“
 
 „Was beenden?“
 
-„Die Schuld.“ Er seufzte. „Wissen Sie, Mira, die Waage ist ein Kredit. Jede Seele in dieser Stadt schuldet ihr etwas. Aber die Waage selbst hat auch eine Schuld. Eine Ur-Schuld, aus der Zeit, bevor es Vellmoor gab. Ihre Mutter wollte sie begleichen. Und sie hat uns erklärt, wie.“
+„Die Schuld.“ Er seufzte. „Die Waage ist ein Kredit, Mira. Jeder in dieser Stadt schuldet ihr etwas. Aber die Waage hat selbst eine Schuld, älter als wir alle. Ihre Mutter wollte sie begleichen, und sie wusste wie. Dann hat sie uns bitten lassen, es zu vergessen, Wort für Wort, und das haben wir getan. Es war ihr Wunsch. Sie wollte nicht, dass wir sie vermissen.“
 
-„Wie?“
+„Aber Sie haben Notizen.“
 
-„Das weiß keiner mehr.“ Er hob die Hände. „Wir haben es vergessen, jeder von uns, am nächsten Morgen. Das war Teil des Vertrags. Aber ich habe mir Notizen gemacht, wie jeder gute Schauspieler.“ Er klopfte auf seine Brusttasche. „Es fehlt nur der letzte Akt.“
+„Ich schreibe immer alles auf. Es ist mein Beruf.“ Er klopfte auf seine Brusttasche. „Es fehlt nur der letzte Akt.“
 
-Auf der Bühne rannte eine Gruppe als Münzen verkleideter Kinder im Kreis, während ein Orchester eine Polka spielte, so schief und so fröhlich, dass Mira beinahe lachte. In der Dunkelheit der Loge wurde ihr Gesicht heiß. Sie spürte etwas, das gleichzeitig Trauer und Wut und Hunger war.
+„Warum erzählen Sie mir das?“
 
-„Sie waren dabei, als sie in die Waage ging.“
+„Weil ich ein Interesse habe.“ Er lächelte, ohne die Zähne zu zeigen. „Ich möchte wissen, wie es endet. Und ich möchte, dass es sich richtig anfühlt. Ich habe vor neunzehn Jahren etwas verpfändet, das ich bis heute vermisse. Ich möchte einmal weinen.“
 
-„Wir haben zugesehen.“ Lucien sprach ruhig. „Wir hätten sie aufhalten können. Wir haben es nicht getan. Ich habe es lange bereut. Ich habe vieles verpfändet, aber das Bereuen lässt sich nicht beleihen.“
+Er sagte es so beiläufig, dass sie zuerst nicht verstand.
 
-Mira stand auf, zitternd. „Und ich? Ich war ein Baby. Was hat sie mit mir gemacht?“
+„Ich habe meine Rührung beliehen, mit achtzehn“, sagte er. „Das schien mir praktisch. Kein Liebeskummer, keine Trauer, keine kleinen Schmerzen. Ich wusste nicht, dass ich dann auch bei einem Lied nichts mehr spüre. Ich sehe Menschen weinen, jeden Abend, und ich verstehe sie nicht. Ich möchte es verstehen. Nur ein einziges Mal.“
 
-Lucien sah sie lange an. Zum ersten Mal wirkte er kein bisschen theatralisch.
+Auf der Bühne rannte eine Gruppe als Münzen verkleideter Kinder im Kreis, während ein Orchester eine Polka spielte, so schief und so fröhlich, dass Mira beinahe gelacht hätte.
 
-„Das ist der Teil, den ich nicht weiß“, sagte er. „Aber ich vermute, dass sie dich versteckt hat. Nicht vor uns. Vor etwas anderem.“
+„Das ist ein trauriger Wunsch“, sagte sie.
 
-In diesem Moment räusperte sich Fenn. Er hatte sich nicht gerührt, aber seine Stimme kam scharf aus dem Dunkel.
+„Ich nehme an, deshalb sage ich ihn nicht oft.“
 
-„Du hast meinen Namen nicht genannt.“
+---
 
-Lucien drehte sich um. Für einen Augenblick schien er ehrlich überrascht. „Fenn. Mein Lieber. Ich dachte, du erkennst dein eigenes Gesicht nicht mehr.“
+In diesem Augenblick klopfte der Platzanweiser. „Verzeihung, Herr Fenn. Draußen ist jemand, der Sie sprechen will.“
 
-„Gib es mir zurück.“
+„Wer?“
 
-„Das kann ich nicht.“
+„Ein Mädchen mit nassen Haaren. Sie sagt, es sei dringend.“
 
-„Du *kannst*. Du willst nur nicht.“
+Fenn warf Lucien einen kurzen, misstrauischen Blick zu. Dann stand er auf, ohne ein Wort, und verließ die Loge. Die Tür fiel hinter ihm zu.
 
-„Es gehört mir, solange ich es beliehen habe“, sagte Lucien weich. „Das ist ein ehrliches Geschäft. Aber …“ Er zögerte, und Mira sah, wie er abwog. „Aber ich bin bereit, es dir zu schenken. Für einen kleinen Gefallen.“
+Lucien lehnte sich zurück und sah ihm nach.
 
-Fenns Hände wurden ganz still.
+„Er ist ein guter Junge“, sagte er. „Ich habe ihm vor zwei Jahren Arbeit gegeben, als er nirgends mehr unterkam. Er schuldet mir hundertachtzig Taler, die er nie bezahlen wird. Das macht ihn sehr loyal.“
 
-„Bring mir morgen das Mädchen“, sagte Lucien freundlich. „Lebendig. Zur Waage. Und du bekommst dein Gesicht, deinen Namen und, wenn du willst, einen Platz im Ensemble.“
+„Warum hält er Ihnen die Treue?“
 
-Das Orchester spielte einen Tusch. Auf der Bühne stürzte der Darsteller des Pfandmeisters durch eine Falltür, was das Publikum mit Jubel quittierte.
+„Weil ich etwas habe, das er will.“ Er griff in seinen Mantel, zog ein kleines Kärtchen hervor und schob es ihr über den Rand der Loge. „Lesen Sie.“
 
-Mira sah Fenn an. Er sah sie an. Niemand sagte etwas.
+Es war ein gedrucktes Formular, ein Pfandschein, wie ihn die Waage ausstellte. Oben das Wappen, die Waagschale. Darunter, in sauberer Handschrift, eine Zeile:
 
-Dann nahm Fenn seine Mütze ab. Er hatte kein Gesicht, an das man sich erinnern konnte, aber Mira hatte versprochen, es sich zu merken, und sie merkte sich in diesem Augenblick die Linie seines Kiefers, die Spannung um seinen Mund, die winzige Bewegung, mit der er schluckte.
+*HAAS, EMIL. Gegenstand: Name. Beleihungswert: 60 Taler. Auslösung: 180.*
 
-„Nein“, sagte er.
+„Emil“, sagte Mira leise.
 
-„Denk darüber nach“, sagte Lucien und stand auf. „Die Nacht ist lang. Und hinter dir sitzt ein Mädchen, das sich nicht einmal erinnern kann, warum es dich mögen sollte.“
+„Das kann er nicht lesen“, sagte Lucien. „Und auch nicht hören. Es ist wie bei den meisten, die ihren Namen beliehen haben: Er rutscht ihnen aus dem Kopf. Er weiß, dass er einen hatte. Er weiß nicht mehr, welchen. Ich habe ihn seit zwei Jahren hier.“
 
-Er verbeugte sich vor ihnen beiden und ging.
+„Und das nutzen Sie aus.“
 
-Auf der Bühne trat der Darsteller mit Fenns Gesicht in den Lichtkegel. Er lächelte, ein breites, grausames Lächeln, das über seine ganzen Züge rutschte. Das Publikum lachte, es war ein Bösewichtslächeln, es gehörte zur Rolle. Mira hörte, wie Fenn neben ihr aufhörte zu atmen.
+„Natürlich nutze ich das aus. Ich bin ein Geschäftsmann.“ Er nahm das Kärtchen zurück. „Aber ich werde Ihnen etwas anbieten, Fräulein Kessel. Lassen Sie sich morgen Nacht von mir zur Waage bringen. Lebend. Dann bekomme ich meinen Wunsch, und Fenn bekommt seinen Namen von mir geschenkt. Ohne Gegenleistung.“
 
-„Das Lächeln“, flüsterte er. „Das ist seins. Mein Vater hat es mir mitgegeben, als ich das Gesicht abgab. Sie spielen es nach. Sie spielen *ihn*.“
+„Sie wollen, dass ich mich selbst abliefere?“
 
-Mira legte ihre kalte Hand über seine. Er zitterte.
+„Ich will, dass Sie leben.“ Er lächelte, ohne Spott. „Und ich will meinen Wunsch. Das lässt sich verbinden.“
 
-„Wir gehen“, sagte sie.
+„Nein.“
 
-„Ich wollte sehen, ob er es wagt“, sagte Fenn tonlos. „Er wagt es.“
+„Denken Sie darüber nach. Die Nacht ist lang. Und der Junge, der da draußen steht, hat nichts, womit er Sie je bezahlen könnte. Wenn Sie ihn mögen, wissen Sie jetzt, was es kostet.“
 
-Sie zogen ihn aus der Loge, durch einen Gang voller Kostüme und Perücken, vorbei an Garderoben, aus denen Gelächter und Parfüm drangen. Sie fanden eine Hintertür, und als sie hindurch waren und im Regen standen, stand Fenn einen Moment still und ließ sich nass regnen.
+Er stand auf, verbeugte sich vor ihr, dann vor der Bühne, und ging.
 
-Dann sagte er, sehr leise: „Mira. Wenn ich dir etwas gestehen müsste. Etwas Schlimmes. Würdest du es hören wollen?“
+---
 
-Sie sah ihn an, diesen Jungen ohne Gesicht, der die ganze Nacht neben ihr gewacht hatte.
+Fenn kam zurück, bleich, mit leeren Händen.
 
-„Nicht heute“, sagte sie. „Heute will ich nur, dass wir überleben.“
+„Es war Brenna“, sagte er. „Sie hat mir gesagt, dass wir in einer Stunde in der Bank sein müssen. Der Tresor. Der Vertrag deiner Mutter.“
 
-Er nickte. Es sah aus, als sei er erleichtert und als schäme er sich dafür.
+„Was hat Lucien dir angeboten?“
 
-Hinter ihnen, über der Stadt, schlug die Glocke. Elfmal.
+Er sah sie an. „Wieso?“
 
-Noch eine Stunde bis zur zweiten Mitternacht. Noch eine Stunde, bis Mira Kessel in den Tresor der Morrow-Bank einbrechen musste.
+„Ich frage nur.“
 
-\newpage
+Er schwieg. Auf der Bühne trat der Darsteller des Pfandmeisters durch eine Falltür, und das Publikum jubelte. Fenn sah zur Bühne hinunter, nicht zu ihr.
 
-# 13
-
-## Ein Brief, den niemand liest
-
-Es gibt eine Art Einsamkeit, die man nur kennt, wenn man jeden Tag ein Gesicht hat, das niemand behalten kann.
-
-Fenn saß auf einer Kiste hinter dem Theater Vael, im Schatten einer Regenrinne, und rauchte. Er hatte Mira bei Brenna abgeliefert, mit der Behauptung, er müsse noch etwas klären, und sie hatte genickt, ohne zu fragen, und das war schlimmer gewesen als jede Frage. Es war halb zwölf. In dreißig Minuten würden sie in die Morrow-Bank einbrechen. Er hatte zugesagt, ohne nachzudenken, so wie er immer allem zustimmte, wenn jemand ihn anlächelte.
-
-Die Hintertür des Theaters ging auf. Ein junger Mann trat heraus, streckte sich, rieb sich den Nacken und zündete sich eine Zigarette an. Er trug noch das Seidenhemd aus dem ersten Akt, ein bisschen schweißnass, und sein Gesicht glänzte im Schein des Streichholzes.
-
-Es war Fenns Gesicht. Und es lächelte ihn an.
-
-„Hallo“, sagte der Junge. „Sie stehen im Regen.“
-
-„Ich stehe unter einer Rinne.“
-
-„Das ist dasselbe.“ Er trat näher, und Fenn sah, dass er jünger war, als er auf der Bühne gewirkt hatte. Vielleicht neunzehn. Die Narbe an der Augenbraue war aufgemalt, sie verlief an einer Stelle zu weit nach links. „Ich kenne Sie. Sie waren in der Loge. Mit dem Mädchen.“
-
-„Möglich.“
-
-„Sie hat mich angesehen, als hätte ich etwas gestohlen.“ Der Junge lachte, nervös, und rieb sich den Hals. „Ich hab’s auch. Ich weiß.“
-
-Fenn musterte ihn. „Wie heißt du?“
-
-„Alois.“
-
-„Wo kommst du her?“
-
-„Aus dem Waisenhaus am Kanal. Lucien hat mich mit fünfzehn rausgeholt.“ Er blies Rauch in den Regen. „Er sagt, ich habe ein Gesicht, das das Publikum liebt. Er sagt, ich sei ein Naturtalent. Ich glaube, er meint, dass ich dumm genug bin, es nie zu hinterfragen.“
-
-„Und?“
-
-„Ich hinterfrage es seit einem halben Jahr.“ Er sah ihn an, plötzlich sehr ernst. „Jedes Mal, wenn ich in den Spiegel schaue, sehe ich jemanden, den es nicht gibt. Ich weiß nicht mehr, wie meine eigene Nase aussah. Ich habe sie nie verpfändet. Aber ich vergesse sie.“
-
-Fenn sah in sein eigenes Gesicht, in das Gesicht, das er seit drei Jahren nicht mehr gesehen hatte, und er spürte etwas in seiner Brust, das er nicht erwartet hatte. Es war kein Zorn. Es war Mitleid.
-
-„Das ist meins, weißt du“, sagte er. „Das Gesicht.“
-
-„Ich hab’s mir gedacht.“ Alois ließ den Kopf hängen. „Es tut mir leid. Ich wusste nicht, dass jemand es zurückwill.“
-
-„Du kannst nichts dafür.“
-
-„Doch. Ich lasse mich für Geld anstarren.“ Er lächelte schief, mit Fenns Lächeln, das Fenn so oft vor dem Spiegel geübt hatte. „Aber ich würde es dir sofort geben, wenn ich könnte. Ich *hasse* es. Es gehört mir nicht.“
-
-„Kannst du nicht.“
-
-„Nein. Ich weiß.“
-
-Sie schwiegen. Der Regen tropfte von der Rinne und lief in einem dünnen Faden über Fenns Mütze. Aus dem Theater drang gedämpfter Applaus, ein Orchester, ein Lachen, das aufstieg und wieder fiel.
-
-„Weißt du, was Lucien will?“, fragte Alois leise.
-
-„Er will weinen.“
-
-„Er will mehr als das.“ Der Junge sah sich um, ob jemand lauschte. „Er hat mir erzählt, dass er die Waage kippen will. Heimlich. Er sagt, es gebe nur einen Weg, wirklich etwas zu fühlen, und das sei, alles zurückzubekommen. Er hat das Mädchen beobachten lassen. Er weiß, wo ihr schlaft. Er weiß, dass ihr heute Nacht in die Bank einbrecht.“
-
-Fenns Magen drehte sich. „Woher?“
-
-„Er hat Leute überall.“ Alois sah ihn mitleidig an. „Er hat dir ein Angebot gemacht, nicht wahr? Dein Gesicht gegen das Mädchen.“
-
-„Ja.“
-
-„Er hat es mir auch gemacht. Für meinen Namen. Und ich habe ihn abgelehnt.“
-
-„Warum?“
-
-„Weil sie mich einmal angesehen hat“, sagte Alois einfach. „Während der Vorstellung. Sie hat nicht gelacht und nicht geweint. Sie hat mich nur angesehen, als wäre ich jemand. Das war das erste Mal seit Jahren.“
-
-Fenn rauchte schweigend. Er sah die Glut an, die im Regen zischte.
-
-„Wenn ich dir einen Rat geben darf“, sagte Alois. „Und das darf ich nicht, ich bin dreiundzwanzigster Statist in diesem Stück: Tu es nicht. Nimm das Angebot nicht an. Ein Gesicht ist kein Gesicht, wenn man es für etwas Schlimmes bekommt.“
+„Er hat mir meinen Namen angeboten“, sagte er dann. „Wenn ich dich bringe. Heute, morgen, wann auch immer.“
 
 „Ich weiß.“
 
-„Und trotzdem hast du überlegt.“
+„Du …“ Er drehte sich zu ihr. „Du weißt es?“
 
-„Ja.“
+„Er hat es mir gerade gesagt.“
 
-Alois legte ihm die Hand auf die Schulter, kurz, ungeschickt. „Das ist keine Schande“, sagte er. „Ich auch.“ Dann trat er zurück in die Tür, winkte mit der Zigarette und verschwand im Dunkeln des Theaters.
+Fenn atmete aus. Er lachte, kurz und erschöpft, und rieb sich mit der Hand über das Gesicht.
 
-Fenn blieb allein zurück.
+„Dann habe ich es dir nicht erzählen müssen.“
+
+„Doch. Du hättest es tun sollen.“
+
+„Ich weiß.“ Er sah sie an, und seine Augen waren ruhig. „Ich habe darüber nachgedacht, vor zwei Tagen, als er mir das Angebot machte. Ich habe lange darüber nachgedacht. Und dann habe ich dich getroffen, und es war nicht mehr so einfach.“
+
+„Warum?“
+
+„Weil du mir fünf Taler gegeben hast, ohne mit der Wimper zu zucken, obwohl du nicht wusstest, ob ich dich beklaue.“ Er lächelte schief. „Das habe ich noch nie erlebt. Ich habe Menschen gesehen, die ihr Leben für Geld verkauft haben. Aber dass jemand freiwillig etwas gibt, einfach so, ohne zu rechnen … das ist … ich weiß nicht, wie ich das nennen soll.“
+
+„Dumm“, sagte Mira.
+
+„Schön.“
+
+Sie sah ihn an. Er stand da, mit der Mütze in der Hand, unter den goldenen Masken, die von der Decke grinsten, und auf der Bühne sang jemand ein Lied über Brot.
+
+Dann nahm sie seine Hand, ohne nachzudenken, und sagte: „Gehen wir.“
+
+Draußen schlug die Glocke elfmal. In einer Stunde war Mitternacht, und in dieser Stunde wollte Mira Kessel in den Tresor der Morrow-Bank einbrechen.
+
+
+# Kapitel 13: Ein Brief, den niemand liest
+
+Fenn stand im Regen vor dem Theater und hatte das Gefühl, dass jemand ihm einen Stein in die Hosentasche gelegt hatte.
+
+Brenna hatte ihn nicht gerufen. Das hatte er sich ausgedacht, als er hörte, dass Lucien ihn aus der Loge haben wollte, um mit dem Mädchen allein zu sein. Er war zur Tür gegangen und hatte den Platzanweiser gebeten, Mira etwas auszurichten, und dann stand er draußen, mit leeren Händen, und überlegte, was er eigentlich vorhatte.
+
+Es war halb zwölf. In einer halben Stunde würden sie in die Bank einbrechen.
+
+Er zündete eine Zigarette an. Der Regen löschte sie sofort. Er zündete sie noch einmal an, und sie ging wieder aus, und er warf sie in den Rinnstein.
+
+*Lucien weiß, dass ich zögere*, dachte er. *Er hat es mir angesehen.*
+
+Er hatte das Angebot vor zwei Tagen bekommen, in Luciens Büro, über einer Tasse Tee mit Rum. Luciens Stimme war freundlich gewesen. *Wenn je ein Mädchen namens Kessel zur Waage kommt, bringst du sie mir. Dafür bekommst du, was du willst.* Er hatte genickt. Er hatte gedacht: *Das passiert nie.* Und dann war es passiert, heute Morgen, auf einem Platz voller Menschen, mit einem Mädchen, das ihm am Handgelenk festhielt und ihn ansah, als wüsste sie genau, was er vorhatte.
+
+Sie hatte ihm die fünf Taler gegeben. Er hatte die Münzen noch in der Tasche, drei davon. Zwei hatte er für Brot ausgegeben, das er nicht gegessen hatte, weil er es einem Hund gegeben hatte.
+
+Das war das Schlimmste. Er hatte nicht einmal einen guten Grund.
 
 ---
 
-Er schrieb den Brief im Schein einer Straßenlaterne, auf der Rückseite eines Programmzettels, den jemand weggeworfen hatte.
+Er setzte sich auf eine umgedrehte Kiste unter dem Vordach und zog das Papier hervor, das ihm der Platzanweiser zugesteckt hatte: ein Theaterprogramm, auf der Rückseite leer. Er hatte einen Stift. Er hatte keine Ahnung, was er schreiben sollte.
 
 *Mira,*
 
-*ich weiß nicht, warum ich das schreibe. Vielleicht, weil du es nie lesen wirst. Vielleicht, weil es das Einzige ist, was ich noch ehrlich kann.*
+*ich fange noch einmal an.*
 
-*Ich habe dich belogen. Nicht über Dinge, die du fragen würdest. Über das Eine. Ich habe dir nicht gesagt, dass ich dir von Anfang an helfen wollte, weil ich etwas von dir wollte. Ich wollte, dass du mir mein Gesicht zurückkaufst. Das war der Handel, den du mir vor einer Nacht angeboten hast, bevor du alles vergessen hast. Ich habe ihn angenommen.*
+*Ich muss dir etwas sagen, und ich werde es nicht übers Herz bringen, es dir ins Gesicht zu sagen, also schreibe ich es auf. Das ist feige. Ich weiß.*
 
-*Aber das ist nicht der Grund, warum ich geblieben bin.*
+*Lucien Vael hat mir angeboten, meinen Namen zu schenken, wenn ich dich zu ihm bringe. Ich habe vor zwei Tagen „ja“ gesagt. Ich habe nicht daran gedacht, dass es dich geben könnte. Dass du eine bist, die man mag.*
 
-*Ich bin geblieben, weil du in der ersten Nacht auf dem Dach zu mir gesagt hast: „Ich habe zum ersten Mal in meinem Leben jemanden getroffen, der keine Angst vor mir hat.“ Du hast es nicht so gesagt, aber du hast es gemeint. Und ich habe gemerkt, dass du es warst, die Angst hatte. Und ich habe mich gefragt, ob es jemals jemanden gegeben hat, der dir gesagt hat, dass das in Ordnung ist.*
+*Ich habe in meinem Leben viele Menschen angelogen, aber meistens aus Hunger. Dich anzulügen ist etwas anderes. Es fühlt sich an wie Schlucken, wenn man erkältet ist.*
 
-*Ich wollte es dir sagen. Es ist in Ordnung.*
+*Du hast mir fünf Taler gegeben, ohne mich zu kennen, und gesagt: „Dann sind es sehr gute Taler.“ Niemand hat je so mit mir gesprochen. Meine Mutter vielleicht. Aber da war es zu spät.*
 
-*Es ist in Ordnung, Angst zu haben. Es ist in Ordnung, zu zögern. Es ist in Ordnung, zu verlieren, was man nicht festhalten kann. Ich weiß, wovon ich rede. Ich habe mein ganzes Leben damit verbracht.*
+*Also: Ich habe nicht vor, dich zu verraten. Aber ich weiß nicht, ob ich es wirklich nicht tue. Das ist das Ehrliche. Ich bin kein Mensch, auf den man bauen kann. Ich habe es nie sein müssen.*
 
-*Ich werde dir wehtun. Das weiß ich, bevor ich es tue. Das ist das Schlimmste daran. Ich bin ein Feigling mit gutem Willen, und das ist die gefährlichste Sorte.*
+*Wenn es doch passiert, dann hast du es hier. Dann weißt du, dass ich es nicht wollte.*
 
-*Wenn ich es nicht schaffe, wiedergutzumachen, was ich tue: Verzeih mir. Oder auch nicht. Aber merk dir mein Gesicht. Gerade Nase. Der Mond an der Augenbraue. Das schiefe Lächeln.*
-
-*Ich glaube, es ist das Einzige, was ich dir je geben konnte.*
+*Und falls mir etwas zustößt: Nenn mich Fenn. Es ist nicht mein richtiger Name, aber es ist der erste, den ich mir selbst gegeben habe. Ich habe mir damals überlegt, wie jemand heißen müsste, der noch einmal von vorn anfängt. Ich fand, Fenn klingt nach Nebel und nach einem Anfang. Ich mag ihn.*
 
 *F.*
 
-Er las ihn zweimal. Dann faltete er ihn zusammen und steckte ihn in die Brusttasche seines Mantels, neben das kleine Bündel Papier, das er schon die ganze Zeit trug. Das war die Nachricht an Lucien.
+Er las es zweimal. Dann faltete er den Zettel zusammen und steckte ihn in das Futter seiner Mütze, wo er schon einmal Geld versteckt hatte, damals, als er noch bei seiner Mutter wohnte. Er würde ihn Mira geben. Heute oder morgen oder wenn alles vorbei war.
 
-Er hatte sie nicht geschrieben. Er hatte nur die Zeile gewählt, die dazugehörte, und er hatte sie hundertmal im Kopf gesprochen, damit sie klang, wie sie klingen sollte: ruhig, sachlich, ohne Gefühl.
-
-*Die Morrow-Bank. Mitternacht. Hintereingang.*
-
-Es war fast nichts. Vier Worte. Er hatte in seinem Leben schon längere Rechnungen bezahlt.
-
-Auf dem Platz vor dem Theater stand ein Botenjunge in einer Blechmütze und trat gegen einen Stein. Fenn winkte ihn heran, drückte ihm eine Münze in die Hand und das Papier dazu.
-
-„Ins Theater“, sagte er. „An Herrn Vael persönlich.“
-
-Der Junge nickte, sah ihn an, kratzte sich am Kopf und fragte: „Wer soll ich sagen, dass es war?“
-
-„Niemand.“
-
-„Das ist kein Name.“
-
-„Ich habe keinen.“ Fenn lächelte, schief, mit dem Lächeln seines Vaters. „Sag, es war ein Junge ohne Gesicht.“
-
-Der Bote rannte los. Fenn sah ihm nach, bis er hinter der Ecke verschwand. Dann blieb er stehen, mit leeren Händen, im Regen, und hörte seinen eigenen Atem.
-
-*Es ist nur ein Gesicht*, sagte er sich. *Es ist nur ein Gesicht. Es ist es nicht wert.*
-
-Aber er wusste es besser.
+*Wenn alles vorbei war.* Er hörte, wie das klang. Als hätte er schon verloren.
 
 ---
 
-Als er auf das Schiff zurückkam, stand Mira an der Reling. Sie sah in den Kanal, die Arme um den Körper geschlungen, und drehte sich um, als sie ihn hörte.
+Als er zurück in die Loge kam, stand Mira am Geländer und sah auf die Bühne. Auf der Bühne trat der Darsteller des Pfandmeisters durch eine Falltür, und das Publikum jubelte. Er blieb stehen, ein paar Schritte hinter ihr. Sie hatte die Hände auf das Geländer gelegt. Ihre Schultern waren sehr gerade.
 
-„Du bist spät“, sagte sie.
+„Er hat dir mein Angebot erzählt“, sagte er.
 
-„Ich wollte spazieren.“
+„Ja.“
 
-„Im Regen?“
+„Ich wollte es dir sagen.“
 
-„Ich mag Regen.“ Er stieg an Bord, trat neben sie und sah ins Wasser, in dem die Lichter der Stadt zerflossen. „Ich weiß, wie es ist, wenn man keine Wahl hat. Ich wollte nur sicher sein.“
+„Ich weiß.“
 
-„Sicher wovon?“
+„Nein, du weißt es nicht. Ich wollte es dir sagen, seit heute Morgen. Ich hab’s nicht geschafft.“
 
-„Dass ich mich richtig entschieden habe.“
+Sie drehte sich um. Ihr Gesicht war ruhig, ohne Vorwurf, und er verstand nicht, warum es ihm wehtat.
 
-Sie sah ihn an. Sie war so klein, so zerbrechlich in dem geliehenen Mantel, mit einem Zittern in den Fingern, das nicht nur von der Kälte kam. Er hätte alles gegeben, ihr zu sagen, was er getan hatte. Er hätte alles gegeben, die Nachricht zurückzuholen, den Jungen einzufangen, das Papier zu zerreißen.
+„Du hast gesagt, du wolltest mir helfen“, sagte sie. „Und dass du etwas willst.“
 
-Stattdessen sagte er: „Du solltest schlafen.“
+„Ja.“
 
-„Du auch.“
+„Das ist ehrlich genug.“
 
-„Ich schlafe nie.“
+„Mira …“
 
-„Das ist ungesund.“
+„Ich habe kein Mitleid mit dir“, sagte sie, und es klang fast freundlich. „Du hast einen Namen verloren, den du zurückhaben willst. Das ist kein Verbrechen. Ich würde es auch wollen. Aber wenn du mich Lucien bringst, wirst du dich dafür hassen, und das kann ich nicht verantworten.“
 
-„Das ist mein Beruf.“
+Fenn lachte, kurz und nass. „Das ist ein sehr merkwürdiger Grund.“
 
-Sie lachte, kurz, und er hörte, wie sich in diesem Lachen etwas löste. Dann, ganz leise, ohne ihn anzusehen, sagte sie:
+„Es ist der einzige, den ich habe.“
 
-„Fenn? Was auch immer du vorhast. Ich habe es schon vergeben.“
+Er stand da, mit der Mütze in der Hand, in der der Brief steckte, und er hätte ihn ihr in diesem Augenblick geben können. Er hätte nur den Arm ausstrecken müssen.
 
-Er erstarrte.
+Aber im Parkett tobte das Publikum, die Falltür schlug zu, der Darsteller verbeugte sich, und der Moment ging vorüber, wie ein Boot, das man nicht zu fassen bekommt.
 
-„Ich weiß nicht, was es ist“, sagte sie. „Ich weiß nur, dass du heute Abend dein Gesicht auf einer Bühne gesehen hast, und dass du nicht weggelaufen bist. Du hast es ausgehalten. Menschen, die so etwas aushalten, tun manchmal Dinge, die sie später bereuen. Aber sie bereuen sie.“
+„Wir müssen los“, sagte er. „Die Bank.“
 
-Fenn atmete aus. Es kam als ein Zittern heraus, ein Schluchzer, den er nicht unterdrücken konnte.
+„Ja.“
 
-„Danke“, sagte er.
+Sie gingen. In der Tür drehte Mira sich noch einmal um, sah ihn an, wie man jemanden ansieht, den man nicht festhalten kann, und sagte nur: „Danke, dass du es gesagt hast.“
 
-„Bedank dich nicht.“ Sie lächelte, müde und schief. „Das ist keine Auszeichnung. Das ist ein Fluch.“
+Er hatte es nicht gesagt. Lucien hatte es für ihn getan. Aber das hatte sie nicht gefragt.
 
-Er nahm den Brief aus der Brusttasche. Er sah ihn an, das zerknitterte Blatt mit der kleinen, engen Schrift, und für einen Augenblick wollte er ihn ihr geben. Er wollte sagen: *Lies das. Lies das und hass mich.*
+Draußen regnete es noch immer. Die Glocke schlug. Fenn setzte sich die Mütze auf, mit dem Brief darin, und folgte ihr in die Nacht, und hatte, zum ersten Mal in seinem Leben, das Gefühl, etwas verloren zu haben, das er nie besessen hatte.
 
-Aber dann sah er in ihr Gesicht, in ihre Augen, die so müde waren und trotzdem noch hofften, und er steckte das Papier zurück in die Tasche.
 
-*Später*, dachte er. *Wenn ich es wiedergutgemacht habe. Dann zeige ich ihr alles.*
-
-Er wusste nicht, dass es kein Später geben würde.
-
-Er wusste nur, dass er den Brief nie abgeben würde, und dass sie ihn erst Tage später finden würde, versteckt im Futter seiner Mütze.
-
-Aber das wusste er nicht.
-
-Er wusste nur, dass der Regen aufhörte. Und dass die Glocke schlug. Und dass es Zeit war, zu gehen.
-
-\newpage
-
-# 14
-
-## Das Kleingedruckte
+# Kapitel 14: Das Kleingedruckte
 
 Die Morrow-Bank hatte keine Fenster. Das fiel Mira zuerst auf. Ein Gebäude, das alles besaß, was in Vellmoor Wert hatte, und dessen Fassade aus nacktem grauem Stein bestand, ohne Verzierung, ohne Tür, nur mit einem schmalen Messingschild in der Silbergasse:
 
@@ -2304,17 +2394,17 @@ Mira las. Die Worte waren klar. Zu klar. Ihr Herz schlug laut.
 
 „Weiter“, flüsterte Fenn.
 
-*§ 4. Elena Kessel stellt zudem ihre Tochter, Mira Kessel, unter den Schutz der Waage. Da das Kind bei der Geburt eine tödliche Krankheit trägt, die kein Heiler in Vellmoor kurieren kann, verpfändet die Mutter den Tod ihrer Tochter. Dieser Tod verbleibt in der Waage, bis das Gegengewicht seine Aufgabe erfüllt hat oder die Waage gekippt wird.*
+*§ 4. Elena Kessel stellt zudem ihre Tochter, Mira Kessel, unter den Schutz der Waage. Da das Kind bei der Geburt eine Krankheit trägt, die kein Heiler in Vellmoor kurieren kann, verpfändet die Mutter diese Krankheit. Sie verbleibt in der Waage, bis das Gegengewicht seine Aufgabe erfüllt hat oder die Waage gekippt wird.*
 
 Mira hörte auf zu atmen.
 
-*§ 5. Kippt die Waage, so wird jedes Pfand an seinen Ursprung zurückgegeben. Dies schließt den Tod der Tochter ein.*
+*§ 5. Kippt die Waage, so wird jedes Pfand an seinen Ursprung zurückgegeben. Dies schließt die Krankheit der Tochter ein.*
 
 Der Saal um sie herum war sehr still geworden. Die flüsternden Klauseln waren verstummt.
 
 „Ich verstehe nicht“, sagte Brenna. „Was heißt das?“
 
-„Das heißt“, sagte Mira, und ihre Stimme war eigenartig ruhig, „dass ich seit siebzehn Jahren *nicht sterben kann*. Weil meine Mutter meinen Tod in einer Schublade eingeschlossen hat.“
+„Das heißt“, sagte Mira, und ihre Stimme war eigenartig ruhig, „dass ich seit siebzehn Jahren nur lebe, weil meine Mutter meine Krankheit in einer Schublade eingeschlossen hat.“
 
 „Mira“, sagte Fenn.
 
@@ -2362,11 +2452,8 @@ Er hob die Kerze. Die Flamme, die plötzlich daran brannte, war nicht rot und ni
 
 Im Tresor der Morrow-Bank erstarb jedes Flüstern. Dann stürzten die Papiere ein, alle auf einmal, wie ein Gebirge aus Schnee.
 
-\newpage
 
-# 15
-
-## Die schwarze Flamme
+# Kapitel 15: Die schwarze Flamme
 
 Papier kann töten. Das wusste Mira, seit sie sich als Kind an einer Seite geschnitten hatte und drei Tage lang nicht sprechen konnte, weil die Wunde so wehtat. Sie hatte aber nie gewusst, wie es ist, wenn ein ganzes Gebirge davon auf einen niederstürzt.
 
@@ -2458,7 +2545,7 @@ Sie setzte sich auf einen Stuhl, sehr gerade, als hielte sie etwas Zerbrechliche
 
 „Wie lange hat sie noch?“, fragte Brenna. „Die Kerze?“
 
-Mira hob den Zettel aus ihrer Tasche, den sie seit zwei Tagen nicht losgelassen hatte, und strich ihn glatt. Dahinter, auf der Rückseite, in feiner, hastiger Schrift, standen Worte, die sie vorher nicht gesehen hatte.
+Mira zog den Brief ihrer Mutter aus der Tasche, den sie seit zwei Tagen nicht losgelassen hatte, und strich ihn glatt. Auf der Rückseite, die sie eben noch leer gesehen hatte, standen Worte in feiner, hastiger Schrift, so frisch, dass die Tinte noch glänzte.
 
 *Die Flamme brennt, bis die dritte Mitternacht schlägt. Dann ist sie aus, und mit ihr alles andere. Es gibt nur eine Möglichkeit, sie zu löschen: Ein Mensch muss freiwillig an ihre Stelle treten.*
 
@@ -2466,7 +2553,7 @@ Mira hob den Zettel aus ihrer Tasche, den sie seit zwei Tagen nicht losgelassen 
 
 *Du darfst es nicht zulassen.*
 
-Mira ließ den Zettel sinken. Ihr Magen war eine kalte Faust.
+Mira ließ den Brief sinken. Ihr Magen war eine kalte Faust.
 
 Fenn war neben sie getreten. Er sah ihr über die Schulter und las, sehr langsam, so wie man einen Brief liest, den man nicht lesen will. Dann sagte er leise:
 
@@ -2478,11 +2565,11 @@ Fenn war neben sie getreten. Er sah ihr über die Schulter und las, sehr langsam
 
 Sie sah ihn an. Er hatte die Mütze abgenommen. Sie erkannte die Linie seines Kiefers, die Spannung um seinen Mund, und zum ersten Mal, seit sie ihn getroffen hatte, wirkte er völlig ungeschützt.
 
-„Nach dem Theater“, sagte er. „Als du mit Brenna geredet hast. Ich bin eine halbe Stunde weggegangen. Ich habe Lucien eine Nachricht geschickt. Ich habe ihm geschrieben, wo wir heute Nacht sein würden.“
+„Heute Morgen“, sagte er. „Bevor ich dich auf dem Platz getroffen habe. Lucien hat von mir verlangt, dass ich ihm jeden Tag melde, was in der Stadt passiert. Ich habe ihm einen Boten geschickt: *Ein Mädchen namens Kessel ist bei der Waage.* Das war alles. Ich wusste nicht, wer du bist.“
 
 Die Küche war sehr still.
 
-„Ich wollte es nicht“, sagte er. „Ich habe es hundertmal wieder gelöscht. Aber ich habe sein Gesicht gesehen, dein Gesicht, mein Gesicht, auf der Bühne, und ich habe gedacht: *Wenn ich es zurückhabe, kann ich eine Nacht lang jemand sein.* Ich habe nicht daran gedacht, was das für dich bedeutet.“ Er schluckte. „Ich habe es abgeschickt. Und dann bin ich zu dir zurückgekommen und habe so getan, als wäre nichts.“
+„Danach habe ich dich kennengelernt“, sagte er. „Und ich habe nicht gewusst, wie ich es zurücknehmen soll. Seitdem hat er jemanden an unseren Fersen. Ich habe es bemerkt, im Theater, auf dem Weg hierher. Ich habe gedacht, ich kann sie abschütteln. Ich habe es dir nicht gesagt, weil ich Angst hatte, dass du dann gehst.“
 
 „Wie lange?“, fragte Mira.
 
@@ -2498,11 +2585,8 @@ Die Küchentür flog auf. In der Öffnung standen sechs Gestalten mit weißen Po
 
 „Verzeihen Sie die Störung“, sagte Lucien Vael. „Das Stück verlangt nach einem Finale.“
 
-\newpage
 
-# 16
-
-## Was man für Mitleid bekommt
+# Kapitel 16: Was man für Mitleid bekommt
 
 „Ich habe immer gesagt, das Schönste am Theater ist der zweite Auftritt“, sagte Lucien Vael. „Wenn alle schon glauben, es sei vorbei.“
 
@@ -2602,7 +2686,7 @@ Fenn stand vor ihr, mit ausgebreiteten Armen, die Mütze war ihm vom Kopf gefall
 
 Die Maske zog die Klinge zurück. Er knickte ein. Mira fing ihn auf, ohne zu zögern, ohne zu zittern, und legte ihn auf den Boden, zwischen Mehl und Blut.
 
-Sie sah ihn an. Sie sah das Blut, das sich in seinem Mantel ausbreitete. Sie sah das gesichtslose Gesicht, das sich ihr zuwandte. Sie wusste, was sie fühlen *sollte*.
+Sie sah ihn an. Sie sah das Blut, das sich in seinem Mantel ausbreitete. Sie sah sein blasses Gesicht, das sich ihr zuwandte. Sie wusste, was sie fühlen *sollte*.
 
 Und sie fühlte nichts.
 
@@ -2650,11 +2734,8 @@ Dann ging die Sonne auf.
 
 Und alles, was Mira Kessel in den letzten Stunden nicht gefühlt hatte, kam zurück, in einer einzigen Welle.
 
-\newpage
 
-# 17
-
-## Der Morgen danach
+# Kapitel 17: Der Morgen danach
 
 Es war das Geräusch, das sie zuerst hörte.
 
@@ -2732,7 +2813,7 @@ Er schloss die Augen. Eine Träne lief ihm seitlich über die Schläfe und ins H
 
 Am Nachmittag, als der Regen aufhörte und eine dünne Sonne über die Dächer kroch, saßen sie alle in der Schneiderei zusammen und taten, was Menschen tun, wenn sie wissen, dass es der letzte Tag sein könnte: Sie aßen. Odile hatte aus dem Nichts einen Eintopf gezaubert, mit Kartoffeln und Speck, und alle löffelten wortlos. Brenna zum ersten Mal ohne Spott. Ottoline Morrow in ihrem grauen Kostüm, mit der Mappe neben sich auf dem Boden, aus der ein kaum wahrnehmbarer schwarzer Schimmer sickerte.
 
-„Wir haben bis Mitternacht“, sagte Ottoline schließlich und legte den Löffel ab. „Das ist eine einfache Rechnung. Ich halte die Flamme. Sie wird schwächer, wenn ich sie halte, aber nicht ewig. Wenn sie ausgeht, fällt die Waage. Wenn die Waage fällt, kommt der Tod zu Ihnen, Fräulein Kessel. Zu Ihnen, zu uns allen.“
+„Wir haben bis Mitternacht“, sagte Ottoline schließlich und legte den Löffel ab. „Das ist eine einfache Rechnung. Ich halte die Flamme. Sie wird schwächer, wenn ich sie halte, aber nicht ewig. Wenn sie ausgeht, fällt die Waage. Wenn die Waage fällt, kehrt Ihre Krankheit zu Ihnen zurück, Fräulein Kessel. Zu Ihnen, zu uns allen.“
 
 „Wir haben einen Weg“, sagte Mira.
 
@@ -2768,7 +2849,7 @@ Odile lächelte, und ihre Augen waren nass. „Sie hat gesagt, sie bereue es nic
 
 Niemand sagte etwas. Draußen krähte irgendwo ein Hahn, obwohl es in Vellmoor seit Jahrzehnten keinen mehr gab.
 
-„Es gibt noch eine dritte Möglichkeit“, sagte Mira langsam. Sie hatte den Zettel in der Hand. Sie hatte ihn so oft gelesen, dass er an den Rändern weich geworden war. „Meine Mutter hat nicht gesagt: *Du darfst es nicht zulassen.* Sie hat gesagt: *Du wirst jemanden finden, der es tun will. Du darfst es nicht zulassen.*“
+„Es gibt noch eine dritte Möglichkeit“, sagte Mira langsam. Sie hatte den Brief in der Hand. Sie hatte ihn so oft gelesen, dass er an den Rändern weich geworden war. „Meine Mutter hat nicht gesagt: *Du darfst es nicht zulassen.* Sie hat gesagt: *Du wirst jemanden finden, der es tun will. Du darfst es nicht zulassen.*“
 
 „Und?“
 
@@ -2800,7 +2881,7 @@ Am Abend, als sie sich fertig machten, kam Fenn aus dem Nebenzimmer. Er ging an 
 
 „Ich habe dir etwas versprochen.“ Er hob den Kopf. „Dass du mich nicht mehr belügst. Du hast gesagt, ich soll morgen fragen. Es ist morgen. Also frage ich: Darf ich mitkommen?“
 
-Sie wollte nein sagen. Sie wollte es so sehr, dass die Worte in ihrem Mund zu Stein wurden. Aber sie sah in sein Nicht-Gesicht und wusste, dass er ihr nicht gehorchen würde. Und dass es nicht das war, was sie wirklich wollte.
+Sie wollte nein sagen. Sie wollte es so sehr, dass die Worte in ihrem Mund zu Stein wurden. Aber sie sah in sein bleiches Gesicht und wusste, dass er ihr nicht gehorchen würde. Und dass es nicht das war, was sie wirklich wollte.
 
 „Du darfst“, sagte sie. „Aber du bleibst hinter mir.“
 
@@ -2814,11 +2895,8 @@ Er lächelte. Und sie sah das Lächeln, als wäre es ihres: schief, mutig, ein b
 
 Dann traten sie auf die Straße, und die Dämmerung hing über Vellmoor wie ein Vorhang, kurz bevor das Stück beginnt.
 
-\newpage
 
-# 18
-
-## Der Vertrag
+# Kapitel 18: Der Vertrag
 
 *Siebzehn Jahre zuvor, eine Woche später*
 
@@ -3000,13 +3078,13 @@ Elena trat an die Schale. Sie sah das Kind in ihren Armen an. Mira schlief, klei
 
 „Das ist nicht erlaubt.“
 
-„Es ist ein Kind. Es hat kein Pfand. Es ist krank. Und der Tod ist dabei, es zu holen.“ Sie hob den Kopf. „Ich verpfände ihren Tod. Ich gebe ihn der Waage, bis das Gegengewicht seine Aufgabe erfüllt hat. Ich gebe ihn *mir*.“
+„Es ist ein Kind. Es hat kein Pfand. Es ist krank. Und der Tod ist dabei, es zu holen.“ Sie hob den Kopf. „Ich verpfände seine Krankheit. Ich gebe sie der Waage, bis das Gegengewicht seine Aufgabe erfüllt hat. Ich gebe sie *mir*.“
 
 Der Pfandmeister schwieg. Die Münzaugen glänzten feucht.
 
-„Du weißt, dass es nicht so funktioniert“, sagte er schließlich. „Ein Tod kann man nicht verpfänden.“
+„Du weißt, dass es nicht so funktioniert“, sagte er schließlich. „Eine Krankheit, die einen Menschen tötet, trägt niemand freiwillig.“
 
-„Ich weiß, dass Sie es getan haben.“
+„Sie haben es getan. Mit Ihrem eigenen Tod.“
 
 Er zuckte zusammen. Sie hatte ihn getroffen, genau dort, wo er am verwundbarsten war.
 
@@ -3048,11 +3126,8 @@ Dann drehte sie sich um, ging zur Schale und setzte sich hinein. Das schwarze Li
 
 Und sie gab ihren Namen in die Flamme.
 
-\newpage
 
-# 19
-
-## Die Laternen der Lampengasse
+# Kapitel 19: Die Laternen der Lampengasse
 
 Sie gingen nicht sofort los.
 
@@ -3236,11 +3311,8 @@ Mira öffnete den Mund, um zu widersprechen. Dann sah sie das Gesicht ihrer Tant
 
 So gingen sie in das Feuer, sechs Menschen auf einem schmalen dunklen Pfad, und hinter ihnen brannten, klein und gelb, die Laternen der Lampengasse.
 
-\newpage
 
-# 20
-
-## Der Mann, der nichts fühlte
+# Kapitel 20: Der Mann, der nichts fühlte
 
 Der Platz vor der Schwarzen Waage brannte.
 
@@ -3356,11 +3428,8 @@ Hinter ihr, in einem Rahmen aus Dunkelheit, trat der Pfandmeister aus dem Schatt
 
 „Wie ergreifend“, sagte er. „Und wie schade, dass ich schon alles vorbereitet habe.“
 
-\newpage
 
-# 21
-
-## Das Verhör der Schubladen
+# Kapitel 21: Das Verhör der Schubladen
 
 „Ich habe zugesehen, wie ihr hereinkamt“, sagte der Pfandmeister. „Fünf Häuser in einem Raum. Die Letzten, die es versuchen. Ich habe euch lange nicht so versammelt gesehen. Das letzte Mal war es eine Beerdigung.“
 
@@ -3538,7 +3607,7 @@ Fenn rührte sich nicht.
 
 „Ein Wort von mir, und die Wunde schließt sich. Ein Atemzug, und du bist gesund. Du lebst. Du darfst alt werden, mit grauem Haar und Enkeln, und niemand müsste je erfahren, dass du heute Nacht hier warst.“
 
-Mira sah zu Fenn hinüber. Sie sah, wie sich sein Gesicht bewegte, das Gesicht, das keines war, und wie die Schultern sich spannten.
+Mira sah zu Fenn hinüber. Sie sah, wie sich sein Gesicht bewegte, das Gesicht, das sie kannte, und wie die Schultern sich spannten.
 
 „Und was soll ich dafür tun?“
 
@@ -3562,33 +3631,23 @@ Mira stand mitten in der Halle, und alles, was sie bis jetzt gesehen hatte, hing
 
 „Ich habe dich nicht vergessen“, sagte der Pfandmeister. Seine Stimme war leise, fast zärtlich. „Ich habe dich nie vergessen. Ich habe dich an deinem ersten Tag gesehen, als deine Mutter dich in die Halle trug. Ich habe dich an deinem siebzehnten gesehen, als du das Buch verlangtest.“
 
-„Sie haben meine Mutter gekauft“, sagte Mira.
+„Sie haben die Flamme genommen“, sagte Mira. „Um sieben Uhr einunddreißig. Siebzehn Minuten, nachdem ich fort war.“
 
-„Ja.“
+„Ja.“ Er sagte es ohne Umschweife. „Ich bin es müde, Mira. Dreihundert Jahre. Ich wollte, dass es endet.“
 
-„Um sieben Uhr einunddreißig. Siebzehn Minuten, nachdem ich fort war.“
+„Und meine Mutter?“
 
-„Ich habe sie gekauft, weil ich wusste, dass du sie suchen würdest.“ Er hob die Hand, und aus der Luft vor ihm formte sich ein einzelnes, schimmerndes Ding, nicht größer als eine Murmel. Es war warm, golden, und es war voller Gesichter: ein Lächeln, ein Lachen, ein Duft von Lavendel, ein Lied. „Es ist alles hier. Jede Erinnerung an sie. Alles, was du an diesem Morgen hergegeben hast.“
+„Sie hängt in der Waage, solange die Waage steht. Lass sie kippen, und sie ist frei. Ich lasse dich gehen, wenn du es willst. Ich gebe dir sogar meinen Segen.“
 
-Mira streckte die Hand aus, ohne es zu wollen. Es war, als hätte ihr Körper entschieden, ohne sie zu fragen.
+„Und meine Krankheit?“
 
-„Du kannst sie haben“, sagte er. „Jetzt, auf der Stelle. Ich gebe sie dir zurück, ohne Gegenwert. Du erinnerst dich an alles. Ihr Gesicht. Ihre Stimme. Wie sie dich hielt, als du auf die Welt kamst.“
+Er schwieg einen Moment. „Die kommt zurück. Das wäre der Preis.“
 
-„Wo ist der Haken?“
+„Es gibt immer einen Preis.“
 
-„Es gibt keinen.“
+„Diesmal ist er ehrlich.“ Er lächelte, traurig. „Ich will nur, dass du weißt, was du wählst. Deine Mutter oder dein Leben.“
 
-„Es gibt immer einen.“
-
-„Diesmal nicht.“ Er lächelte, traurig. „Ich will nur, dass du siehst, dass ich nicht dein Feind bin. Dass es nicht darum geht, dich zu quälen. Ich möchte, dass du *weißt*, was sie dir bedeutet. Und dann möchte ich, dass du entscheidest.“
-
-„Zwischen was?“
-
-„Zwischen ihr und der Waage.“
-
-Mira ließ die Hand sinken.
-
-Sie sah die Kugel an, und in der Kugel das Lächeln einer Frau, die sie nicht kannte und mehr liebte als alles andere. Sie hörte das Lied, das sie schon einmal gehört hatte. Sie fühlte, wie sich in ihrer Brust etwas hob, wie ein Vogel, der den Käfig sieht.
+Mira sah zu den Schalen hinauf. Sie hörte das Lied, das sie schon einmal gehört hatte. Sie fühlte, wie sich in ihrer Brust etwas hob, wie ein Vogel, der den Käfig sieht.
 
 Und dann sagte sie, sehr leise, aber so klar, dass es durch den ganzen Raum ging:
 
@@ -3608,11 +3667,8 @@ Das Gesicht lächelte.
 
 Es war das Schönste, was Mira je gesehen hatte.
 
-\newpage
 
-# 22
-
-## Siebzehn Jahre im Dunkel
+# Kapitel 22: Siebzehn Jahre im Dunkel
 
 *In der Waage*
 
@@ -3794,21 +3850,12 @@ Sie sammelte alles, was sie noch hatte. Alle Stille, alle Wärme, alle Geschenke
 
 *Mira*, sagte sie.
 
-Und in einem Bett, unter einer Decke, zuckte ein Mädchen im Schlaf und flüsterte einen Namen, den es nie gehört hatte.
+Und in einem Bett, unter einer Decke, atmete ein Mädchen im Schlaf tief und ruhig, ohne zu wissen, dass jemand an seinem Bett saß.
 
-*Ich schreibe es dir*, dachte Elena. *Ich führe deine Hand. Du wirst nichts verstehen. Aber du wirst es lesen.*
+*Ich bin hier*, dachte Elena. *Ich habe dich nie verlassen. Ich konnte es dir nur nicht sagen.*
 
-Sie fasste nach dem Stift. Sie hatte keine Finger. Sie fasste trotzdem zu.
 
-Und an einem Morgen, kurz vor Sonnenaufgang, in einem Zimmer über der Schneiderei, stand ein Mädchen im Nachthemd im Schlaf auf, setzte sich an einen Tisch, nahm einen Bleistift und schrieb mit schiefem K, ohne zu wissen warum. Dann faltete es das Papier, schob es unter sein Kopfkissen und kroch zurück ins Bett.
-
-*Verpfände nicht deine Mutter.*
-
-\newpage
-
-# 23
-
-## Nichts wird geschenkt
+# Kapitel 23: Nichts wird geschenkt
 
 „Mama“, sagte Mira.
 
@@ -3816,11 +3863,11 @@ Es war das erste Mal in ihrem Leben, dass sie das Wort aussprach. Es kam nicht a
 
 Das Gesicht in dem Metall lächelte. Es war ein trauriges, müdes, wunderbares Lächeln, und Mira hätte alles dafür gegeben, es nur einmal in der Wirklichkeit zu sehen.
 
-„Du bist so groß geworden“, flüsterte Elena. „Ich habe dich gesehen, immer, durch jede Schublade, durch jedes Flüstern. Aber ich konnte nicht sprechen. Ich konnte dir nur die Zettel schicken.“
+„Du bist so groß geworden“, flüsterte Elena. „Ich habe dich gesehen, immer, durch jede Schublade, durch jedes Flüstern. Aber ich konnte nicht sprechen. Ich konnte dir nur ein paar Worte auf ein Blatt legen.“
 
-„Du hast sie geschrieben?“
+„Auf der Rückseite? Du hast …“
 
-„Du hast sie geschrieben. Ich habe dir die Hand geführt. Das war alles, was ich noch konnte.“ Die Augen glänzten, und etwas, das wie Tränen aussah, lief an der Metallwange herab und erstarrte zu goldenen Perlen. „Ich habe dir nicht erzählt, wer ich bin, weil ich nicht wollte, dass du mich rettest. Und dann bist du trotzdem gekommen.“
+„Mit dem letzten bisschen Kraft, das ich hatte. Das war alles, was ich noch konnte.“ Die Augen glänzten, und etwas, das wie Tränen aussah, lief an der Metallwange herab und erstarrte zu goldenen Perlen. „Ich habe dir nicht erzählt, wer ich bin, weil ich nicht wollte, dass du mich rettest. Und dann bist du trotzdem gekommen.“
 
 „Natürlich bin ich gekommen!“
 
@@ -3946,31 +3993,47 @@ Fenn stand mitten im Raum, auf den Stock gestützt. Er hatte die Mütze abgenomm
 
 „Es ist nicht deine Entscheidung“, sagte Fenn sanft. „Du hast es selbst gesagt. Man darf nichts mehr alleine entscheiden.“ Er lächelte. „Ich entscheide es auch nicht allein. Ich frage dich. Darf ich?“
 
-Sie wollte schreien. Sie wollte ihn packen und festhalten, ihn aus dem Raum schleppen, ihn einsperren, bis es vorbei war. Aber sie sah in sein Nicht-Gesicht, in diese Augen, die man nicht sehen konnte und die sie trotzdem klar erkannte, und sie wusste, dass er recht hatte. Und dass sie es hasste.
+Sie wollte schreien. Sie wollte ihn packen und festhalten, ihn aus dem Raum schleppen, ihn einsperren, bis es vorbei war. Aber sie sah in sein bleiches Gesicht, in diese Augen, die sie so vieles gefragt hatten, ohne es auszusprechen, und sie wusste, dass er recht hatte. Und dass sie es hasste.
 
 „Du bist ein Idiot“, sagte sie.
 
 „Ich weiß.“
 
-„Ich habe noch nicht einmal dein Gesicht zurückgekauft.“
+„Ich habe dir deinen Namen nicht zurückgekauft. Ich habe es versprochen.“
 
-„Dann beschreib es mir.“ Er trat zu ihr. Er hob die Hand, wie um ihre Wange zu berühren, und ließ sie dann sinken. „Du hast es dir doch gemerkt. Das hast du versprochen. Sag es laut. Ich möchte es hören, bevor …“
+„Du hast gesagt, du verdienst die Taler.“ Er lächelte schief. „Dafür ist es jetzt zu spät.“
 
-Mira holte Luft. Ihre Stimme zitterte, aber sie sprach.
+Sie sah ihn an. Sie dachte an das Kärtchen in Luciens Hand, an die Zeile, die sie nur einmal gelesen hatte und nie vergessen würde. Sie wusste nicht, ob es ging. Sie wusste nur, dass sie nichts anderes mehr zu geben hatte.
 
-„Du hast eine gerade Nase“, sagte sie. „Ein bisschen zu lang. Du hast eine Narbe an der Augenbraue, links, wie ein kleiner Mond. Du hast Grübchen, nur auf einer Seite, wenn du lachst. Deine Augen sind braun, mit grünen Punkten, und sie sehen mich an, als würdest du etwas Wunderbares entdecken, obwohl da nur ich bin.“
+„Hör zu“, sagte sie. „Ich verlange nichts dafür. Ich habe keinen Preis. Ich gebe es dir einfach.“
 
-Fenn schloss die Augen. Tränen liefen ihm über die Wangen, und Mira sah zum ersten Mal, dass sie über Haut liefen. Über *sein* Gesicht. Es erschien Stück für Stück, Linie für Linie, so wie sie es beschrieb, als würden ihre Worte es formen. Die gerade Nase. Der kleine Mond. Der Mund, der schief lächelte.
+Fenn runzelte die Stirn. „Was?“
 
-Es war ein junges, gewöhnliches, wunderschönes Gesicht.
+„Emil.“
 
-„Oh“, flüsterte er. „So sehe ich also aus.“
+Das Wort kam leise aus ihrem Mund, und der Raum veränderte sich nicht. Die Waage hing still, die Flammen brannten, niemand rührte sich. Aber Fenn stand wie vom Blitz getroffen.
 
-„Du siehst dumm aus“, sagte Mira unter Tränen.
+„Emil Haas“, sagte sie noch einmal. „So heißt du.“
 
-„Das Schönste, was mir je jemand gesagt hat.“
+Er öffnete den Mund. Seine Lippen formten etwas, ohne Laut. Dann, ganz langsam, als wüsste er nicht, ob er es wagen durfte, sagte er:
 
-Er küsste sie auf die Stirn. Nur ganz kurz, sehr leise. Dann drehte er sich um und ging zur Waage, ohne Stock, ohne zu zögern, und stieg auf die Schale. Sie senkte sich unter seinem Gewicht. Er sah sich noch einmal um, in diesem Gesicht, das jetzt ihm gehörte, und sagte:
+„Emil.“
+
+Es kam aus ihm heraus wie ein Atemzug nach langem Tauchen. Tränen liefen ihm über die Wangen, ohne dass er sie bemerkte. Er sagte es noch einmal, leiser, fast ungläubig: „Emil. Das bin ich. Ich heiße *Emil*.“
+
+„Ja.“
+
+„Ich habe ihn *gehört*.“
+
+„Ich habe ihn dir geschenkt. Die Waage kann es nicht wiegen.“
+
+Er lachte, schluchzend, und fuhr sich mit dem Ärmel über das Gesicht. „Das ist ein schöner Name“, sagte er. „Ich hätte nicht gedacht, dass er so schön ist. Er klingt wie jemand, den man mögen kann.“
+
+„Das tut man.“
+
+„Dann nenn mich Fenn, wenn es schnell gehen muss“, sagte er. „Und Emil, wenn es zählt.“
+
+Er küsste sie auf die Stirn. Nur ganz kurz, sehr leise. Dann drehte er sich um und ging zur Waage, ohne Stock, ohne zu zögern, und stieg auf die Schale. Sie senkte sich unter seinem Gewicht. Er sah sich noch einmal um und sagte:
 
 „Ich verschenke mich. Ohne Gegenleistung.“
 
@@ -3978,11 +4041,8 @@ Ein Licht flammte auf. Es war nicht schwarz, nicht rot, nicht golden. Es war *we
 
 Und als sie die Hände sinken ließ, lag auf der Schale nur noch eine Mütze.
 
-\newpage
 
-# 24
-
-## Was man zurückbekommt
+# Kapitel 24: Was man zurückbekommt
 
 Niemand sprach. Es gab nichts, das man hätte sagen können.
 
@@ -4020,7 +4080,7 @@ Es war so leise, dass sie es kaum hörte. Er setzte sich auf den Boden, mitten i
 
 Odile begann zu singen. Mira hätte es nie erwartet. Es war das Lied aus der Spieluhr, und Odile sang es mit ihrer rauen, nasalen Stimme, falsch und liebevoll, und der Pfandmeister lächelte. Dann schloss er die Augen. Als das Lied endete, saß nur noch ein Haufen Zeitungspapier auf dem Boden, und ein Windzug, der durch die offenen Schubladen strich, blätterte darin und trug es fort.
 
-In der Mitte, wo er gesessen hatte, lag noch etwas: eine kleine, goldene Kugel, nicht größer als eine Murmel. Sie rollte über den Basalt, langsam, als wüsste sie den Weg, und blieb vor Miras Stiefeln liegen. Mira hob sie auf. Sie war warm. Als ihre Finger sich darum schlossen, strömte alles zurück: ein Lied an einer Schale, eine Hand mit einem Pflaster am Daumen, das Summen einer Melodie, die sie sich einmal ausgedacht hatte, ohne zu wissen, woher sie kam. Der Morgen, an dem sie sich selbst an der Waage gesehen hatte, siebzehn Minuten vor dem Verkauf. Sie fiel auf die Knie und weinte, ohne sich zu schämen, und hinter ihr, mit einem leisen Klirren, löste sich die Hüterin auf.
+In der Mitte, wo er gesessen hatte, lag nur noch eine kleine schwarze Kerze, heruntergebrannt bis auf einen Stumpf. Mira hob sie auf. Sie war warm. Sie trug sie zur Waage und stellte sie in die Schale, in die sie gehörte, und hinter ihr, mit einem leisen Klirren, löste sich die Hüterin auf.
 
 ---
 
@@ -4082,15 +4142,15 @@ Mira sah zu Elena hinüber, die in einem Korbstuhl saß, in eine Decke gewickelt
 
 „Ja.“ Mira lächelte. „Ich habe auch nicht mehr verlangt.“
 
-„Und Ihr Tod?“
+„Und Ihre Krankheit?“
 
 Mira hatte die Frage erwartet. Sie legte die Hand auf die Brust, dorthin, wo das Loch gewesen war. Da war jetzt etwas Warmes. Etwas Schweres. Etwas, das nicht wehtat.
 
-„Fenn hat ihn mitgenommen“, sagte sie. „Er hat gesagt, er verschenkt sich, ohne Gegenleistung. Die Waage hat nicht gewusst, wie sie es wiegen soll. Und dann hat sie es so gewogen, wie man etwas wiegt, das man nicht versteht: voll. Meinen Tod hat sie gleich mit eingerechnet.“
+„Fenn hat sie mitgenommen“, sagte sie. „Er hat gesagt, er verschenkt sich, ohne Gegenleistung. Die Waage hat nicht gewusst, wie sie es wiegen soll. Und dann hat sie es so gewogen, wie man etwas wiegt, das man nicht versteht: voll. Meine Krankheit hat sie gleich mit eingerechnet.“
 
 „Dann sind Sie …“
 
-„Ich bin ein ganz normaler Mensch“, sagte Mira. „Ich werde irgendwann sterben. Hoffentlich spät. Hoffentlich an etwas Dummem, an einem Stein in der Suppe.“
+„Ich bin ein ganz normaler Mensch“, sagte Mira. „Ich bin gesund. Ich werde irgendwann sterben. Hoffentlich spät. Hoffentlich an etwas Dummem, an einem Stein in der Suppe.“
 
 Ottoline lachte, kurz und überrascht. „Das ist ein guter Wunsch.“
 
@@ -4104,17 +4164,14 @@ Unten, auf der Straße, rief jemand ihren Namen. Es war Cassian Aschfeld, mit ei
 
 Mira lachte und weinte zugleich. Sie nahm die Mütze, die neben ihr auf dem Dachfirst lag, nass und mit einem Loch an der Krempe, und drückte sie an ihr Gesicht. Sie roch nach Zigarette und Regen und nach einem Jungen, der sich in drei Tagen mehr Mühe gegeben hatte, ein guter Mensch zu sein, als die meisten in ihrem ganzen Leben.
 
-„Ich habe dein Gesicht nicht vergessen“, flüsterte sie. „Gerade Nase. Der Mond an der Augenbraue. Das schiefe Lächeln.“
+„Emil“, flüsterte sie. „Ich habe ihn nicht vergessen.“
 
 Der Wind strich über die Dächer. Irgendwo ganz weit weg schlug eine Glocke. Es hätte jeder Ton sein können.
 
 Es war ein Abend wie ein tiefer Atemzug, und sie wusste, dass sie diesen Abend nie vergessen würde.
 
-\newpage
 
-# 25
-
-## Das Heft
+# Kapitel 25: Das Heft
 
 Es dauerte drei Tage, bis Mira die Kraft hatte, es zu öffnen.
 
@@ -4300,7 +4357,7 @@ Es war ein Papier, vielfach gefaltet, gelb und weich vom Regen, mit einer engen,
 
 Sie las es, einmal, langsam, bis zum Ende.
 
-Sie las das Geständnis. Sie las die Entschuldigung. Sie las den Satz über das Lächeln und den Mond an der Augenbraue, und dass es das Einzige sei, was er ihr je hatte geben können.
+Sie las das Geständnis. Sie las die Entschuldigung. Sie las, dass er Lucien Vaels Angebot gekannt hatte, noch bevor sie es ablehnte. Sie las, dass er sich Fenn nannte, weil der Name, den er hatte, nicht mehr ihm gehörte, und dass er trotzdem gehofft hatte, jemand würde ihn eines Tages sagen.
 
 Als sie fertig war, blieb sie sehr lange sitzen. Die Sonne sank. Die Laternen unten in der Gasse flammten nacheinander auf, eine nach der anderen, entzündet von einer kleinen Hand mit einem Zündholz und einer Leiter, die zu kurz war für die Aufgabe.
 
@@ -4314,11 +4371,8 @@ Es war nur ein Windzug. Er strich über die Dächer und blies ihr das Haar aus d
 
 Aber in der Mütze, ganz tief unten, in einer Falte des Stoffs, flüsterte etwas zurück.
 
-\newpage
 
-# 26
-
-## Die Rechnung
+# Kapitel 26: Die Rechnung
 
 Am Hafen von Vellmoor lag in der dritten Nacht danach kein Schiff. Die Kais waren leer, die Kräne ruhten, und das Wasser des Hafenbeckens war so still, dass es den Himmel spiegelte, den es zum ersten Mal seit dreihundert Jahren gab. Sterne standen darin. Es sah aus, als läge unter der Stadt eine zweite.
 
@@ -4346,7 +4400,7 @@ Sie wandte die Seite um. Auf der nächsten stand ein Name. Er war frisch, die Ti
 
 Darunter, in kleiner Schrift:
 
-*Der Tod wurde geschenkt. Aber das Leben nicht bezahlt. Fällig: bei Volljährigkeit der Erben.*
+*Die Krankheit wurde geschenkt. Aber das Leben nicht bezahlt. Fällig: bei Volljährigkeit der Erben.*
 
 Die Frau in Weiß lächelte.
 
