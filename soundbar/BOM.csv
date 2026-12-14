@@ -1,28 +1,27 @@
-Pos;Menge;Teil;Daten (wichtig beim Kauf);Preis ca. EUR/Stk;Summe ca. EUR
-1;12;Breitband-Lautsprecher 3 Zoll;4 Ohm, mind. 30 W RMS, Rahmen max. Ø78 mm, Einbautiefe max. 38 mm, alle GLEICH (6 Front, 2 Bass, 2 Seite, 2 oben);7;84
-2;2;Hochtöner 1 Zoll Kalotte;8 Ohm, Rahmen max. Ø44 mm, Einbautiefe max. 25 mm;4;8
-3;4;Passivmembran oval;passend zum Ausschnitt ca. 44x90 mm (außen ca. 54x100 mm) - Maße notfalls in soundbar.py anpassen;5;20
-4;3;Verstärkermodul TPA3116D2 2x50W;12-24 V Stereo, mit Poti;11;33
-5;1;Netzteil 24 V / 10 A, Hohlstecker 5.5x2.1;mind. 240 W, CE-geprüft;22;22
-6;1;Bluetooth-5-Audio-Empfängermodul;5 V, Analog-Ausgang L/R (3.5 mm oder Lötpads);7;7
-7;1;HDMI-ARC-Audio-Adapter;HDMI ARC -> Analog (3.5 mm/Cinch), 5 V;20;20
-8;1;Step-Down-Wandler 24->5 V, 3 A;z. B. LM2596-Modul, auf 5,1 V einstellen;3;3
-9;1;LED-Streifen 5 V, ca. 1,1 m, 8 mm breit, selbstklebend;warmweiß oder cyan (60 LED/m);5;5
-10;1;LM7812 + 2 Kondensatoren 100 nF, 10 uF;;1;1
-11;3;NE5532P (DIP-8) + 3 Fassungen;;1.2;4
-12;1;Doppelpoti 50 kOhm log (Stereo) 6 mm Achse + Knopf;Lautstärke;3;3
-13;1;Widerstände/Kondensatoren laut SCHALTPLAN.md;1 % Metallfilm, Folien-C;;8
-14;2;Folienkondensator 4.7 uF/100 V (Hochtöner);;1;2
-15;1;Lochrasterplatine ca. 100x60 + Stiftleisten/Schraubklemmen;;;4
-16;1;DC-Buchse 5.5/2.1 Einbau Ø11, Kippschalter 19.2x13, Sicherungshalter + 10 A;;;6
-17;1;Klinkenbuchse 3.5 mm Einbau (AUX), 1 LED 5 mm + Widerstand;;;2
-18;1;Schrauben: M3x12 Innensechskant 24 Stk + M3-Muttern 24 Stk;für die 5 Stöße (20 benötigt);;4
-19;1;Schrauben: M3x8 selbstschneidend (Kombi) 40 Stk;Rückplatten + Montageplatten;;3
-20;1;Lautsprecherkabel 0,75 mm2 (6 m), Schrumpfschlauch, Kabelbinder;;;9
-21;1;Silikon oder Heißkleber + Schaumstoffdichtband;Treiber luftdicht einsetzen;;6
-22;1;Akustikstoff/Lautsprechervlies 30x30 cm schwarz;hinter den Kupfer-Gittern;;4
-23;4;Gummifüße selbstklebend 10 mm;;0.75;3
-24;1;Filament PETG/PLA+ schwarz matt 2.1 kg + Silk-Kupfer 0.2 kg;;20;46
-25;1;Mattlack schwarz (Spray), optional;;;10
+Pos;Menge;Teil;Daten / worauf du achten musst;Preis ca. EUR/Stk (Schätzung);Summe ca. EUR
+1;12;Breitband-Lautsprecher 3,5 Zoll, 8 Ohm;Empfehlung Dayton DSA90-8 (Alu-Konus, 20 W RMS / 40 W, Frontmontage, ca. Ø92 Rahmen) oder ND90-8 (OD ca. 104 - passt NICHT); alle 12 gleich; Maße vor Druck nachmessen!;35;420
+2;2;Hochtöner 1 Zoll Dayton ND25FA-4 (4 Ohm);Frontplatte Ø66, Ausschnitt Ø45, Tiefe ca. 36;28;56
+3;4;Passivmembran groß (oval quer ca. 160x90, ersatzweise rund 4 Zoll DSA115-PR);schwer zu finden - Maße notfalls in soundbar.py anpassen;30;120
+4;1;Dayton KABD-4100 Verstärker-Platine (4x100 W, DSP, Bluetooth 5);Spannung/Maße im Handbuch prüfen!;90;90
+5;1;DSP-Programmierstecker (ICP1/KPX laut Handbuch) - ggf. Leihgabe;für SigmaStudio;25;25
+6;1;Netzteil laut KABD-Handbuch (Spannung!), mind. 300 W, Hohlstecker 5,5x2,1, CE;extern;45;45
+7;1;HDMI-ARC-Audio-Extractor (Modul) mit Analog- oder Optisch-Ausgang;PCM; ggf. Optisch-Analog-Wandler;35;35
+8;1;3,5-mm-Kabel-Kit/AUX-Kabel zum KABD (J5);;8;8
+9;1;Lautstärke-Poti/Drehgeber (laut KABD-Handbuch) + Knopf;;6;6
+10;1;DC-Buchse 5.5/2.1 Einbau Ø11, Kippschalter 19.2x13, Sicherungshalter + 10 A;;;8
+11;1;Klinkenbuchse 3,5 mm Einbau (AUX), 1 LED 5 mm + Widerstand;;;3
+12;1;LED-Streifen 5 V, 8 mm breit, ca. 1,6 m, selbstklebend + passender Treiber/Anschluss;warmweiß oder cyan;;8
+13;1;Schrauben: M3x12 Innensechskant 40 + M3-Muttern 40 (36 benötigt);6 je Stoß x 6 Stöße;;5
+14;1;Schrauben: M3x8 selbstschneidend 60 (Rückplatten 42 + Platten 12);;;4
+15;1;Lautsprecherkabel 0,75 mm2 (8 m), Schrumpfschlauch, Kabelbinder;;;12
+16;1;EPDM-/Schaumstoff-Dichtband selbstklebend 3x6 mm, ca. 15 m;an allen Stößen und Rückplatten;;10
+17;1;Silikon (neutral) + Heißkleber;Treiber/Kabeldurchführungen;;10
+18;1;Laminierharz Epoxid (2K) ca. 1 kg + Pinsel/Handschuhe;Innenversiegelung der Kammern;;40
+19;1;Alubutyl/Butyl-Dämmmatte 2 mm ca. 1,5 m2;Kammerwände;;30
+20;1;Polyesterwatte (Polyfill) ca. 0,5 kg;;;10
+21;1;Akustikstoff/Lautsprechervlies 30x30 cm schwarz (hinter den Gittern);;;5
+22;4;Gummifüße selbstklebend 10 mm;;0.75;3
+23;1;Filament PETG/PLA+ schwarz ca. 3 kg + Silk-Kupfer 0.3 kg;laut DRUCKPLAN.md;22;80
+24;1;Mattlack schwarz (Spray), optional;;;10
 ;;;;;
-;;;;GESAMT ca.;ca. 313
+;;;;GESAMT ca.;ca. 1040
