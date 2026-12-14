@@ -12,6 +12,7 @@
 
 ## Dateien
 - `3d_render/` – echte 3D-Bilder (8 Ansichten) · `AURA_Soundbar_Bauplan.pdf` – alles in einer Datei
+- **`BAUANLEITUNG.md` – Schritt für Schritt aufbauen** · `HARDWARE.md` – alle Schrauben, Einsätze, Dichtung, Dämmstoffe, Kabel mit Mengen · `electronics/VERKABELUNG.md` – alle Verbindungen, Löten
 - `KAUFLISTE.md` – wo kaufen (mit Links) · `BOM.csv` – Liste mit Preisen
 - `DRUCKPLAN.md` – Druckreihenfolge/Einstellungen · `AKUSTIK.md` – Kammern, Passivmembran, Dämmung
 - `electronics/ELEKTRONIK.md` – Platine, Verkabelung, Einstellungen

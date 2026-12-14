@@ -35,6 +35,9 @@ RING_R   = 62.0
 PR_Y     = 92.0                                                 # Passivmembran im BODEN (strahlt nach unten, Wandmontage!)
 PR_X     = [SEG[i]+120 for i in PAIR_SEGS]                       # Passivmembran je Paar-Kammer
 PR_CUT, PR_FLANGE = (190.0, 118.0), (212.0, 140.0)       # SB Acoustics SB15SFCR-00 (5x8" Racetrack) – Maße ANNAHME, nachmessen!                # ovale Membran quer: Länge x Höhe
+INS = dict(d=4.0)                       # Loch für M3-Einschmelz-Gewindeeinsatz (OD 4,6 mm, Loch 4,0 mm)
+BB_PCD = 93.0                           # Lochkreis Ø der 4 Befestigungslöcher ND91-8 (4 Löcher, 45° versetzt – nachmessen!)
+WALL_HOLES = [30, 38]                   # Rückplatte: Abstand vom Rand / Höhe unter Oberkante für Wandschiene (M4)
 KNOB, LED = (792, 7.2), (748, 5.2)
 BOLTS=[(40,16),(40,75),(40,134),(115,16),(115,75),(115,134)]     # (y,z) M3 je Stoß
 WIRE=[(100,38),(100,112)]               # Kabeldurchführungen Ø10 (mit Silikon verschließen!)
@@ -52,6 +55,10 @@ def ovalz(x,y,w,h,z0,z1):          # Stadion-Form in der Bodenebene (lange Seite
 def hexpocket(y,z,xa,xb,across=5.9):
     R=across/math.sqrt(3); pts=[Vector(xa,y+R*math.cos(math.radians(a)),z+R*math.sin(math.radians(a))) for a in range(0,360,60)]
     return Solid.extrude(Face(Wire.make_polygon(pts,close=True)),Vector(xb-xa,0,0))
+def insert_holes(s,x,z):          # 4 Einsatzlöcher im Lippenboden (y 5 … 9,5)
+    for k in range(4):
+        a=math.radians(45+90*k); s-=cy(x+BB_PCD/2*math.cos(a),z+BB_PCD/2*math.sin(a),INS['d']/2,BB['gr_d']+BB['lip_d']-0.01,BB['gr_d']+BB['lip_d']+4.5)
+    return s
 def front_driver(s,x,spec,z=None):
     z=ZC if z is None else z
     s-=cy(x,z,spec['hole']/2,-1,FT+1); s-=cy(x,z,spec['gr']/2,-1,spec['gr_d']); s-=cy(x,z,spec['lip']/2,spec['gr_d']-0.01,spec['gr_d']+spec['lip_d'])
@@ -68,14 +75,20 @@ def segment(i):
     s=fillet(ed,RAD)
     s-=box(left_in(i),right_in(i),FT,D+1,T,H-T)
     for x in BB_FRONT:
-        if x0<x<x1: s=front_driver(s,x,BB,ZB)
+        if x0<x<x1: s=front_driver(s,x,BB,ZB); s=insert_holes(s,x,ZB)
     for x in TW_X:
         if x0<x<x1: s=front_driver(s,x,TW)
     for x in UP_X:                                            # Atmos-Ring
         if x0<x<x1:
             P=lambda sh: Pos(x,AMB_Y,UP_PIVOT)*Rot(X=UP_TILT)*sh
             s+=P(Pos(0,0,-1)*Cylinder(RING_R,18))
+            for k in range(4):
+                an=math.radians(45+90*k); s-=P(Pos(BB_PCD/2*math.cos(an),BB_PCD/2*math.sin(an),-1.5)*Cylinder(INS['d']/2,6,align=(Align.CENTER,Align.CENTER,Align.CENTER)))   # Einsatzlöcher
             s-=P(Cylinder(BB['hole']/2,80)); s-=P(Pos(0,0,3)*Cylinder(BB['lip']/2,3.01)); s-=P(Pos(0,0,34)*Cylinder(BB['gr']/2,60))
+    if first:
+        for k in range(4): an=math.radians(45+90*k); s-=cx(AMB_Y+BB_PCD/2*math.cos(an),ZC+BB_PCD/2*math.sin(an),INS['d']/2,BB['gr_d']+BB['lip_d']-0.01,BB['gr_d']+BB['lip_d']+4.5)
+    if last:
+        for k in range(4): an=math.radians(45+90*k); s-=cx(AMB_Y+BB_PCD/2*math.cos(an),ZC+BB_PCD/2*math.sin(an),INS['d']/2,x1-BB['gr_d']-BB['lip_d']-4.5,x1-BB['gr_d']-BB['lip_d']+0.01)
     if first:  s-=cx(AMB_Y,ZC,BB['hole']/2,-1,TE+1); s-=cx(AMB_Y,ZC,BB['gr']/2,-1,BB['gr_d']); s-=cx(AMB_Y,ZC,BB['lip']/2,BB['gr_d']-.01,BB['gr_d']+BB['lip_d'])
     if last:   s-=cx(AMB_Y,ZC,BB['hole']/2,x1-TE-1,x1+1); s-=cx(AMB_Y,ZC,BB['gr']/2,x1-BB['gr_d'],x1+1); s-=cx(AMB_Y,ZC,BB['lip']/2,x1-BB['gr_d']-BB['lip_d'],x1-BB['gr_d']+.01)
     if x0<KNOB[0]<x1: s-=cy(KNOB[0],ZC,KNOB[1]/2,-1,FT+1); s-=cy(LED[0],ZC,LED[1]/2,-1,FT+1)
@@ -88,9 +101,9 @@ def segment(i):
     if not first:
         for y,z in WIRE: s-=cx(y,z,5,x0-1,x0+T+1)
         for y,z in BOLTS: s-=cx(y,z,1.75,x0-1,x0+T+1); s-=hexpocket(y,z,x0+T-2.5,x0+T+0.01)
-    for x,z in POSTS(i): s+=cy(x,z,4.0,D-12,D); s-=cy(x,z,1.3,D-10,D+0.1)
+    for x,z in POSTS(i): s+=cy(x,z,5.2,D-12,D); s-=cy(x,z,INS['d']/2,D-8.5,D+0.1)       # Einsatz M3 (Einschmelzen), Schraube M3x8 von hinten
     if i==3:
-        for xl,y in SOCK: s+=cz(x0+xl,y,4.0,T-0.5,T+9); s-=cz(x0+xl,y,1.3,T+1,T+9.1)
+        for xl,y in SOCK: s+=cz(x0+xl,y,5.2,T-0.5,T+9); s-=cz(x0+xl,y,INS['d']/2,T+2,T+9.1)   # Einsatz M3 oben
         for xa,xb in ((x0+T,x0+T+6),(x1-T-6,x1-T)): s+=box(xa,xb,46,146,68,72)       # Auflage Regal
         for k in range(8): s-=box(x0+50+k*13-1.25,x0+50+k*13+1.25,60,120,H-T-1,H+1)      # Lüftung oben
     return s
@@ -103,6 +116,7 @@ def rear_plate(i):
     x0,x1=SEG[i],SEG[i+1]
     p=box(x0,x1,D,D+PT,0,H)
     for x,z in POSTS(i): p-=cy(x,z,1.7,D-1,D+PT+1)
+    for xx in (x0+WALL_HOLES[0], x1-WALL_HOLES[0]): p-=cy(xx,H-WALL_HOLES[1],2.3,D-1,D+PT+1)      # M4 Wandschiene
     if i in PAIR_SEGS:
         pass
     if i==3:

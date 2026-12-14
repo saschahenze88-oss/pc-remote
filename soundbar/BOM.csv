@@ -19,6 +19,19 @@ Pos;Menge;Teil;Daten / worauf du achten musst;Preis ca. EUR/Stk;Summe ca. EUR
 18;1;Akustikstoff schwarz 30x30 cm;;;5
 19;6;Gummifüße selbstklebend 12 mm;;;5
 20;1;Filament PETG/PLA+ schwarz ca. 4 kg + Silk-Kupfer 0,4 kg;laut DRUCKPLAN.md;22;95
-21;1;Wandhalter / Schrauben für Wandmontage;;;10
+22;1;Einschmelz-Gewindeeinsätze M3 x 5,7 (Messing) – Rückplatten + Montageplatte;50 Stück (46 benötigt);;10
+23;1;Einschmelz-Gewindeeinsätze M3 x 4 (Messing) – Lautsprecher;60 Stück (48 benötigt);;10
+24;1;Schrauben M3 x 8 Linsenkopf ISO 7380 (Rückplatten 42 + Treiber 48);100 Stück;;8
+25;1;Schrauben M3 x 12 + Muttern M3 (Stöße);45 Stück;;6
+26;1;Schrauben M4 x 12/16 + Muttern + große Scheiben (Wandschiene 14, Membranen 32);ca. 60 Sätze;;12
+27;1;Abstandshülsen M3 6 mm + M3 x 6/8 (Platinen);Satz;;5
+28;1;Blechschrauben 2,9 x 9,5 (Hochtöner);12 Stück;;3
+29;1;Alu-Hängeschiene 1,5 m + Wanddübel 8 mm + Schrauben 5 x 50 (8 Stück);;;30
+30;1;WAGO 221-415 (4 Stück), Aderendhülsen-Sortiment, Schrumpfschlauch, Lötzinn;;;20
+31;1;Lautsprecherkabel 2 x 1,0 mm2 15 m + 2 x 0,75 mm2 2 m + DC-Kabel 2 x 1,5 mm2 2 m;;;25
+32;1;Sicherungshalter + Sicherung 10 A/2 A, DC-DC-Wandler 36 V -> 5 V (LM2596HV), USB-Kabel, Widerstand 150 Ohm;;;15
+33;1;Doppelseitiges Klebeband VHB 6 mm 3 m + Heißklebe-Patronen;;;10
+34;1;Antidröhn-Streichmasse wasserbasiert (optional) 0,5 l;;;15
+35;1;Rest: Reserve/Kleinteile;;;15
 ;;;;;
-;;;;GESAMT ca.;ca. 1260 (Schätzung)
+; ; ; ;GESAMT ca.; ca. 1500 (Schätzung)
