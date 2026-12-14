@@ -11,7 +11,7 @@ for f,c in [('3d_02_front','Vorderansicht (Render)'),('3d_03_ende_links','Detail
 parts.append(md('README.md'))
 for f in sorted(os.listdir(os.path.join(R,'sketches'))):
     if f.endswith('.png'): parts.append(img('sketches/'+f,f[:-4].replace('_',' ')))
-for p in ['BUDGET.md','KAUFLISTE.md','HARDWARE.md','BAUANLEITUNG.md','electronics/VERKABELUNG.md','DRUCKPLAN.md','AKUSTIK.md','electronics/ELEKTRONIK.md']: parts.append(md(p))
+for p in ['BUDGET.md','KAUFLISTE.md','HARDWARE.md','BAUANLEITUNG.md','electronics/VERKABELUNG.md','electronics/DSP_EINSTELLUNGEN.md','DRUCKPLAN.md','AKUSTIK.md','electronics/ELEKTRONIK.md']: parts.append(md(p))
 rows=list(csv.reader(open(os.path.join(R,'BOM.csv'),encoding='utf-8'),delimiter=';'))
 parts.append('<section class="port"><h1>Stückliste (BOM)</h1><table>'+''.join('<tr>'+''.join(f'<{"th" if i==0 else "td"}>{html.escape(c)}</{"th" if i==0 else "td"}>' for c in r)+'</tr>' for i,r in enumerate(rows))+'</table></section>')
 css='''@page land{size:A4 landscape;margin:8mm}@page port{size:A4 portrait;margin:14mm}

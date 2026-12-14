@@ -1,22 +1,23 @@
 Pos;Menge;Teil;Daten / worauf du achten musst;Preis ca. EUR/Stk;Summe ca. EUR
-1;8;Breitband Dayton ND91-8 (30 W, 8 Ohm, Alu);Rahmen Ø103,5, Ausschnitt 76,5-85 (Modell 82), Tiefe 56,4;36.45;292
+1;8;Breitband Visaton FRS 8 M (8 Ohm, 30/50 W, 88 dB) + gedruckter Adapterring;Maße NICHT belegt: nachmessen, ADAPT in soundbar.py anpassen;15;120
 2;2;Hochtöner Dayton ND25FA-4 (4 Ohm);Ø66, Ausschnitt 45, Tiefe 36;15.95;32
-3;2;Passivmembran SB Acoustics SB15SFCR-00 (5x8 Zoll);Sd 178 cm2;27.23 (Angebot, sonst 32.95);54;66
-4;1;Bluetooth-Verstärker 2 x ca. 50-100 W mit Netzteil (z.B. Fosi BT30D);Etikett prüfen (Chip, Spannung, Leistung);90;90
+3;2;Passivmembran SB Acoustics SB15SFCR-00 (5x8 Zoll);"Sd 178 cm2; Ausschnitt im Modell 190x118 (Annahme, Datenblatt prüfen)";27.23 (Angebot, sonst 32.95);54
+4;1;Verstärker Dayton KABD-4100 (4x100 W, DSP ADAU1701, Bluetooth 5.0 aptX HD);"10-39 V, empf. 36 V; 4 Kanäle; Handbuch prüfen";129.95;130
 5;1;HDMI-ARC-Adapter (ARC, Stereo/PCM) mit 3,5-mm- oder Optisch-Ausgang;kein eARC;22;22
-6;2;Hochtöner-Weiche: Folienkondensator 10 uF/63 V + Widerstand 3,3 Ohm/10 W;passiv;3;6
+6;1;Netzteil 36 V ca. 9,7 A (Mean Well LRS-350-36);"Hohlstecker/Klemmen laut Board; ca. 65-73 € netto";70;70
 7;1;Filament PLA/PETG ca. 2,9 kg + Silk-Kupfer 0,3 kg;laut DRUCKPLAN.md;;50
 8;1;Einschmelz-Gewindeeinsätze M3x5,7 (40) + M3x4 (40) Messing;;;14
 9;1;Schrauben M3x8 (70), M3x12 (30) + Muttern M3 (30), M4x12/16 + Muttern + Scheiben (30 Sätze), Blechschrauben 2,9x9,5 (12);;;21
 10;1;EPDM-Dichtband 3x6 mm 15 m, Silikon, Heißkleber, VHB-Band;;;20
 11;1;Lautsprecherkabel 2x1,0 mm2 10 m + 2x0,75 mm2 2 m + DC-Kabel 2x1,5 mm2 2 m;;;18
 12;1;WAGO 221-413 (4), Aderendhülsen, Schrumpfschlauch, Lötzinn;;;12
-13;1;Sicherungshalter + Sicherung, Kippschalter (DC), DC-Buchse, AUX-Buchse, Wandler 5 V (LM2596), LED 5 mm + Widerstand, Poti;;;15
+13;1;Sicherungshalter + Sicherung 10 A/2 A, Kippschalter (DC), DC-Buchse, AUX-Buchse, Wandler 36->5 V (LM2596HV), LED 5 mm + Widerstand, Poti;;;15
 14;1;LED-Streifen 5 V 8 mm 1,0 m;;;8
 15;1;Epoxid-Laminierharz 0,5 kg + Pinsel/Handschuhe;;;20
 16;1;Alubutyl 2 mm (1 Rolle 2 m2, nur ca. 0,35 m2 nötig);;;27
 17;1;Polyester-Füllwatte 0,4 kg;;;6
 18;1;Wandschiene Alu 1,0 m + Dübel/Schrauben (6 Stück);;;20
 19;4;Gummifüße 12 mm;;;3
+20;1;DSP-Programmierstecker (Dayton ICP1/KPX oder USBi-Clone) + Laptop mit SigmaStudio (gratis);Programmierung der Filter;25;25
 
-;;;;GESAMT Variante B (empfohlen);ca. 730 (Schätzung)
+;;;;GESAMT Variante D;ca. 687 (Schätzung)

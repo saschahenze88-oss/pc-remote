@@ -1,6 +1,6 @@
 # Kaufliste – wo kaufe ich was (Stand der Recherche)
 
-> **Version jetzt: 8 Breitband, 2 Hochtöner, 2 Passivmembranen, günstiger Verstärker. Gesamtkosten ca. 560–730 € je nach Treiber – siehe `BUDGET.md`.** Der Abschnitt „Verstärker“ unten beschreibt die teurere Variante A (KABD-4100 mit DSP).
+> **Version jetzt: 8 Breitband, 2 Hochtöner, 2 Passivmembranen, Verstärker KABD-4100 mit DSP. Gesamtkosten ca. 860 € (Dayton) bzw. ca. 690 € (Visaton FRS 8 M) – siehe `BUDGET.md`.**
 
 **Wichtig:** Preise und Maße stammen aus Suchergebnissen (Händlerseiten, Dayton, loudspeakerdatabase). Ich konnte die Original-Datenblätter nicht öffnen. **Vor dem Kauf/Druck die PDFs prüfen** (Links unten). Preise ändern sich.
 

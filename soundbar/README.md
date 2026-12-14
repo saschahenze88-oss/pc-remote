@@ -7,13 +7,14 @@
 - **2 × Hochtöner** Dayton ND25FA-4 vorne
 - **2 Atmos-Lautsprecher** oben, **30° nach vorn** geneigt
 - **2 große ovale Passivmembranen** (SB Acoustics SB15SFCR-00) im **Boden, strahlen nach unten** (an der Wand nichts im Weg)
-- **Eine Platine:** günstiger Bluetooth-Verstärker (2 × ca. 50–100 W, mit Netzteil) + HDMI-ARC-Adapter; wahlweise Dayton KABD-4100 mit DSP (teurer) – siehe `BUDGET.md`
+- **Eine Platine mit DSP:** Dayton KABD-4100 (4 × 100 W, ADAU1701-DSP, Bluetooth 5.0 aptX HD), 36-V-Netzteil, HDMI-ARC-Adapter
 - LED-Streifen unten, mattschwarzes Gehäuse, Kupfer-Gitter
 
 ## Dateien
 - `3d_render/` – echte 3D-Bilder (8 Ansichten) · `AURA_Soundbar_Bauplan.pdf` – alles in einer Datei
 - **`BAUANLEITUNG.md` – Schritt für Schritt aufbauen** · `HARDWARE.md` – alle Schrauben, Einsätze, Dichtung, Dämmstoffe, Kabel mit Mengen · `electronics/VERKABELUNG.md` – alle Verbindungen, Löten
-- **`BUDGET.md` – Kosten: ≈ 560 € (C, sparsam, empfohlen) · ≈ 730 € (B, Dayton) · ≈ 865 € (A, mit DSP)**
+- **`BUDGET.md` – Kosten: ≈ 860 € (Variante A: Dayton + DSP) · ≈ 690 € (D: Visaton + DSP)**
+- `electronics/DSP_EINSTELLUNGEN.md` – DSP-Signalfluss, Filter, Limiter, Messung
 - `KAUFLISTE.md` – wo kaufen (mit Links) · `BOM.csv` – Liste mit Preisen
 - `DRUCKPLAN.md` – Druckreihenfolge/Einstellungen · `AKUSTIK.md` – Kammern, Passivmembran, Dämmung
 - `electronics/ELEKTRONIK.md` – Platine, Verkabelung, Einstellungen
