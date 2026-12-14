@@ -37,13 +37,13 @@ const loader=new STLLoader();
 const load=u=>new Promise(r=>loader.load(u,g=>{g.computeVertexNormals();r(g)}));
 function mesh(g,m){const o=new THREE.Mesh(g,m);o.castShadow=true;o.receiveShadow=true;return o}
 // Teile
-for(let i=1;i<=7;i++){
-  const dx=(i-4)*explode;
+for(let i=1;i<=5;i++){
+  const dx=(i-3)*explode;
   const a=mesh(await load(`assembled/seg${i}.stl`),M.body);a.position.x=dx;root.add(a);
   const b=mesh(await load(`assembled/rear${i}.stl`),M.rear);b.position.x=dx;b.position.y=explode?explode*0.9:0;root.add(b);
 }
 const gBB=await load('assembled/grille_bb.stl'),gTW=await load('assembled/grille_tw.stl');
-const dxOf=x=>{let i=0;for(let k=0;k<7;k++)if(x>=L.seg[k])i=k;return (i-3)*explode};
+const dxOf=x=>{let i=0;for(let k=0;k<5;k++)if(x>=L.seg[k])i=k;return (i-2)*explode};
 // Hilfen: Treiber-Modell (lokal +z = nach außen, Frontebene z=0, Körper bei -z)
 function lathe(pts,m,seg=64){const g=new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg);g.rotateX(Math.PI/2);return mesh(g,m)}
 function driver(R){ // R = Rahmenradius

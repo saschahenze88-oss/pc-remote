@@ -1,51 +1,45 @@
-# Verkabelung – alle Verbindungen
+# Verkabelung – alle Verbindungen (Version 8 Breitband, 2 Hochtöner)
 
-Farbregel: **rot = +, schwarz = −** (bei jedem Treiber gleiche Polarität, Pluspol des Treibers = Seite mit Markierung/roter Punkt).
+Farbregel: **rot = +, schwarz = −** (bei jedem Treiber gleiche Polarität, Pluspol = Seite mit Markierung/roter Punkt).
 Lautsprecherkabel **2 × 1,0 mm²**. Alle Lötstellen mit Schrumpfschlauch.
 
-## 1 Kanalplan (Zahlen = Reihe/Parallel)
+## 1 Schaltung (je Seite, rechts spiegelbildlich)
 ```
-CH1 (links):  ┌─ Zweig A: Teil 2: Treiber 1 ─ Treiber 2  (Reihe, 16 Ω)
-              ├─ Zweig B: Teil 3: Treiber 3 ─ Treiber 4  (Reihe, 16 Ω)
- Board ───────┴─ Zweig C: Teil 1: Seitentreiber ─ Atmos  (Reihe, 16 Ω)     3 × 16 Ω parallel = 5,3 Ω
-CH2 (rechts): wie CH1 mit Teil 5, 6, 7
-CH3 (links):  Hochtöner links (4 Ω)   CH4 (rechts): Hochtöner rechts (4 Ω)
+Verstärker Kanal links ─┬─ Zweig A: Teil 2: Treiber 1 ─ Treiber 2   (Reihe = 16 Ω)
+                        └─ Zweig C: Teil 1: Seitentreiber ─ Atmos    (Reihe = 16 Ω)
+                                       zwei Zweige parallel = 8 Ω
+Verstärker Kanal rechts: wie links mit Teil 4 (Paar) und Teil 5 (Seite + Atmos)
+
+Hochtöner links:  Kanal links  ── 10 µF Folienkondensator ── 3,3 Ω / 10 W ── Hochtöner (parallel zu den Breitbändern)
+Hochtöner rechts: Kanal rechts ── (ebenso)
 ```
-Treiber-Nummern von links: 1 = x 250, 2 = x 370, 3 = x 490, 4 = x 610 (Teil 3), 5 = x 930, 6 = x 1050, 7 = x 1170, 8 = x 1290.
+- **Variante A (Dayton KABD-4100, DSP):** Hochtöner an CH3/CH4, Weiche im DSP (3 kHz), kein Kondensator nötig.
+- **Variante B (günstiger Verstärker):** Weiche passiv: Kondensator in Reihe sperrt tiefe Töne (Grenzfrequenz ≈ 1/(2π·4 Ω·10 µF) ≈ 4 kHz), der 3,3-Ω-Widerstand senkt den Pegel (Hochtöner sind sonst zu laut).
+- Treiber von links: 1 = x 250, 2 = x 370 (Teil 2), 3 = x 690, 4 = x 810 (Teil 4).
 
-## 2 Kabelliste (Seite links; rechts spiegelbildlich)
-| Nr | Von | Nach | Kabel | Länge (ca.) | Anschluss |
-|---|---|---|---|---|---|
-| L1 | WAGO „+“ (Teil 4) | Teil 2, Treiber 1 (+) | rot, 1,0 mm² | 0,9 m | Treiber löten |
-| L2 | Teil 2, Treiber 1 (−) | Teil 2, Treiber 2 (+) | 2 × 1,0 mm² | 0,3 m | beide löten (Reihe) |
-| L3 | Teil 2, Treiber 2 (−) | WAGO „−“ (Teil 4) | schwarz, 1,0 mm² | 0,9 m | |
-| L4 | WAGO „+“ | Teil 3, Treiber 3 (+) | rot | 0,6 m | |
-| L5 | Teil 3, Treiber 3 (−) | Teil 3, Treiber 4 (+) | 1,0 mm² | 0,3 m | |
-| L6 | Teil 3, Treiber 4 (−) | WAGO „−“ | schwarz | 0,6 m | |
-| L7 | WAGO „+“ | Teil 1, Seitentreiber (+) | rot | 1,2 m | |
-| L8 | Teil 1, Seitentreiber (−) | Teil 1, Atmos (+) | 1,0 mm² | 0,3 m | Seitentreiber Pluspol = Atmos Plus |
-| L9 | Teil 1, Atmos (−) | WAGO „−“ | schwarz | 1,2 m | |
-| L10 | Board CH1+ | WAGO „+“ (5-fach) | rot | 0,2 m | Aderendhülse |
-| L11 | Board CH1− | WAGO „−“ (5-fach) | schwarz | 0,2 m | Aderendhülse |
-| L12 | Board CH3+ / CH3− | Hochtöner links | 0,75 mm² | 0,3 m | |
-Rechts analog: R1–R9 (Teile 5, 6, 7), Board CH2, Hochtöner rechts an CH4.
+## 2 Kabelliste (Seite links; rechts R1–R5 spiegelbildlich)
+| Nr | Von | Nach | Länge (ca.) |
+|---|---|---|---|
+| L1 | Verstärker Ausgang links + | WAGO „+“ (Teil 3) | 0,2 m |
+| L2 | Verstärker Ausgang links − | WAGO „−“ (Teil 3) | 0,2 m |
+| L3 | WAGO „+“ | Teil 2, Treiber 1 (+) | 0,6 m |
+| L4 | Teil 2, Treiber 1 (−) | Teil 2, Treiber 2 (+) | 0,3 m |
+| L5 | Teil 2, Treiber 2 (−) | WAGO „−“ | 0,6 m |
+| L6 | WAGO „+“ | Teil 1, Seitentreiber (+) | 0,9 m |
+| L7 | Teil 1, Seitentreiber (−) | Teil 1, Atmos (+) | 0,3 m |
+| L8 | Teil 1, Atmos (−) | WAGO „−“ | 0,9 m |
+| L9 | Kanal links + | Kondensator → Widerstand → Hochtöner links (+), Hochtöner (−) zurück | 0,3 m (Variante B) |
 
-Durchführungen: Kabel gehen durch die Ø10-Löcher der Stoßwände (y = 100; z = 38 und 112). Alle Löcher nach dem Verlegen **mit Silikon vollständig füllen**. Kabel nicht auf Zug, mit Schlaufe 5 cm vor dem Treiber.
+Durchführungen: Kabel durch die Ø10-Löcher der Stoßwände (y = 100, z = 38 und 112). **Nach dem Verlegen vollständig mit Silikon füllen.** Kabel nicht auf Zug, 5 cm Schlaufe vor dem Treiber.
 
 ## 3 Versorgung
-```
-Netzteil 36 V ── DC-Buchse (Rückplatte) ── Kippschalter ── Sicherung 10 A ── Board (Versorgung +/−)
-                                                      └── Sicherung 2 A ── DC-DC 36→5 V ──┬─ LED-Streifen 5 V
-                                                                                          ├─ ARC-Modul (USB 5 V)
-                                                                                          └─ Status-LED (150 Ω)
-```
-- DC-Kabel 2 × 1,5 mm², Polung prüfen (Mittelstift der Buchse = +). **Erst alles verkabeln, dann einschalten.** Spannung vor dem Anschluss mit Multimeter messen (Board max. 39 V).
-- Alle Massen (GND) von Board, Wandler und ARC-Modul an einem Punkt am Board.
+- **Variante B:** Das mitgelieferte Netzteil des Verstärkers (z. B. 24 V) → DC-Buchse (Rückplatte) → Kippschalter (DC-tauglich) → Sicherung (Wert laut Verstärker, ca. 5 A) → Verstärker. Wandler 24 → 5 V (LM2596) für LED-Streifen, ARC-Modul (USB 5 V), Status-LED (150 Ω).
+- **Variante A:** 36-V-Netzteil → Buchse → Schalter → 10 A → KABD; 2-A-Sicherung → Wandler 36 → 5 V (Eingang bis 60 V).
+- DC-Kabel 2 × 1,5 mm², Polung prüfen (Mittelstift = +). **Erst alles verkabeln, dann einschalten.** Spannung vorher messen (Variante A max. 39 V).
+- Alle Massen an einem Punkt am Verstärker.
 
 ## 4 Signal
-- ARC-Modul (HDMI-Buchse an der Rückplatte) → 3,5-mm-Kabel (AUX-Ausgang) → **J5** am KABD (Pinbelegung im Handbuch). Bluetooth läuft im Board.
-- Lautstärke-Regler: laut Handbuch an die 3-poligen Header (Pot/Encoder), sonst Lautstärke per Handy/Fernbedienung.
-- DSP: SigmaStudio über ICP1/KPX-Programmierstecker (siehe `ELEKTRONIK.md`, Filterwerte).
+ARC-Adapter (HDMI-Buchse an der Rückplatte) → 3,5-mm-Kabel (AUX) → Eingang des Verstärkers (Variante A: Header J5, Pinbelegung im Handbuch). Bluetooth im Verstärker. Lautstärke am Verstärker, per Handy oder TV-Fernbedienung.
 
 ## 5 Löten – Schritt für Schritt
-1. Kabel abisolieren (5 mm), verzinnen. 2. Treiber-Lötfahne verzinnen, Kabel anlöten (≤ 3 s, 60 W). 3. Schrumpfschlauch über die Stelle. 4. Zugentlastung: Kabel mit Kabelbinder an einer Strebe festbinden. 5. Durchgangsprüfung: Multimeter, Kette je Zweig = ca. **15–16 Ω** (2 × 8 Ω), alle drei parallel am WAGO = ca. **5,3 Ω**, Hochtöner ca. 3,5–4 Ω.
+1. Kabel abisolieren (5 mm), verzinnen. 2. Lötfahne am Treiber verzinnen, Kabel anlöten (≤ 3 s, 60 W). 3. Schrumpfschlauch. 4. Zugentlastung: Kabelbinder an einer Strebe. 5. Prüfen mit Multimeter: je Zweig ca. **15–16 Ω** (2 × 8 Ω), beide parallel am WAGO ca. **8 Ω**, Hochtöner ca. 3,5–4 Ω.

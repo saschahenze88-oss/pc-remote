@@ -5,13 +5,13 @@ def img(p,cap=''): return f'<section class="land"><h2>{html.escape(cap)}</h2><im
 def md(p):
     t=open(os.path.join(R,p),encoding='utf-8').read()
     return '<section class="port">'+markdown.markdown(t,extensions=['tables'])+'</section>'
-parts=[f'<section class="land cover"><h1>Soundbar AURA</h1><p>Bauplan · 1540 × 150 × 160 mm · 12 Breitband · 2 Hochtöner · 2 Atmos (30°) · 4 Passivmembranen (nach unten) · 1 Platine</p><img src="file://{R}/3d_render/3d_01_gesamt.png"></section>']
+parts=[f'<section class="land cover"><h1>Soundbar AURA</h1><p>Bauplan · 1060 × 150 × 160 mm · 8 Breitband (davon 2 Atmos 30°) · 2 Hochtöner · 2 Passivmembranen (nach unten)</p><img src="file://{R}/3d_render/3d_01_gesamt.png"></section>']
 for f,c in [('3d_02_front','Vorderansicht (Render)'),('3d_03_ende_links','Detail: Atmos-Lautsprecher, Seitentreiber, Kupfer-Gitter mit Spitze'),('3d_04_mitte','Detail: Hochtöner, LED, Regler'),('3d_05_unterseite','Unterseite: Passivmembranen strahlen nach unten, LED-Streifen'),('3d_06_rueckseite','Rückseite'),('3d_07_explosion','Explosionsansicht: 7 Teile + Rückplatten + Treiber'),('3d_08_an_der_wand','An der Wand')]:
     parts.append(img(f'3d_render/{f}.png',c))
 parts.append(md('README.md'))
 for f in sorted(os.listdir(os.path.join(R,'sketches'))):
     if f.endswith('.png'): parts.append(img('sketches/'+f,f[:-4].replace('_',' ')))
-for p in ['KAUFLISTE.md','HARDWARE.md','BAUANLEITUNG.md','electronics/VERKABELUNG.md','DRUCKPLAN.md','AKUSTIK.md','electronics/ELEKTRONIK.md']: parts.append(md(p))
+for p in ['BUDGET.md','KAUFLISTE.md','HARDWARE.md','BAUANLEITUNG.md','electronics/VERKABELUNG.md','DRUCKPLAN.md','AKUSTIK.md','electronics/ELEKTRONIK.md']: parts.append(md(p))
 rows=list(csv.reader(open(os.path.join(R,'BOM.csv'),encoding='utf-8'),delimiter=';'))
 parts.append('<section class="port"><h1>Stückliste (BOM)</h1><table>'+''.join('<tr>'+''.join(f'<{"th" if i==0 else "td"}>{html.escape(c)}</{"th" if i==0 else "td"}>' for c in r)+'</tr>' for i,r in enumerate(rows))+'</table></section>')
 css='''@page land{size:A4 landscape;margin:8mm}@page port{size:A4 portrait;margin:14mm}

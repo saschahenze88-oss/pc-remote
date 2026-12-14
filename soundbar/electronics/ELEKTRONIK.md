@@ -16,13 +16,13 @@ Handbuch: [KABD-4100 User Manual](https://www.parts-express.com/pedocs/manuals/3
 ## Kanalplan (je Seite, links = rechts gespiegelt)
 | Kanal | Last | Treiber |
 |---|---|---|
-| CH1 (links) | 3 Zweige parallel × 2 Breitband in Reihe (8 Ω + 8 Ω = 16 Ω; 16/3 ≈ **5,3 Ω**) | Zweig A: Paar L1 (Teil 2) · Zweig B: Paar L2 (Teil 3) · Zweig C: Seite + Atmos (Teil 1) |
-| CH2 (rechts) | wie CH1 | Teile 5, 6, 7 |
+| CH1 (links) | 2 Zweige parallel × 2 Breitband in Reihe (16 Ω ∥ 16 Ω = **8 Ω**) | Zweig A: Paar (Teil 2) · Zweig C: Seite + Atmos (Teil 1) |
+| CH2 (rechts) | wie CH1 | Teile 4, 5 |
 | CH3 (links) | 4 Ω | Hochtöner links |
 | CH4 (rechts) | 4 Ω | Hochtöner rechts |
 
 - **Keine 12-Ω-Reihenschaltungen mehr.** 5,3 Ω liegt über der 4-Ω-Grenze des Boards.
-- Leistung je Breitband: bei 100 W an CH1 ≈ 16 W (der ND91-8 verträgt 30 W RMS, 60 W Programm). 12 × 30 W RMS = **360 W** Treiberleistung, die Verstärker (2 × 100 W + Hochtöner) werden die Treiber nicht überlasten.
+- Leistung je Breitband: bei 100 W an CH1 ≈ 16 W (der ND91-8 verträgt 30 W RMS, 60 W Programm). 8 × 30 W RMS = **240 W** Treiberleistung, die Verstärker (2 × 100 W + Hochtöner) werden die Treiber nicht überlasten.
 - Atmos- und Seitentreiber hängen am selben Kanal wie die Front: Quelle ist Stereo (2.0), daher spielen alle Treiber einer Seite das gleiche Signal – der Effekt entsteht durch Richtung und Reflexion.
 
 ## DSP-Einstellungen (SigmaStudio, Richtwerte – Messung/Hörtest verfeinert)

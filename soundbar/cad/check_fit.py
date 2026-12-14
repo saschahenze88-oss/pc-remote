@@ -21,7 +21,7 @@ for i in range(S.NSEG):
     if i in S.PAIR_SEGS:
         k=(S.PR_CUT[0]-S.PR_CUT[1])/2; x=(x0+x1)/2
         items['PR']=S.ovalz(x,S.PR_Y,S.PR_CUT[0]+10,S.PR_CUT[1]+10,0,DEPTH_PR)
-    if i==3:
+    if i==S.ELEC:
         items['BOARD']=S.box(x0+24,x0+24+S.BOARD[0],S.D-S.BOARD[1]-8,S.D-8,S.T+11.5,S.T+11.5+38)
         items['ARC']=S.box(x0+40,x0+120,60,110,74.5,74.5+30)
     names=list(items); env=inner(i)

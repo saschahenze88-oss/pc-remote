@@ -19,17 +19,17 @@ def jt(ax,y0,y1):
     for b in S.SEG[1:-1]: ax.plot([b,b],[y0,y1],ls='--',color=RED,lw=.8)
 def driver(ax,x,z,r,fc=CU):
     ax.add_patch(Circle((x,z),r,fc=BODY,ec=CU2,lw=1.2)); ax.add_patch(Circle((x,z),r-4,fc=fc,ec='none',alpha=.9)); ax.add_patch(Circle((x,z),r*.3,fc=BODY,ec='none'))
-ROLES=['Ambiente L\nSeite + Atmos','Paar L1','Paar L2','Elektronik\n+ Hochtöner','Paar R1','Paar R2','Ambiente R\nSeite + Atmos']
+ROLES=['Ambiente L\nSeite + Atmos','Paar L','Elektronik\n+ Hochtöner','Paar R','Ambiente R\nSeite + Atmos']
 
 import matplotlib.patches as mp
-ROLES=['Ambiente L\nSeite + Atmos','Paar L1','Paar L2','Elektronik\n+ Hochtöner','Paar R1','Paar R2','Ambiente R\nSeite + Atmos']
+ROLES=['Ambiente L\nSeite + Atmos','Paar L','Elektronik\n+ Hochtöner','Paar R','Ambiente R\nSeite + Atmos']
 RB=51.75; GB=55.0   # Treiber-Rahmen / Gitter-Radius
 def stad(ax,x,y,w,h,**kw):  # Stadion in Draufsicht/Unteransicht
     ax.add_patch(FancyBboxPatch((x-w/2,y-h/2),w,h,boxstyle=f'round,pad=0,rounding_size={h/2}',**kw))
 def seglabels(ax,y):
     for i in range(S.NSEG): ax.text((S.SEG[i]+S.SEG[i+1])/2,y,f'Teil {i+1}',ha='center',fontsize=8,color=RED)
 # ---- 01 Vorderansicht
-fig,ax=sheet(f'01  Vorderansicht – Soundbar AURA ({L} × {H} mm)','Maße in mm · rote Linien = Teilung in 7 Druckteile',20,3.6)
+fig,ax=sheet(f'01  Vorderansicht – Soundbar AURA ({L} × {H} mm)','Maße in mm · rote Linien = Teilung in 5 Druckteile',20,3.6)
 ax.add_patch(FancyBboxPatch((0,0),L,H,boxstyle='round,pad=0,rounding_size=8',fc=BODY,ec=EDGE,lw=1.5)); jt(ax,0,H)
 for x in S.BB_FRONT: driver(ax,x,S.ZB,GB-3); ax.text(x,S.ZB-RB-9,f'{x:g}',ha='center',fontsize=6,color=DIM)
 for x in S.TW_X: driver(ax,x,S.ZC,33,fc=CU2); ax.text(x,S.ZC-43,f'{x:g}',ha='center',fontsize=6,color=DIM)
@@ -59,7 +59,7 @@ ax.add_patch(Rectangle((15,14),L-30,8,fc=TEAL,alpha=.35,ec=TEAL)); ax.text(L/2,1
 for x,_,_ in [(p[0],0,0) for p in [(S.SEG[i]+S.SEG[i+1])/2 and ((S.SEG[i]+S.SEG[i+1])/2,0,0) for i in S.PAIR_SEGS]]:
     stad(ax,x,S.PR_Y,S.PR_FLANGE[0],S.PR_FLANGE[1],fc=BODY2,ec=EDGE,lw=1); stad(ax,x,S.PR_Y,S.PR_CUT[0],S.PR_CUT[1],fc=PRC,ec=CU2,lw=1.4)
     ax.text(x,S.PR_Y,'Passivmembran\noval',ha='center',va='center',fontsize=7); dim(ax,x-S.PR_CUT[0]/2,S.PR_Y+S.PR_CUT[1]/2+8,x+S.PR_CUT[0]/2,S.PR_Y+S.PR_CUT[1]/2+8,f'{S.PR_CUT[0]:g}',fs=7)
-for fx in (60,S.SEG[3]+100,L-60):
+for fx in (60,L/2,L-60):
     for fy in (30,130): ax.add_patch(Circle((fx,fy),6,fc=BUT,ec=DIM))
 ax.text(L/2,S.D+S.PT+8,'Gummifüße 12 mm (Abstand zur Membran) – 4 bis 6 Stück',ha='center',fontsize=7,color=DIM)
 seglabels(ax,-14); dim(ax,-30,0,-30,D+S.PT,f'{D+S.PT:g}'); ax.set_xlim(-60,L+30); ax.set_ylim(-30,D+S.PT+25); save(fig,'03_untersicht')
@@ -91,20 +91,20 @@ ax.set_xlim(hx-2500,hx+700); ax.set_ylim(-60,ceil+160); save(fig,'05_atmos_winke
 # ---- 06 Druckplan
 fig,ax=sheet('06  Teile und Druckplan – jedes Teil einzeln','Gehäuse: Front nach unten · Maße = Druckfläche (X × Y) / Höhe (Z) · gestrichelt = Druckbett 250 × 210 mm (Höhe 160 reicht)',14,5.6)
 def fp(i):
-    w=S.SEG[i+1]-S.SEG[i]; h=S.H+(26 if i in (0,6) else 0); return w,h
+    w=S.SEG[i+1]-S.SEG[i]; h=S.H+(26 if i in (0,S.NSEG-1) else 0); return w,h
 x=0
 for i in range(S.NSEG):
     w,h=fp(i); ox=(i%4)*270; oy=-(i//4)*230
     ax.add_patch(Rectangle((ox,oy),250,210,fc='none',ec=RED,ls='--',lw=.8)); ax.add_patch(Rectangle((ox+(250-w)/2,oy+(210-h)/2),w,h,fc=BODY2,ec=CU2,lw=1.3))
     ax.text(ox+125,oy+105,f'Teil {i+1}\n{ROLES[i].replace(chr(10)," ")}\n{w} × {h:g} × 156',ha='center',va='center',fontsize=8)
-    if i in (0,6): ax.text(ox+125,oy+20,'Stützen am Atmos-Ring',ha='center',fontsize=7,color=TEAL)
+    if i in (0,S.NSEG-1): ax.text(ox+125,oy+20,'Stützen am Atmos-Ring',ha='center',fontsize=7,color=TEAL)
 ax.text(1080,-245,'dazu: 7 Rückplatten (flach, 4 mm), Montageplatte, Regal,\n12 + 2 Kupfer-Gitter (flach, Spitze nach oben)',fontsize=8,color=DIM,ha='right')
 ax.set_xlim(-10,1090); ax.set_ylim(-270,215); save(fig,'06_teile_druckplan')
 # ---- 07 Teilzeichnungen
 def teil(i):
     x0,x1=S.SEG[i],S.SEG[i+1]; w=x1-x0; first=i==0; last=i==S.NSEG-1
-    amb=i in (0,6)
-    fig,axs=plt.subplots(3 if i==3 else 2,1,figsize=(12,10 if i==3 else 8.4)); fig.patch.set_facecolor(BG)
+    amb=i in (0,S.NSEG-1)
+    fig,axs=plt.subplots(3 if i==S.ELEC else 2,1,figsize=(12,10 if i==S.ELEC else 8.4)); fig.patch.set_facecolor(BG)
     for a in axs: a.set_facecolor(BG); a.set_aspect('equal'); a.axis('off')
     fig.text(.5,.985,f'07  Teil {i+1} – {ROLES[i].replace(chr(10)," ")}  ({w} × {S.H:g} × {S.D+S.PT:g} mm)',color=CU2,fontsize=13,fontweight='bold',va='top',ha='center')
     a=axs[0]; a.set_title('Vorderansicht (Maße von links)',color=DIM,fontsize=9,loc='left')
@@ -132,7 +132,7 @@ def teil(i):
     b.set_xlim(-40,w+50); b.set_ylim(-30,S.D+S.PT+30)
     if i in S.PAIR_SEGS:
         c=None
-    if i==3:
+    if i==S.ELEC:
         c=axs[2]; c.set_title('Rückplatte 4 (Blick von hinten) – Anschlüsse',color=DIM,fontsize=9,loc='left')
         c.add_patch(Rectangle((0,0),w,S.H,fc=PRC,ec=CU2))
         c.add_patch(Circle((w-35,86),5.6,fc=BG)); c.text(w-35,98,'DC-Buchse Ø11',ha='center',fontsize=7)

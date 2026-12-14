@@ -3,8 +3,8 @@
 Quellen: Berechnungen nach der [Accuton-Formel](https://accuton.com/en-home/produkte/lautsprecher/passiv-strahler/Passiv-Strahler-Technologie), [Wikipedia: Passive radiator](https://en.wikipedia.org/wiki/Passive_radiator_(speaker)), Forenberichte zu Zischen/Pfeifen ([hifireport](https://www.hifireport.com/the-warning-sign-of-a-port-thats-too-small-that-hissing-chuff/)). Dämm- und Epoxid-Hinweise sind **Erfahrungswerte**, nicht gemessen.
 
 ## 1 Aufbau: dichte Kammern
-- **4 Paar-Kammern** (Teile 2, 3, 5, 6): je 2 × Dayton ND91-8 vorne + **1 große ovale Passivmembran im Boden** (SB Acoustics SB15SFCR-00, 5 × 8", Ausschnitt 190 × 118 mm angenommen, **strahlt nach unten** – darum kein Anschlagen an der Wand). Innenvolumen je Kammer ca. **4,8 L** (232 × 146 × 142 mm), nach Abzug der Treiber ca. **4,2–4,4 L**.
-- **2 Ambiente-Kammern** (Teile 1, 7): Seitentreiber + Atmos-Treiber (30° nach vorn), dicht, ohne Passivmembran.
+- **2 Paar-Kammern** (Teile 2 und 4): je 2 × Dayton ND91-8 vorne + **1 große ovale Passivmembran im Boden** (SB Acoustics SB15SFCR-00, 5 × 8", Ausschnitt 190 × 118 mm angenommen, **strahlt nach unten** – darum kein Anschlagen an der Wand). Innenvolumen je Kammer ca. **4,8 L** (232 × 146 × 142 mm), nach Abzug der Treiber ca. **4,2–4,4 L**.
+- **2 Ambiente-Kammern** (Teile 1, 5): Seitentreiber + Atmos-Treiber (30° nach vorn), dicht, ohne Passivmembran.
 - **Elektronik-Segment** (Teil 4): **einzige belüftete** Kammer, durch geschlossene Wände von allen Lautsprecherkammern getrennt.
 - **Keine großen Löcher zwischen Kammern**: nur 2 Kabeldurchführungen Ø10 je Stoß (y = 100 mm, z = 38 und 112), nach dem Verlegen vollständig mit Silikon gefüllt.
 

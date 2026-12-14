@@ -1,5 +1,7 @@
 # Kaufliste – wo kaufe ich was (Stand der Recherche)
 
+> **Version jetzt: 8 Breitband, 2 Hochtöner, 2 Passivmembranen, günstiger Verstärker. Gesamtkosten ca. 560–730 € je nach Treiber – siehe `BUDGET.md`.** Der Abschnitt „Verstärker“ unten beschreibt die teurere Variante A (KABD-4100 mit DSP).
+
 **Wichtig:** Preise und Maße stammen aus Suchergebnissen (Händlerseiten, Dayton, loudspeakerdatabase). Ich konnte die Original-Datenblätter nicht öffnen. **Vor dem Kauf/Druck die PDFs prüfen** (Links unten). Preise ändern sich.
 
 ## Verstärker (eine Platine für alles)
@@ -12,11 +14,11 @@
 ## Lautsprecher (die besten Kandidaten – so im Modell eingebaut)
 | Teil | Menge | Shop | Preis | Maße |
 |---|---|---|---|---|
-| **Breitband Dayton ND91-8** (Alu-Konus, **30 W RMS / 60 W**, 8 Ω, 82 dB, 65 Hz–17 kHz) | 12 | [soundimports.eu](https://www.soundimports.eu/de/dayton-audio-nd91-8.html) · [Audiophonics](https://www.audiophonics.fr/en/midrange-midbass-full-range/dayton-audio-nd91-8-speaker-driver-full-range-30w-8-ohm-82db-65hz-17khz-o10cm-p-13069.html) | 36,45 € | Rahmen Ø103,5, Ausschnitt 76,5–85 (Quellen widersprechen sich; im Modell 82), Tiefe 56,4, Lochkreis Ø93, Fs 70,7 Hz, Qts 0,47, Sd 30,4 cm², Xmax ca. 5 mm. [Datenblatt](https://daytonaudio.com/images/resources/290-226--dayton-audio-nd91-8-specifications.pdf) |
+| **Breitband Dayton ND91-8** (Alu-Konus, **30 W RMS / 60 W**, 8 Ω, 82 dB, 65 Hz–17 kHz) | 8 | [soundimports.eu](https://www.soundimports.eu/de/dayton-audio-nd91-8.html) · [Audiophonics](https://www.audiophonics.fr/en/midrange-midbass-full-range/dayton-audio-nd91-8-speaker-driver-full-range-30w-8-ohm-82db-65hz-17khz-o10cm-p-13069.html) | 36,45 € | Rahmen Ø103,5, Ausschnitt 76,5–85 (Quellen widersprechen sich; im Modell 82), Tiefe 56,4, Lochkreis Ø93, Fs 70,7 Hz, Qts 0,47, Sd 30,4 cm², Xmax ca. 5 mm. [Datenblatt](https://daytonaudio.com/images/resources/290-226--dayton-audio-nd91-8-specifications.pdf) |
 | **Hochtöner Dayton ND25FA-4** | 2 | [soundimports.eu](https://www.soundimports.eu/en/dayton-audio-nd25fa-4.html) | ca. 16 € | Ø66, Ausschnitt 45, Tiefe 36 mm |
 | **Passivmembran SB Acoustics SB15SFCR-00** (5 × 8" oval/Racetrack, Sd 178 cm², Xmax ±11 mm, Mms 62 g) | 4 | [soundimports.eu](https://www.soundimports.eu/de/sb-acoustics-sb15sfcr-00.html) | Preis nicht belegt (ca. 40–60 € geschätzt) | **Ausschnitt/Tiefe nicht belegt**: im Modell 190 × 118 mm, Flansch 212 × 140 mm (Annahme!) – Datenblatt prüfen |
 
-Gesamtleistung: 12 × 30 W = **360 W** Belastbarkeit der Breitbänder – mehr als der Verstärker liefert, d. h. keine Überlastung. Zwei ND91-8 nebeneinander brauchen 240-mm-Teile (Rahmen 103,5 mm).
+Gesamtleistung: 8 × 30 W = **240 W** Belastbarkeit der Breitbänder – mehr als der Verstärker liefert. Zwei ND91-8 nebeneinander brauchen 240-mm-Teile (Rahmen 103,5 mm).
 
 ## Dämmung / Abdichten
 - **Alubutyl:** [Reckhorn Alubutyl 2 mm, 2 m²](https://www.testberichte.de/heimwerkerbedarf/reckhorn-alubutyl-daemmmatte-2mm.html), ca. 40 €.

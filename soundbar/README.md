@@ -1,23 +1,24 @@
 # Soundbar AURA (Version 4)
 
-**1540 × 150 × 160 mm**, 7 Druckteile, Wandmontage möglich. Kupfer-Gitter mit Spitze in der Mitte.
+**1060 × 150 × 160 mm**, 5 Druckteile, Wandmontage möglich. Kupfer-Gitter mit Spitze in der Mitte.
 
 ## Was drin ist
-- **12 × Breitband Dayton ND91-8** (30 W, 8 Ω, Alu-Konus): 8 vorne, 2 seitlich, 2 oben
+- **8 × Breitband Dayton ND91-8** (30 W, 8 Ω, Alu-Konus): 4 vorne, 2 seitlich, 2 oben
 - **2 × Hochtöner** Dayton ND25FA-4 vorne
 - **2 Atmos-Lautsprecher** oben, **30° nach vorn** geneigt
-- **4 große ovale Passivmembranen** (SB Acoustics SB15SFCR-00) im **Boden, strahlen nach unten** (an der Wand nichts im Weg)
-- **Eine Platine:** Dayton KABD-4100 (4 × 100 W, DSP, Bluetooth) + HDMI-ARC-Modul, Netzteil extern 36 V
+- **2 große ovale Passivmembranen** (SB Acoustics SB15SFCR-00) im **Boden, strahlen nach unten** (an der Wand nichts im Weg)
+- **Eine Platine:** günstiger Bluetooth-Verstärker (2 × ca. 50–100 W, mit Netzteil) + HDMI-ARC-Adapter; wahlweise Dayton KABD-4100 mit DSP (teurer) – siehe `BUDGET.md`
 - LED-Streifen unten, mattschwarzes Gehäuse, Kupfer-Gitter
 
 ## Dateien
 - `3d_render/` – echte 3D-Bilder (8 Ansichten) · `AURA_Soundbar_Bauplan.pdf` – alles in einer Datei
 - **`BAUANLEITUNG.md` – Schritt für Schritt aufbauen** · `HARDWARE.md` – alle Schrauben, Einsätze, Dichtung, Dämmstoffe, Kabel mit Mengen · `electronics/VERKABELUNG.md` – alle Verbindungen, Löten
+- **`BUDGET.md` – Kosten: ≈ 560 € (C, sparsam, empfohlen) · ≈ 730 € (B, Dayton) · ≈ 865 € (A, mit DSP)**
 - `KAUFLISTE.md` – wo kaufen (mit Links) · `BOM.csv` – Liste mit Preisen
 - `DRUCKPLAN.md` – Druckreihenfolge/Einstellungen · `AKUSTIK.md` – Kammern, Passivmembran, Dämmung
 - `electronics/ELEKTRONIK.md` – Platine, Verkabelung, Einstellungen
 - `cad/soundbar.py` – erzeugt alle STL-Dateien (`python3 soundbar.py`), `cad/check_fit.py` – Kollisionsprüfung
-- `soundbar_stl.zip`, `cad/stl/` – alle 18 Druckteile
+- `soundbar_stl.zip`, `cad/stl/` – alle Druckteile
 - `sketches/` – Zeichnungen 01–09 (Maße), `render/` – Render-Programm
 
 ## Aufbau

@@ -1,37 +1,22 @@
 Pos;Menge;Teil;Daten / worauf du achten musst;Preis ca. EUR/Stk;Summe ca. EUR
-1;12;Breitband Dayton ND91-8 (30 W, 8 Ohm, Alu);Rahmen Ø103,5, Ausschnitt 76,5-85 (im Modell 82), Tiefe 56,4;36.45;437
+1;8;Breitband Visaton FRS 8 M (8 Ohm, 30/50 W, 88 dB) + gedruckter Adapterring;Maße NICHT belegt: Rahmen/Ausschnitt nachmessen, ADAPT in soundbar.py anpassen;15;120
 2;2;Hochtöner Dayton ND25FA-4 (4 Ohm);Ø66, Ausschnitt 45, Tiefe 36;15.95;32
-3;4;Passivmembran SB Acoustics SB15SFCR-00 (5x8 Zoll oval);Sd 178 cm2, Xmax 11 mm; Ausschnitt im Modell 190x118 (Annahme);50;200
-4;1;Verstärker Dayton KABD-4100 (4x100 W, DSP, BT 5.0);10-39 V, empf. 36 V, Platine ca. 122x92;129.95;130
-5;1;Netzteil 36 V ca. 9,7 A (Mean Well LRS-350-36 oder UHP-350-36);Hohlstecker 5,5x2,1;75;75
-6;1;HDMI-ARC-Audio-Extractor (z.B. Avantree HAX06);ARC, kein eARC;65;65
-7;1;DSP-Programmierstecker (Dayton ICP1/KPX) - ggf. ausleihen;für SigmaStudio;25;25
-8;1;3,5-mm-Kabel + Lautstärke-Poti/Drehgeber mit Knopf;laut KABD-Handbuch;;12
-9;1;DC-Buchse 5.5/2.1 Einbau, Kippschalter 19,2x13, Sicherungshalter 10 A, Klinkenbuchse 3,5, LED 5 mm;;;15
-10;1;LED-Streifen 5 V, 8 mm, ca. 1,6 m + Treiber;;;10
-11;1;Schrauben M3x12 (40) + M3-Muttern (40) + M3x8 selbstschneidend (70);Stöße + Rückplatten;;10
-12;1;Lautsprecherkabel 0,75 mm2 (8 m), Schrumpfschlauch, Kabelbinder;;;12
-13;1;EPDM-Dichtband selbstklebend 3x6 mm, ca. 20 m;;;12
-14;1;Silikon neutral + Heißkleber;;;10
-15;1;Laminierharz Epoxid 2K ca. 1,5 kg + Pinsel;;;45
-16;1;Alubutyl Reckhorn 2 mm, 2 m2;;40;40
-17;1;Polyester-Füllwatte 0,5 kg;;;10
-18;1;Akustikstoff schwarz 30x30 cm;;;5
-19;6;Gummifüße selbstklebend 12 mm;;;5
-20;1;Filament PETG/PLA+ schwarz ca. 4 kg + Silk-Kupfer 0,4 kg;laut DRUCKPLAN.md;22;95
-22;1;Einschmelz-Gewindeeinsätze M3 x 5,7 (Messing) – Rückplatten + Montageplatte;50 Stück (46 benötigt);;10
-23;1;Einschmelz-Gewindeeinsätze M3 x 4 (Messing) – Lautsprecher;60 Stück (48 benötigt);;10
-24;1;Schrauben M3 x 8 Linsenkopf ISO 7380 (Rückplatten 42 + Treiber 48);100 Stück;;8
-25;1;Schrauben M3 x 12 + Muttern M3 (Stöße);45 Stück;;6
-26;1;Schrauben M4 x 12/16 + Muttern + große Scheiben (Wandschiene 14, Membranen 32);ca. 60 Sätze;;12
-27;1;Abstandshülsen M3 6 mm + M3 x 6/8 (Platinen);Satz;;5
-28;1;Blechschrauben 2,9 x 9,5 (Hochtöner);12 Stück;;3
-29;1;Alu-Hängeschiene 1,5 m + Wanddübel 8 mm + Schrauben 5 x 50 (8 Stück);;;30
-30;1;WAGO 221-415 (4 Stück), Aderendhülsen-Sortiment, Schrumpfschlauch, Lötzinn;;;20
-31;1;Lautsprecherkabel 2 x 1,0 mm2 15 m + 2 x 0,75 mm2 2 m + DC-Kabel 2 x 1,5 mm2 2 m;;;25
-32;1;Sicherungshalter + Sicherung 10 A/2 A, DC-DC-Wandler 36 V -> 5 V (LM2596HV), USB-Kabel, Widerstand 150 Ohm;;;15
-33;1;Doppelseitiges Klebeband VHB 6 mm 3 m + Heißklebe-Patronen;;;10
-34;1;Antidröhn-Streichmasse wasserbasiert (optional) 0,5 l;;;15
-35;1;Rest: Reserve/Kleinteile;;;15
-;;;;;
-; ; ; ;GESAMT ca.; ca. 1500 (Schätzung)
+3;2;Passivmembran SB Acoustics SB15SFCR-00 (5x8 Zoll);Sd 178 cm2;27.23 (Angebot, sonst 32.95);54;66
+4;1;Bluetooth-Verstärker 2 x ca. 50-100 W mit Netzteil (z.B. Fosi BT30D);Etikett prüfen (Chip, Spannung, Leistung);90;90
+5;1;HDMI-ARC-Adapter (ARC, Stereo/PCM) mit 3,5-mm- oder Optisch-Ausgang;kein eARC;22;22
+6;2;Hochtöner-Weiche: Folienkondensator 10 uF/63 V + Widerstand 3,3 Ohm/10 W;passiv;3;6
+7;1;Filament PLA/PETG ca. 2,9 kg + Silk-Kupfer 0,3 kg;laut DRUCKPLAN.md;;50
+8;1;Einschmelz-Gewindeeinsätze M3x5,7 (40) + M3x4 (40) Messing;;;14
+9;1;Schrauben M3x8 (70), M3x12 (30) + Muttern M3 (30), M4x12/16 + Muttern + Scheiben (30 Sätze), Blechschrauben 2,9x9,5 (12);;;21
+10;1;EPDM-Dichtband 3x6 mm 15 m, Silikon, Heißkleber, VHB-Band;;;20
+11;1;Lautsprecherkabel 2x1,0 mm2 10 m + 2x0,75 mm2 2 m + DC-Kabel 2x1,5 mm2 2 m;;;18
+12;1;WAGO 221-413 (4), Aderendhülsen, Schrumpfschlauch, Lötzinn;;;12
+13;1;Sicherungshalter + Sicherung, Kippschalter (DC), DC-Buchse, AUX-Buchse, Wandler 5 V (LM2596), LED 5 mm + Widerstand, Poti;;;15
+14;1;LED-Streifen 5 V 8 mm 1,0 m;;;8
+15;1;Epoxid-Laminierharz 0,5 kg + Pinsel/Handschuhe;;;20
+16;1;Alubutyl 2 mm (1 Rolle 2 m2, nur ca. 0,35 m2 nötig);;;27
+17;1;Polyester-Füllwatte 0,4 kg;;;6
+18;1;Wandschiene Alu 1,0 m + Dübel/Schrauben (6 Stück);;;20
+19;4;Gummifüße 12 mm;;;3
+
+;;;;GESAMT Variante C (sparsam);ca. 558 (Schätzung)
