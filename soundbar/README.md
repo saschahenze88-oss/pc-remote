@@ -8,8 +8,8 @@ Eine Soundbar, 1400 × 120 × 160 mm, in **7 Teilen à 200 mm** – jedes Teil p
 - **2 Atmos-Lautsprecher** oben, **30° nach vorn geneigt** (reflektieren von der Decke zum Hörer)
 - **2 Seitenlautsprecher** in den Stirnseiten
 - **4 große ovale Passivmembranen** (quer, nach hinten) – je eine pro Lautsprecher-Paar
-- **Eine einzige Platine:** Dayton KABD-4100 (4×100 W, DSP, Bluetooth) + kleines HDMI-ARC-Modul
-- Kupfer-Gitter, LED-Streifen unten, mattschwarzes Gehäuse
+- **Eine einzige Platine:** Dayton KABD-4100 (4×100 W, 36 V, DSP, Bluetooth) + kleines HDMI-ARC-Modul
+- Kupfer-Gitter mit Spitze in der Mitte, LED-Streifen unten, mattschwarzes Gehäuse
 
 ## Dateien
 - `cad/soundbar.py` – erzeugt alle STL-Dateien (Maße oben ändern, dann `python3 soundbar.py`)
@@ -18,6 +18,7 @@ Eine Soundbar, 1400 × 120 × 160 mm, in **7 Teilen à 200 mm** – jedes Teil p
 - `DRUCKPLAN.md` – was wie gedruckt wird
 - `AKUSTIK.md` – Kammern, Passivmembran, Strömungsgeräusche, Dämmung (Epoxid, Alubutyl, Füllwatte)
 - `electronics/ELEKTRONIK.md` – Platine, Verkabelung, Einstellungen
+- `KAUFLISTE.md` – wo kaufen, mit Links
 - `BOM.csv` – Einkaufsliste (ca. 1000 €, Schätzung)
 - `sketches/01…11` – alle Zeichnungen in Farbe
 

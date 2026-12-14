@@ -20,7 +20,7 @@ ZC    = H/2
 RAD   = 10.0                           # Rundung Vorderkanten/Stirnseiten
 
 # ---- Breitbandtreiber 3,5" (Annahme Dayton DSA90-8: Rahmen Ø92, Frontmontage mit Lippe) – NACHMESSEN! ----
-BB = dict(hole=78.0, lip=92.6, lip_d=3.0, gr=98.0, gr_d=2.0)
+BB = dict(hole=72.0, lip=92.6, lip_d=3.0, gr=98.0, gr_d=2.0)
 # ---- Hochtöner 1" (Annahme Dayton ND25FA-4: Frontplatte Ø66, Ausschnitt Ø45) ----
 TW = dict(hole=45.0, lip=66.6, lip_d=3.0, gr=72.0, gr_d=2.0)
 PAIR_SEGS = (1,2,4,5)                  # Segmente mit Paar + Passivmembran
@@ -37,7 +37,7 @@ KNOB, LED = (722, 7.2), (678, 5.2)
 BOLTS=[(40,16),(40,60),(40,104),(115,16),(115,60),(115,104)]     # (y,z) M3 je Stoß
 WIRE=[(100,30),(100,90)]               # Kabeldurchführungen Ø10 (mit Silikon verschließen!)
 SOCK=[(14,52),(186,52),(14,140),(186,140)]                       # Sockel Montageplatte im Elektronik-Segment
-BOARD=(152.0,102.0)                    # Verstärkerboard (Annahme 6x4 Zoll) – nachmessen
+BOARD=(122.0,92.0)                     # KABD-4100 laut Dayton 4,8x3,6 Zoll, Löcher 111,76x81,28
 
 def box(x0,x1,y0,y1,z0,z1): return Pos((x0+x1)/2,(y0+y1)/2,(z0+z1)/2)*Box(x1-x0,y1-y0,z1-z0)
 def cy(x,z,r,y0,y1): return Pos(x,(y0+y1)/2,z)*(Rot(X=90)*Cylinder(r,y1-y0))
@@ -119,14 +119,21 @@ def shelf():      # Regal für ARC-Modul
         for gy in (65,100,130): t-=box(gx-1.5,gx+1.5,gy-5,gy+5,71,75.5)
     return t
 
-def disc(d_out, holes_r, pitch=5.0, hole=3.0):
+def disc(d_out, holes_r, pitch=5.0, hole=3.0, spike=12.0, hub=9.0):
+    """Kupfer-Gitter mit Spitze in der Mitte (Kegel) + Ring aus 8 Mini-Spitzen."""
     g=Cylinder(d_out/2,1.6,align=(Align.CENTER,Align.CENTER,Align.MIN)); cuts=[]
     n=int(holes_r/pitch)+2
     for a in range(-n,n+1):
         for b in range(-n,n+1):
             px=a*pitch+(b%2)*pitch/2; pz=b*pitch*0.866
-            if math.hypot(px,pz)<=holes_r: cuts.append(Pos(px,pz,-1)*Cylinder(hole/2,4,align=(Align.CENTER,Align.CENTER,Align.MIN)))
-    return g-Compound(cuts)
+            r=math.hypot(px,pz)
+            if hub+2.5<r<=holes_r: cuts.append(Pos(px,pz,-1)*Cylinder(hole/2,4,align=(Align.CENTER,Align.CENTER,Align.MIN)))
+    g=g-Compound(cuts)
+    g+=Pos(0,0,1.5)*Cone(hub,0.4,spike)                        # Haupt-Spitze
+    for k in range(8):
+        an=math.radians(k*45+22.5); rr=hub+5.5
+        g+=Pos(rr*math.cos(an),rr*math.sin(an),1.5)*Cone(2.6,0.3,spike*0.4)
+    return g
 
 def to_print(shape,name,rot=True):
     s=shape
@@ -143,4 +150,4 @@ if __name__=='__main__':
     to_print(tray(),'montageplatte_boden',rot=False)
     to_print(shelf(),'regal_arc_modul',rot=False)
     to_print(disc(97.6,40),'gitter_breitband_12x',rot=False)
-    to_print(disc(71.6,28),'gitter_hochtoener_2x',rot=False)
+    to_print(disc(71.6,28,spike=7.0,hub=6.0),'gitter_hochtoener_2x',rot=False)
