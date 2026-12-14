@@ -1,49 +1,65 @@
-# Soundbar „Bar-14“ – Bluetooth + HDMI, 14 aktive Treiber, 4 ovale Passivmembranen
+# AURA – Soundbar mit Bluetooth, HDMI (ARC) und Atmos-Deckenlautsprechern
 
-**Kein Teil des PC-Remote-Projekts** – eigener Ordner `soundbar/`.
+Eigener Ordner `soundbar/` (gehört nicht zum PC-Remote-Projekt).
 
-## Was es ist
-- **Maße:** 960 × 100 × 120 mm (L × H × T), in **4 Teilen à 240 mm** gedruckt (Druckbett mindestens 250 × 250 mm), danach verschraubt.
-- **Treiber:** **alle aktiven Lautsprecher sind Breitband** (keine Weiche zwischen Bass und Höhen): 6 × Breitband 2" vorne, 2 × Breitband 2" seitlich (Stirnseiten), 2 × Breitband 2" **nach oben, 15° zum Hörer geneigt** (Atmos-Effekt über die Decke), 2 × Breitband 3" als Bass-Treiber, dazu **2 Hochtöner 1" vorne** und **4 ovale Passivmembranen hinten** (je 2 pro Bass-Treiber, strahlen nach hinten).
-- **Anschlüsse:** HDMI (ARC zum TV), Bluetooth 5, AUX 3,5 mm, 24-V-Netzteil.
-- **Form:** abgerundete Vorderkanten (6 mm), flache Front mit Gitter, nur die Atmos-Ringe ragen ca. 14 mm über die Oberseite.
-- **Leistung:** 3 Verstärkermodule × 2 × 50 W. Rechnerisch ca. **150–190 W Spitze** (Front 2×18 W, Seite/Oben/Hochtöner 2×28 W, Bass 2×30 W) und ca. 100–120 W Dauerton. Die ≥150 W sind **Musik-/Spitzenleistung**, kein Dauerwert; bei Billigtreibern sind Watt-Angaben oft geschönt.
-- **Preis:** ca. **240 €** komplett inkl. Filament (siehe `BOM.csv`; Preise geschätzt, schwanken).
-
-## Ordner
-| Pfad | Inhalt |
+## Daten auf einen Blick
+| | |
 |---|---|
-| `cad/stl/` | **Fertig zum Drucken** (13 STL-Dateien) |
-| `cad/soundbar.py` | Parametrisches Modell (Python/build123d) – Maße ändern, `python3 soundbar.py` erzeugt die STL neu |
-| `sketches/` | Skizzen 01–07 (Vorder-, Draufsicht, Rück, Schnitt, **4b Atmos-Winkel**, Blockschaltbild, 3D, Schutzfilter) |
-| `electronics/SCHALTPLAN.md` | Platine W (Mischer/Lautstärke/Schutzfilter) komplett mit Werten + Verdrahtung |
-| `electronics/filter_calc.py` | Rechenprüfung des Schutzfilters |
-| `BOM.csv` | Einkaufsliste |
+| **Maße** | **1200 × 110 × 133 mm** (L × H × T), ca. 5–6 kg fertig |
+| **Aufbau** | 6 Druckteile à 200 mm, verschraubt · abgerundete Kanten · matt Schwarz mit **Kupfer-Gittern** und **Licht-Streifen** an der Unterseite |
+| **Lautsprecher** | **12 × Breitband 3" (alle gleich)**: 6 Front, 2 Bass (außen vorne), 2 seitlich, 2 nach oben **15° geneigt (Atmos)** · **2 × Hochtöner 1"** vorne · **4 × ovale Passivmembranen** hinten |
+| **Anschlüsse** | HDMI (ARC zum TV), Bluetooth 5, AUX 3,5 mm, Netzteil 24 V |
+| **Leistung** | 3 × (2 × 50 W) Verstärker, rechnerisch **ca. 150–190 W Spitze**, ca. 100–120 W Dauerton |
+| **Preis** | ca. **310 €** komplett (`BOM.csv`) |
+| **Drucker** | Bauraum ≥ **220 × 220 × 140 mm**; ca. 2,1 kg Filament, ca. 85 h (`DRUCKPLAN.md`) |
 
-## Drucken
-Teile (je 1×, außer wo angegeben): `seg1…seg4` (4 Gehäuseteile), `rueckplatte_1…4`, `frontgitter_1…4`, `montageplatte_2x_drucken` (**2×**).
-- Gehäuseteile liegen schon **Front nach unten** (kein Stützmaterial nötig). Rückplatten/Gitter/Montageplatte liegen flach.
-- PETG oder PLA+, Düse 0,4, Schichthöhe 0,2, **Wände 4 Linien**, Füllung 25 % Gyroid (Gehäuse soll dicht sein, damit der Bass sauber klingt).
-- Teil 1 und Teil 4 sind Spiegelbilder – bitte nicht verwechseln.
-- **Atmos-Ringe (Teil 1 und 4):** Die geneigte Öffnung braucht **Stützmaterial nur an diesen Ringen** (im Slicer „Stützen“ auf *nur Auflageplatte/Support Enforcers* oder automatisch). Alternativ Teil auf den Rücken (offene Seite nach oben) legen.
+## Was liegt wo
+| Datei / Ordner | Inhalt |
+|---|---|
+| `cad/stl/` | **Alle STL-Dateien, fertig zum Drucken** (15 Stück; auch als `soundbar_stl.zip`) |
+| `DRUCKPLAN.md` | **Wie und was gedruckt wird**: Einstellungen, Mengen, Lage, Gewicht, Zeit |
+| `BOM.csv` | Einkaufsliste mit Daten, worauf du beim Kauf achten musst |
+| `electronics/SCHALTPLAN.md` | Platine W mit allen Werten, Anschlüsse, Lautsprecher-Verdrahtung |
+| `sketches/01…12*.png` | Alle Zeichnungen **in Farbe** mit Maßen (siehe Liste unten) |
+| `cad/soundbar.py` | Parametrisches Modell – Maße ändern, `python3 soundbar.py` erzeugt neue STL |
 
-## Zusammenbau
-1. Treiber von **innen** an die Front setzen (Flansch sitzt in der Vertiefung), mit Silikon oder Heißkleber **luftdicht** festkleben. Seitliche Treiber in die Stirnwand (Teile 1 und 4), die **oberen Treiber von innen in die geneigten Ringe** (Gitter bei Bedarf mit Gaze/Lautsprecherstoff abdecken). Hochtöner (Teil 2/3) mit 4,7 µF in Reihe nach Schaltplan.
-2. Ovale Passivmembranen von innen in die Rückplatten 1 und 4 kleben. **Wichtig:** Tuning – wenn der Bass wummert/zu dünn ist, Münzen oder Knetmasse auf die Passivmembran kleben (mehr Gewicht = tiefer, aber leiser).
-3. Stoßstellen: Teile 1+2, 2+3, 3+4 mit je **4 × M3×12** verschrauben (Mutter liegt im Sechskantfach, Schraubenkopf zeigt in das linke Teil – mit **Winkel-Sechskantschlüssel** von hinten). Kabeldurchgänge (Ø16 bzw. Ø30 mm) nach dem Verlegen mit Heißkleber abdichten (bei Teil 1/4 wichtig).
-4. Montageplatten auf die 4 Sockel in Teil 2 und 3 schrauben. Darauf: Verstärker A, B, C, Platine W, Buck 5 V, Bluetooth, HDMI-ARC-Adapter (mit Kabelbindern durch die Schlitze befestigen).
-5. Rückplatte 2: DC-Buchse, Schalter, HDMI-Buchse des Adapters (Ausschnitt 16 × 7 mm); Rückplatte 3: AUX-Buchse. Vorne: Poti (Ø7,2) und LED in Teil 2.
-6. Rückplatten mit je 4 × M3×8 selbstschneidend. Frontgitter in die Vertiefung kleben (Klebeband oder Heißklebepunkte).
+### Zeichnungen
+01 Vorderansicht · 02 Draufsicht · 03 Rückansicht · 04 Seitenschnitt · 05 Atmos-Winkel · 06 Teile/Druckplan · **07 Teilzeichnung je Teil 1–6 mit allen Maßen** · 08 Blockschaltbild · 09 Schaltplan Platine W · 10 Lautsprecher-Verdrahtung · 11 Explosionszeichnung · 12 3D-Ansichten
 
-## Bedienung / Hinweise
-- Quelle wird **nicht umgeschaltet**, alle drei werden gemischt (nur eine spielt gleichzeitig). Zur Not Lötbrücken JP1–JP3 trennen.
-- **HDMI:** TV → ARC-Adapter. Im TV-Menü „Audio-Ausgang: HDMI-ARC“ und Format **PCM/Stereo** wählen. Dolby/DTS/eARC und Atmos-Dekodierung **kann diese günstige Lösung nicht** – das „Atmos-Gefühl“ entsteht nur über die geneigten Deckenlautsprecher (Reflexion, Raumeffekt). Das wirkt am besten bei einer glatten, nicht zu hohen Decke (ca. 2,2–3 m) und 2–3 m Hörabstand; der Neigungswinkel (15°) lässt sich oben in `soundbar.py` (`UP_TILT`) ändern. Echtes Dolby-Atmos-Decoding gibt es nicht. HDMI-Durchschleifen ist nicht eingebaut.
-- Bass-Treiber nicht übersteuern: Pegel an Modul C zurückdrehen, wenn es klirrt.
+## 1 · Einkaufen (wichtig!)
+Die STL-Dateien passen auf **Standard-Maße**. Kaufe die Treiber **mit diesen Grenzen** (steht im Datenblatt/Angebot):
+- **Breitband 3"**: Rahmen-Außen-Ø **max. 78 mm**, Einbautiefe **max. 38 mm**, 4 Ω, ≥ 30 W. Alle 12 gleich → nur ein Typ bestellen, am besten 13 Stück (1 Reserve).
+- **Hochtöner 1"**: Rahmen-Ø max. 44 mm, Tiefe max. 25 mm, 8 Ω.
+- **Passivmembran oval**: Ausschnitt ca. 44 × 90 mm. Das ist das am schwersten zu findende Teil. Findest du eine andere Größe: `PR_CUT` und `PR_FLANGE` oben in `soundbar.py` ändern (bei runder Membran Breite = Höhe).
+- Weicht dein Treiber ab (Ausschnitt-Ø, Flansch-Ø), ändere `BB` / `TW` in `soundbar.py`.
 
-## Ehrlich: Was ist geprüft, was nicht
-- ✅ Gehäuse-Modell rechnet fehlerfrei durch, alle Teile gültig und ≤ 240 × 117 mm; Skizzen sind aus denselben Zahlen erzeugt.
-- ✅ Schutz-Hochpass (ca. 83 Hz) rechnerisch geprüft.
-- ⚠️ **Treiber-Maße sind Standardwerte** (2": Ausschnitt Ø45, Flansch Ø55,5; 3": Ausschnitt Ø66, Flansch Ø78; Hochtöner Ø34/Ø44; Passivmembran oval 40×84/50×94). Vor dem Druck **mit dem Datenblatt der gekauften Treiber vergleichen** und oben in `soundbar.py` anpassen. Ebenso Buchsen und Moduleinbauten.
-- ⚠️ **Platine:** Ich habe Schaltplan, Werte und Berechnung geliefert, aber **keine bestellbaren Leiterplatten-Dateien (Gerber)** – die kann ich hier nicht prüfen, und ungeprüfte Fertigungsdaten zu bestellen wäre Geldverschwendung. Die Schaltung ist einfach genug für Lochraster. Wenn du eine echte Leiterplatte willst: ich kann als nächsten Schritt eine KiCad-Datei vorbereiten (du müsstest sie dann in KiCad prüfen).
-- ⚠️ **Klang, Atmos-Wirkung und Passivmembran-Abstimmung nicht gemessen** – das geht nur am echten Aufbau (siehe Tuning oben).
-- ⚠️ 24-V-Netzteil und Verstärker werden warm; der Lüftungsschlitz-Bereich in den Rückplatten 2/3 nicht zustellen. Netzteil extern (CE-geprüft) – **keine Netzspannung im Gehäuse**.
+## 2 · Drucken
+Siehe **`DRUCKPLAN.md`** (alle Teile, Menge, Lage, Einstellungen). Kurz: PETG/PLA+ schwarz matt, 0,2 mm, **4 Wände**, 20 % Gyroid; Gehäuseteile liegen schon richtig (Front unten). **Zuerst nur Teil 1 drucken** und die Treiber probeweise einsetzen.
+
+## 3 · Zusammenbau (Reihenfolge)
+Werkzeug: Innensechskant-Winkelschlüssel 2,5 mm, kleiner Schraubendreher, Lötkolben, Heißklebepistole oder Silikon, Seitenschneider, Multimeter.
+
+1. **Teile entgraten**, Löcher nachbohren (Ø3 mm), Schraub-Passprobe: je ein Teil an das nächste halten.
+2. **Treiber einsetzen** (von innen): Silikon oder Heißkleber umlaufend auf den Flansch, in die Vertiefung drücken, **luftdicht** – 24 h trocknen. 3"-Treiber: Teile 1, 2, 5, 6 (vorne) · Seiten-Treiber in Stirnwand von Teil 1 und 6 · **Atmos-Treiber** von innen in den geneigten Ring von Teil 2 und 5 · Hochtöner in Teil 3 und 4. Anschlusskabel (+/−) vorher anlöten, Polung merken (rot = +).
+3. **Passivmembranen** von innen in die Rückplatten 1 und 6 kleben (Ausschnitt oval). Tuning später (Schritt 9).
+4. **Montageplatten** (2 ×) mit je 4 × M3×8 auf die Sockel in Teil 3 und 4 schrauben. Darauf nach Zeichnung 08/09 anordnen: Verstärker A, B, C, Platine W, Buck 5 V, Bluetooth, HDMI-ARC-Adapter. Mit Kabelbindern durch die Schlitze sichern.
+5. **Elektronik verdrahten** (`electronics/SCHALTPLAN.md`, Zeichnung 10): zuerst 24 V → Sicherung → Schalter → Verteiler, **noch ohne Lautsprecher**. 5 V und 12 V messen. Dann Signalweg: ARC-Adapter/Bluetooth/AUX → Platine W → Verstärker.
+6. **Lautsprecher anschließen**: A: je 3 Front in Reihe; B: je Seite+Oben in Reihe, Hochtöner mit 4,7 µF parallel; C: je 1 Bass.
+7. **Teile verschrauben** (links → rechts): je Stoß **4 × M3×12** (Mutter liegt im Sechskantfach, Schrauben mit dem Winkelschlüssel von hinten). Kabel durch die Löcher (Ø20, Mitte Ø40) fädeln und **mit Heißkleber abdichten**.
+8. **LED-Streifen** in die Unterseiten-Rille kleben (durchgehend über alle Teile), Anschluss durch das Loch in Teil 3 (5 V vom Buck).
+9. **Rückplatten** mit 4 × M3×8 pro Platte anschrauben (zuerst Platte 3 + 4 mit den Anschlüssen). **Gitter**: Akustikstoff hinterlegen, Kupfer-Gitter in die Vertiefung klicken/kleben. Gummifüße 10 mm unter die Bar.
+10. **Inbetriebnahme**: Lautstärke auf Minimum, Netzteil an, Musik per Bluetooth. Pegel der Module A/B ca. 70 %, C ca. 60 %. **Passivmembranen abstimmen**: klingt der Bass dünn/dröhnt es, Münzen oder Knete auf die Membran kleben (mehr Gewicht = tieferer, leiserer Bass).
+
+## 4 · Bedienung
+- **Eingänge** werden gemischt (eine Quelle gleichzeitig). **HDMI**: TV → ARC-Adapter; im TV „Audio-Ausgang: HDMI ARC“, Format **PCM/Stereo**. Dolby/DTS/eARC dekodiert diese günstige Lösung **nicht**, ebenso kein HDMI-Durchschleifen.
+- **Atmos-Effekt** entsteht durch die 15° geneigten Deckenlautsprecher (Reflexion, kein echtes Dolby Atmos). Wirkt am besten bei glatter Decke 2,2–3 m und 2–3 m Hörabstand. Winkel in `soundbar.py` (`UP_TILT`).
+- Lautstärke: Drehknopf vorne; LED zeigt Betrieb.
+
+## 5 · Ehrlich: Was ist geprüft, was nicht
+- ✅ Alle 15 Teile rechnen fehlerfrei durch (gültige Körper), passen in 200 × 120 × 130 mm; Zeichnungen stammen aus denselben Zahlen wie das Modell.
+- ✅ Schutz-Hochpass (ca. 83 Hz) und die Schaltung sind rechnerisch bzw. per Netzliste geprüft, nicht aufgebaut.
+- ⚠️ **Treiber-/Buchsen-Maße sind Standardwerte** – prüfe sie mit Teil 1 (siehe 1 und 2).
+- ⚠️ **Nicht gedruckt, nicht gehört:** Klang, Passivmembran-Abstimmung, Atmos-Wirkung und die Druckbarkeit des geneigten Rings (Stützen!) sind nicht am echten Teil getestet.
+- ⚠️ **Platine:** Schaltplan + Werte + Verdrahtung sind komplett (Lochraster). **Bestellbare Leiterplatten-Dateien (Gerber) liefere ich bewusst nicht**, weil ich sie hier nicht prüfen kann. Auf Wunsch bereite ich eine KiCad-Datei vor, die du dann kontrollierst.
+- ⚠️ Das 24-V-Netzteil bleibt **extern** (keine Netzspannung im Gehäuse). Verstärker werden warm: Lüftungsschlitze in den Rückplatten 3 und 4 nicht zustellen.
+- ⚠️ Die Elektronikplätze (Teil 3/4) sind nach Standard-Modulgrößen geplant; passt ein Modul nicht, anders anordnen oder mir die Maße nennen – ich passe die Montageplatte an.

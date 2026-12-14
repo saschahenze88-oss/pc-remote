@@ -1,24 +1,28 @@
-Pos;Menge;Teil;Daten;Preis ca. EUR (Stk);Summe ca. EUR
-1;10;Breitband-Lautsprecher 2 Zoll;Ø ca. 52 mm Rahmen, 4 Ohm, 10-15 W (6 Front, 2 Seite, 2 oben geneigt);3.50;35
-2;2;Breitband-Bass-Treiber 3 Zoll;Ø ca. 76-78 mm Rahmen, 4 Ohm, 30 W, Breitband;8;16
-2b;2;Hochtöner 1 Zoll Kalotte;8 Ohm, Rahmen ca. 44 mm, 20 W;4;8
-2c;2;Folienkondensator 4,7 µF 100 V;für Hochtöner;1;2
-3;4;Passivmembran oval ca. 2x3,5 Zoll (50x90 mm);zum Bass-Treiber passend (Hersteller egal);4;16
-4;3;Verstärkermodul TPA3116D2 2x50W;12-24 V, Stereo, 4-8 Ohm;11;33
-5;1;Netzteil 24 V / 10 A mit 5.5x2.1 mm Hohlstecker;mind. 240 W, CE;22;22
-6;1;Bluetooth-5-Audio-Empfänger-Modul;5 V, Analog-Ausgang (L/R);7;7
-7;1;HDMI-ARC-Audio-Adapter;HDMI ARC -> Analog 3,5 mm / Cinch;20;20
-8;1;Step-Down-Wandler 24 V -> 5 V;MP1584 / LM2596 mit Einstellung auf 5,1 V;2;2
-9;1;LM7812 (TO-220) + Kondensatoren;Spannung für Opamps;1;1
-10;3;NE5532P (DIP-8) + 3 Fassungen;Opamp (Mischer + Schutzfilter);1.2;3
-11;1;Doppel-Poti 50 kOhm log, Stereo, 6 mm Achse + Knopf;Lautstärke;2.5;3
-12;1;Widerstände/Kondensatoren laut SCHALTPLAN.md;1% / Folien-C;;6
-13;1;Lochraster-/Leiterplatte ca. 100x60;;;3
-14;1;DC-Buchse 5.5/2.1 Einbau (Ø11) + Kippschalter 19x13 + Sicherung 10 A;;;5
-15;1;3.5mm-Klinkenbuchse (AUX), Einbau;;;1
-16;1;LED 5 mm + Vorwiderstand;;;0.5
-17;1;Schrauben: M3x12 Zylinder-Innensechskant (12 Stk), M3-Muttern (12 Stk), M3x8 selbstschneidend (24 Stk), M2.5-Schrauben für Treiber;;;8
-18;1;Lautsprecherkabel 0,75 mm² (5 m), Schrumpfschlauch, Heißkleber;;;8
-19;1;Filament PETG oder PLA+ ca. 2,3 kg;Wandstärke 4 mm = fast massiv;20;46
+Pos;Menge;Teil;Daten (wichtig beim Kauf);Preis ca. EUR/Stk;Summe ca. EUR
+1;12;Breitband-Lautsprecher 3 Zoll;4 Ohm, mind. 30 W RMS, Rahmen max. Ø78 mm, Einbautiefe max. 38 mm, alle GLEICH (6 Front, 2 Bass, 2 Seite, 2 oben);7;84
+2;2;Hochtöner 1 Zoll Kalotte;8 Ohm, Rahmen max. Ø44 mm, Einbautiefe max. 25 mm;4;8
+3;4;Passivmembran oval;passend zum Ausschnitt ca. 44x90 mm (außen ca. 54x100 mm) - Maße notfalls in soundbar.py anpassen;5;20
+4;3;Verstärkermodul TPA3116D2 2x50W;12-24 V Stereo, mit Poti;11;33
+5;1;Netzteil 24 V / 10 A, Hohlstecker 5.5x2.1;mind. 240 W, CE-geprüft;22;22
+6;1;Bluetooth-5-Audio-Empfängermodul;5 V, Analog-Ausgang L/R (3.5 mm oder Lötpads);7;7
+7;1;HDMI-ARC-Audio-Adapter;HDMI ARC -> Analog (3.5 mm/Cinch), 5 V;20;20
+8;1;Step-Down-Wandler 24->5 V, 3 A;z. B. LM2596-Modul, auf 5,1 V einstellen;3;3
+9;1;LED-Streifen 5 V, ca. 1,1 m, 8 mm breit, selbstklebend;warmweiß oder cyan (60 LED/m);5;5
+10;1;LM7812 + 2 Kondensatoren 100 nF, 10 uF;;1;1
+11;3;NE5532P (DIP-8) + 3 Fassungen;;1.2;4
+12;1;Doppelpoti 50 kOhm log (Stereo) 6 mm Achse + Knopf;Lautstärke;3;3
+13;1;Widerstände/Kondensatoren laut SCHALTPLAN.md;1 % Metallfilm, Folien-C;;8
+14;2;Folienkondensator 4.7 uF/100 V (Hochtöner);;1;2
+15;1;Lochrasterplatine ca. 100x60 + Stiftleisten/Schraubklemmen;;;4
+16;1;DC-Buchse 5.5/2.1 Einbau Ø11, Kippschalter 19.2x13, Sicherungshalter + 10 A;;;6
+17;1;Klinkenbuchse 3.5 mm Einbau (AUX), 1 LED 5 mm + Widerstand;;;2
+18;1;Schrauben: M3x12 Innensechskant 24 Stk + M3-Muttern 24 Stk;für die 5 Stöße (20 benötigt);;4
+19;1;Schrauben: M3x8 selbstschneidend (Kombi) 40 Stk;Rückplatten + Montageplatten;;3
+20;1;Lautsprecherkabel 0,75 mm2 (6 m), Schrumpfschlauch, Kabelbinder;;;9
+21;1;Silikon oder Heißkleber + Schaumstoffdichtband;Treiber luftdicht einsetzen;;6
+22;1;Akustikstoff/Lautsprechervlies 30x30 cm schwarz;hinter den Kupfer-Gittern;;4
+23;4;Gummifüße selbstklebend 10 mm;;0.75;3
+24;1;Filament PETG/PLA+ schwarz matt 2.1 kg + Silk-Kupfer 0.2 kg;;20;46
+25;1;Mattlack schwarz (Spray), optional;;;10
 ;;;;;
-;;;;GESAMT ca.;ca. 240
+;;;;GESAMT ca.;ca. 313
