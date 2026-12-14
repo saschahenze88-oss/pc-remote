@@ -1,27 +1,24 @@
-Pos;Menge;Teil;Daten / worauf du achten musst;Preis ca. EUR/Stk (Schätzung);Summe ca. EUR
-1;12;Breitband-Lautsprecher 3,5 Zoll, 8 Ohm;Empfehlung Dayton DSA90-8 (Alu-Konus, 20 W RMS / 40 W, Frontmontage, ca. Ø92 Rahmen) oder ND90-8 (OD ca. 104 - passt NICHT); alle 12 gleich; Maße vor Druck nachmessen!;35;420
-2;2;Hochtöner 1 Zoll Dayton ND25FA-4 (4 Ohm);Frontplatte Ø66, Ausschnitt Ø45, Tiefe ca. 36;28;56
-3;4;Passivmembran groß (oval quer ca. 160x90, ersatzweise rund 4 Zoll DSA115-PR);schwer zu finden - Maße notfalls in soundbar.py anpassen;30;120
-4;1;Dayton KABD-4100 Verstärker-Platine (4x100 W, DSP, Bluetooth 5);Spannung/Maße im Handbuch prüfen!;90;90
-5;1;DSP-Programmierstecker (ICP1/KPX laut Handbuch) - ggf. Leihgabe;für SigmaStudio;25;25
-6;1;Netzteil laut KABD-Handbuch (Spannung!), mind. 300 W, Hohlstecker 5,5x2,1, CE;extern;45;45
-7;1;HDMI-ARC-Audio-Extractor (Modul) mit Analog- oder Optisch-Ausgang;PCM; ggf. Optisch-Analog-Wandler;35;35
-8;1;3,5-mm-Kabel-Kit/AUX-Kabel zum KABD (J5);;8;8
-9;1;Lautstärke-Poti/Drehgeber (laut KABD-Handbuch) + Knopf;;6;6
-10;1;DC-Buchse 5.5/2.1 Einbau Ø11, Kippschalter 19.2x13, Sicherungshalter + 10 A;;;8
-11;1;Klinkenbuchse 3,5 mm Einbau (AUX), 1 LED 5 mm + Widerstand;;;3
-12;1;LED-Streifen 5 V, 8 mm breit, ca. 1,6 m, selbstklebend + passender Treiber/Anschluss;warmweiß oder cyan;;8
-13;1;Schrauben: M3x12 Innensechskant 40 + M3-Muttern 40 (36 benötigt);6 je Stoß x 6 Stöße;;5
-14;1;Schrauben: M3x8 selbstschneidend 60 (Rückplatten 42 + Platten 12);;;4
-15;1;Lautsprecherkabel 0,75 mm2 (8 m), Schrumpfschlauch, Kabelbinder;;;12
-16;1;EPDM-/Schaumstoff-Dichtband selbstklebend 3x6 mm, ca. 15 m;an allen Stößen und Rückplatten;;10
-17;1;Silikon (neutral) + Heißkleber;Treiber/Kabeldurchführungen;;10
-18;1;Laminierharz Epoxid (2K) ca. 1 kg + Pinsel/Handschuhe;Innenversiegelung der Kammern;;40
-19;1;Alubutyl/Butyl-Dämmmatte 2 mm ca. 1,5 m2;Kammerwände;;30
-20;1;Polyesterwatte (Polyfill) ca. 0,5 kg;;;10
-21;1;Akustikstoff/Lautsprechervlies 30x30 cm schwarz (hinter den Gittern);;;5
-22;4;Gummifüße selbstklebend 10 mm;;0.75;3
-23;1;Filament PETG/PLA+ schwarz ca. 3 kg + Silk-Kupfer 0.3 kg;laut DRUCKPLAN.md;22;80
-24;1;Mattlack schwarz (Spray), optional;;;10
+Pos;Menge;Teil;Daten / worauf du achten musst;Preis ca. EUR/Stk;Summe ca. EUR
+1;12;Breitband Dayton ND91-8 (30 W, 8 Ohm, Alu);Rahmen Ø103,5, Ausschnitt 76,5-85 (im Modell 82), Tiefe 56,4;36.45;437
+2;2;Hochtöner Dayton ND25FA-4 (4 Ohm);Ø66, Ausschnitt 45, Tiefe 36;15.95;32
+3;4;Passivmembran SB Acoustics SB15SFCR-00 (5x8 Zoll oval);Sd 178 cm2, Xmax 11 mm; Ausschnitt im Modell 190x118 (Annahme);50;200
+4;1;Verstärker Dayton KABD-4100 (4x100 W, DSP, BT 5.0);10-39 V, empf. 36 V, Platine ca. 122x92;129.95;130
+5;1;Netzteil 36 V ca. 9,7 A (Mean Well LRS-350-36 oder UHP-350-36);Hohlstecker 5,5x2,1;75;75
+6;1;HDMI-ARC-Audio-Extractor (z.B. Avantree HAX06);ARC, kein eARC;65;65
+7;1;DSP-Programmierstecker (Dayton ICP1/KPX) - ggf. ausleihen;für SigmaStudio;25;25
+8;1;3,5-mm-Kabel + Lautstärke-Poti/Drehgeber mit Knopf;laut KABD-Handbuch;;12
+9;1;DC-Buchse 5.5/2.1 Einbau, Kippschalter 19,2x13, Sicherungshalter 10 A, Klinkenbuchse 3,5, LED 5 mm;;;15
+10;1;LED-Streifen 5 V, 8 mm, ca. 1,6 m + Treiber;;;10
+11;1;Schrauben M3x12 (40) + M3-Muttern (40) + M3x8 selbstschneidend (70);Stöße + Rückplatten;;10
+12;1;Lautsprecherkabel 0,75 mm2 (8 m), Schrumpfschlauch, Kabelbinder;;;12
+13;1;EPDM-Dichtband selbstklebend 3x6 mm, ca. 20 m;;;12
+14;1;Silikon neutral + Heißkleber;;;10
+15;1;Laminierharz Epoxid 2K ca. 1,5 kg + Pinsel;;;45
+16;1;Alubutyl Reckhorn 2 mm, 2 m2;;40;40
+17;1;Polyester-Füllwatte 0,5 kg;;;10
+18;1;Akustikstoff schwarz 30x30 cm;;;5
+19;6;Gummifüße selbstklebend 12 mm;;;5
+20;1;Filament PETG/PLA+ schwarz ca. 4 kg + Silk-Kupfer 0,4 kg;laut DRUCKPLAN.md;22;95
+21;1;Wandhalter / Schrauben für Wandmontage;;;10
 ;;;;;
-;;;;GESAMT ca.;ca. 1040
+;;;;GESAMT ca.;ca. 1260 (Schätzung)

@@ -8,8 +8,8 @@
 
 ## Wichtig vor dem Kauf (nicht belegt – im Handbuch prüfen)
 Handbuch: [KABD-4100 User Manual](https://www.parts-express.com/pedocs/manuals/325-434--dayton-audio-kabd-4100-user-manual-v1.pdf), Seite „Specifications“.
-1. **Versorgungsspannung** und Strom (bestimmt das Netzteil; wir bauen es extern). Leistung hängt stark von der Spannung ab: Bei niedriger Spannung sind es deutlich weniger als 4 × 100 W.
-2. **Maße/Montagelöcher** (Händler nennt ca. 6 × 4 Zoll ≈ 152 × 102 mm; im Modell ist 152 × 102 mm eingeplant, `BOARD` in `soundbar.py`).
+1. **Versorgungsspannung:** laut Dayton-Seite **10–39 V Gleichspannung, empfohlen 36 V, 5–10 A** (Handbuch-Zusammenfassung: 12–39 V). Leistung hängt von der Spannung ab: bei 36 V ist die Volllast 4 × 100 W an 4 Ω erreichbar. Im Handbuch gegenprüfen.
+2. **Maße/Montagelöcher:** laut Dayton 4,8 × 3,6 × 1,5 Zoll ≈ **122 × 92 × 38 mm**, Befestigungslöcher 111,76 × 81,28 mm, Ø3,8 (soundimports nennt eine andere Höhe: nachmessen). Im Modell `BOARD = (122, 92)` in `soundbar.py`.
 3. **Programmierung des DSP:** per SigmaStudio (ICP1/KPX-Programmierstecker). Ohne Programmierung läuft das Werksprofil – für Hochtöner-Weiche und Schutzfilter ist sie nötig.
 4. Analoger Eingang J5 (Pinbelegung im Handbuch; 3,5-mm-Kabel-Kit von Dayton verfügbar).
 
@@ -22,7 +22,7 @@ Handbuch: [KABD-4100 User Manual](https://www.parts-express.com/pedocs/manuals/3
 | CH4 (rechts) | 4 Ω | Hochtöner rechts |
 
 - **Keine 12-Ω-Reihenschaltungen mehr.** 5,3 Ω liegt über der 4-Ω-Grenze des Boards.
-- Leistung je Breitband: bei 100 W an CH1 ≈ 16 W (der DSA90-8 verträgt 20 W RMS, 40 W Programm). 12 × 20 W RMS = **240 W** Treiberleistung, passend zu 2 × 100 W Verstärker.
+- Leistung je Breitband: bei 100 W an CH1 ≈ 16 W (der ND91-8 verträgt 30 W RMS, 60 W Programm). 12 × 30 W RMS = **360 W** Treiberleistung, die Verstärker (2 × 100 W + Hochtöner) werden die Treiber nicht überlasten.
 - Atmos- und Seitentreiber hängen am selben Kanal wie die Front: Quelle ist Stereo (2.0), daher spielen alle Treiber einer Seite das gleiche Signal – der Effekt entsteht durch Richtung und Reflexion.
 
 ## DSP-Einstellungen (SigmaStudio, Richtwerte – Messung/Hörtest verfeinert)
@@ -36,7 +36,7 @@ Handbuch: [KABD-4100 User Manual](https://www.parts-express.com/pedocs/manuals/3
 24-V-Buchse (5,5/2,1), Kippschalter, HDMI (ARC-Modul auf Regal), AUX 3,5 mm (zu J5), Lüftungsschlitze. Vorne: Lautstärke-Poti/Drehgeber (laut KABD-Handbuch anschließen, falls das Board einen Pot-/Encoder-Eingang hat – sonst per Handy/Fernbedienung) und Status-LED.
 
 ## Netzteil
-Extern, CE-geprüft, **Spannung laut KABD-Handbuch**, Leistung mind. 300 W Dauerleistung (Dauerlast bei 200 W Verstärkung + Reserve), Hohlstecker 5,5/2,1, 10-A-Feinsicherung vor dem Board. **Keine Netzspannung im Gehäuse.**
+Extern, CE-geprüft, **36 V (laut Dayton empfohlen)**, z. B. Mean Well UHP-350-36 oder LRS-350-36 (ca. 9,7 A / 350 W), Leistung mind. 300 W Dauerleistung (Dauerlast bei 200 W Verstärkung + Reserve), Hohlstecker 5,5/2,1, 10-A-Feinsicherung vor dem Board. **Keine Netzspannung im Gehäuse.**
 
 ## Wie wir auf das Board kamen (Recherche)
 - Wondom JAB5: 4 × 100 W, aber nur an **6 Ω** (nicht 4 Ω) [Datenblatt](https://files.sure-electronics.com/download/JAB5_Datasheet.pdf); JAB4: nur 4 × 30 W; JAB3+: 2 × 50 W.

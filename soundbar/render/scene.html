@@ -1,0 +1,107 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0b0c10;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three';
+import {STLLoader} from './lib/jsm/loaders/STLLoader.js';
+import {RoomEnvironment} from './lib/jsm/environments/RoomEnvironment.js';
+const P=new URLSearchParams(location.search);
+const W=+P.get('w')||1600,Hh=+P.get('h')||900;
+const view=JSON.parse(P.get('view')||'{"pos":[900,-900,700],"look":[770,0,60],"fov":28}');
+const explode=+P.get('explode')||0;
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(W,Hh);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.3;renderer.outputColorSpace=THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=0.85;
+scene.background=new THREE.Color(0x0d0e13);
+const L=await (await fetch('assembled/layout.json')).json();
+// CAD (x,y,z: z oben, y Tiefe, Front y=0) -> three (y oben, Front +z)
+const root=new THREE.Group();root.rotation.x=-Math.PI/2;
+const wallMode=P.get('wall')==='1';
+scene.add(root);
+const M={
+ body:new THREE.MeshPhysicalMaterial({color:0x1d1f26,roughness:.5,metalness:.05,clearcoat:.25,clearcoatRoughness:.5}),
+ rear:new THREE.MeshPhysicalMaterial({color:0x23262e,roughness:.55,metalness:.05}),
+ copper:new THREE.MeshPhysicalMaterial({color:0xdc8e4e,metalness:1,roughness:.24,clearcoat:.6,clearcoatRoughness:.15}),
+ alu:new THREE.MeshStandardMaterial({color:0xb9bec7,metalness:1,roughness:.32,side:THREE.DoubleSide}),
+ black:new THREE.MeshStandardMaterial({color:0x0b0b0d,roughness:.6,metalness:.2,side:THREE.DoubleSide}),
+ rubber:new THREE.MeshStandardMaterial({color:0x111113,roughness:.9}),
+ frame:new THREE.MeshStandardMaterial({color:0x2a2c31,roughness:.45,metalness:.8}),
+ led:new THREE.MeshBasicMaterial({color:0x35f2e1}),
+ glow:new THREE.MeshBasicMaterial({color:0x35f2e1,transparent:true,opacity:.22}),
+ pr:new THREE.MeshStandardMaterial({color:0x8d9097,metalness:.9,roughness:.38,side:THREE.DoubleSide}),
+ knob:new THREE.MeshPhysicalMaterial({color:0xc9783c,metalness:1,roughness:.2}),
+};
+const loader=new STLLoader();
+const load=u=>new Promise(r=>loader.load(u,g=>{g.computeVertexNormals();r(g)}));
+function mesh(g,m){const o=new THREE.Mesh(g,m);o.castShadow=true;o.receiveShadow=true;return o}
+// Teile
+for(let i=1;i<=7;i++){
+  const dx=(i-4)*explode;
+  const a=mesh(await load(`assembled/seg${i}.stl`),M.body);a.position.x=dx;root.add(a);
+  const b=mesh(await load(`assembled/rear${i}.stl`),M.rear);b.position.x=dx;b.position.y=explode?explode*0.9:0;root.add(b);
+}
+const gBB=await load('assembled/grille_bb.stl'),gTW=await load('assembled/grille_tw.stl');
+const dxOf=x=>{let i=0;for(let k=0;k<7;k++)if(x>=L.seg[k])i=k;return (i-3)*explode};
+// Hilfen: Treiber-Modell (lokal +z = nach außen, Frontebene z=0, Körper bei -z)
+function lathe(pts,m,seg=64){const g=new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg);g.rotateX(Math.PI/2);return mesh(g,m)}
+function driver(R){ // R = Rahmenradius
+  const g=new THREE.Group();
+  g.add(lathe([[R,0],[R,-3],[R-4,-3],[R-4,0]],M.frame));                                   // Rahmen
+  g.add(lathe([[R-4,-3],[R-6,-30],[R*0.66,-44],[R*0.66,-47],[R*0.4,-47]],M.frame));        // Korb
+  g.add(lathe([[R*0.78,-1],[R*0.74,1.2],[R*0.68,1.6],[R*0.62,0.6],[R*0.62,-1]],M.rubber)); // Sicke
+  g.add(lathe([[R*0.62,-1],[R*0.2,-16],[R*0.16,-16.5]],M.alu));                             // Konus
+  const cap=new THREE.Mesh(new THREE.SphereGeometry(R*0.19,32,16,0,Math.PI*2,0,Math.PI/2),M.alu);cap.rotation.x=Math.PI/2;cap.position.z=-16;cap.scale.set(1,1,.55);g.add(cap);
+  g.add(lathe([[R*0.42,-47],[R*0.42,-58],[0.01,-58]],M.black));                           // Magnet
+  return g}
+function place(obj,pos,dir){ // dir = Außenrichtung in CAD-Koordinaten
+  obj.position.set(pos[0]+dxOf(pos[0]),pos[1],pos[2]);const q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,1),new THREE.Vector3(...dir).normalize());obj.quaternion.copy(q);root.add(obj)}
+function addDrv(pos,dir,spec,grille,R,gz=0,dz=0){
+  const d=driver(R);d.position.z=dz;const h=new THREE.Group();h.add(d);
+  const gr=mesh(grille,M.copper);gr.position.z=gz;h.add(gr);place(h,pos,dir)}
+for(const p of L.bb) addDrv(p,[0,-1,0],0,gBB,51.75,0);
+for(const p of L.tw){ // Hochtöner: kleine Kalotte
+  const h=new THREE.Group();
+  h.add(lathe([[33,0],[33,-3],[26,-3],[26,0]],M.frame));
+  h.add(lathe([[26,-1],[22,0.8],[14,2.5],[8,3],[0.01,3.1]],M.alu));
+  h.add(lathe([[26,-3],[24,-30],[0.01,-30]],M.black));
+  const gr=mesh(gTW,M.copper);h.add(gr);place(h,p,[0,-1,0])}
+for(const s of L.side){const [x,y,z,sg]=s;addDrv([x,y,z],[sg,0,0],0,gBB,51.75,0)}
+for(const u of L.up){const h=new THREE.Group();const d=driver(51.75);d.position.z=4.5;h.add(d);const gr=mesh(gBB,M.copper);gr.position.z=4.5;h.add(gr);
+  h.position.set(u[0]+dxOf(u[0]),u[1],u[2]);h.rotation.x=THREE.MathUtils.degToRad(L.tilt);root.add(h)}
+// Passivmembranen im Boden (strahlen nach unten)
+function stadium(w,h,k=0){const r=h/2,e=(w-h)/2,s=new THREE.Shape();s.absarc(e,0,r,-Math.PI/2,Math.PI/2,false);s.absarc(-e,0,r,Math.PI/2,Math.PI*1.5,false);return s}
+for(const p of L.pr){
+  const g=new THREE.Group();
+  const fl=new THREE.ExtrudeGeometry(stadium(L.pr_flange[0],L.pr_flange[1]),{depth:5,bevelEnabled:false});
+  const hole=stadium(L.pr_cut[0],L.pr_cut[1]);fl.dispose();
+  const sh=stadium(L.pr_flange[0],L.pr_flange[1]);sh.holes.push(new THREE.Path(stadium(L.pr_cut[0]-6,L.pr_cut[1]-6).getPoints(48).reverse()));
+  const flange=mesh(new THREE.ExtrudeGeometry(sh,{depth:5,bevelEnabled:true,bevelSize:1,bevelThickness:1,bevelSegments:2}),M.frame);flange.position.z=-5;g.add(flange);
+  const sur=new THREE.Shape(stadium(L.pr_cut[0]-6,L.pr_cut[1]-6).getPoints(64));sur.holes.push(new THREE.Path(stadium(L.pr_cut[0]-34,L.pr_cut[1]-34).getPoints(64).reverse()));
+  const s1=mesh(new THREE.ExtrudeGeometry(sur,{depth:3,bevelEnabled:true,bevelSize:2,bevelThickness:2,bevelSegments:4}),M.rubber);s1.position.z=-6;g.add(s1);
+  const mem=mesh(new THREE.ExtrudeGeometry(stadium(L.pr_cut[0]-34,L.pr_cut[1]-34),{depth:3,bevelEnabled:true,bevelSize:3,bevelThickness:3,bevelSegments:4}),M.pr);mem.position.z=-8;g.add(mem);
+  g.position.set(p[0]+dxOf(p[0]),p[1],p[2]);g.rotation.x=Math.PI;/* z nach unten */ g.position.z=0;root.add(g)}
+// LED-Streifen unten (Rille), LED-Punkt, Drehknopf
+const led=new THREE.Mesh(new THREE.BoxGeometry(L.L-30,6,0.8),M.led);if(!explode){led.position.set(L.L/2,18,0.55);root.add(led);}
+const glowBar=new THREE.Mesh(new THREE.BoxGeometry(L.L-30,14,0.1),M.glow);if(!explode){glowBar.position.set(L.L/2,18,-0.6);root.add(glowBar);}
+const dot=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.2,2,24),M.led);dot.rotation.x=Math.PI/2;dot.position.set(L.led[0]+dxOf(L.led[0]),0.6,L.led[1]);root.add(dot);
+const kn=new THREE.Mesh(new THREE.CylinderGeometry(7,7,8,48),M.knob);kn.rotation.x=Math.PI/2;kn.position.set(L.knob[0]+dxOf(L.knob[0]),-2,L.knob[1]);root.add(kn);
+// Gummifüße
+for(const x of [60,L.L/2-100,L.L/2+100,L.L-60])for(const y of [30,130]){const f=new THREE.Mesh(new THREE.CylinderGeometry(6,6,10,24),M.rubber);f.rotation.x=Math.PI/2;f.position.set(x+dxOf(x),y,-5);f.rotation.x=0;root.add(f)}
+// Boden / Wand
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(30000,30000),new THREE.MeshStandardMaterial({color:0x14151a,roughness:.7,metalness:0}));
+floor.rotation.x=-Math.PI/2;floor.position.y=-20;floor.receiveShadow=true;if(!wallMode&&P.get('floor')!=='0')scene.add(floor);scene.fog=new THREE.Fog(0x0d0e13,2500,9000);
+if(wallMode){const wall=new THREE.Mesh(new THREE.PlaneGeometry(6000,3000),new THREE.MeshStandardMaterial({color:0x2a2c33,roughness:.9}));wall.position.set(0,400,-165);wall.receiveShadow=true;scene.add(wall)}
+// Licht
+const key=new THREE.DirectionalLight(0xfff2e0,2.4);key.position.set(900,1300,1100);key.castShadow=true;key.shadow.mapSize.set(4096,4096);
+Object.assign(key.shadow.camera,{left:-1400,right:1400,top:900,bottom:-900,near:100,far:4000});key.shadow.bias=-0.0004;scene.add(key);
+const rim=new THREE.DirectionalLight(0x7fd8ff,0.45);rim.position.set(-1200,500,-600);scene.add(rim);
+const fill=new THREE.PointLight(0xffb070,3e4,0,2);fill.position.set(800,500,900);scene.add(fill);
+const cam=new THREE.PerspectiveCamera(view.fov,W/Hh,10,20000);
+// Kamera in CAD-Koordinaten angeben -> three
+const c2t=v=>new THREE.Vector3(v[0],v[2],-v[1]);
+cam.position.copy(c2t(view.pos));cam.lookAt(c2t(view.look));
+renderer.render(scene,cam);renderer.render(scene,cam);
+window.DONE=true;
+</script></body></html>
