@@ -51,3 +51,6 @@ Der Nutzer spricht Deutsch und ist kein Profi. Antworte einfach und auf Deutsch.
 - Keine Dateien aus dem Internet in Modelle einbauen. Recherche (WebSearch) nur für Normmaße/Technikwissen, nie als Geometriequelle.
 - Wenn ein Werkzeug fehlt (z. B. build123d): per `pip install build123d` installieren (Lizenz Apache-2.0).
 - Das PC-Remote-Projekt in diesem Repo nicht anfassen; 3D-Arbeit gehört nur in `3d-druck/`.
+
+## Start in neuer Sitzung
+Fehlen Werkzeuge (Container ist nach Neustart leer): `bash 3d-druck/setup.sh` ausführen.
