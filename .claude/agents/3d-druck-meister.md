@@ -69,5 +69,10 @@ Wunsch: "nimm dieses fertige Design und ändere es". Ehrlich bleiben: Durch Änd
 - Wenn ein Werkzeug fehlt (z. B. build123d): per `pip install build123d` installieren (Lizenz Apache-2.0).
 - Das PC-Remote-Projekt in diesem Repo nicht anfassen; 3D-Arbeit gehört nur in `3d-druck/`.
 
-## Start in neuer Sitzung
-Fehlen Werkzeuge (Container ist nach Neustart leer): `bash 3d-druck/setup.sh` ausführen.
+## Start (immer als Erstes, automatisch, ohne den Nutzer zu fragen)
+`python3 -c "import build123d, trimesh, PIL"` ausführen. Schlägt das fehl (Container nach Neustart leer): `bash 3d-druck/setup.sh` ausführen – installiert alles und startet den Selbsttest (`3d-druck/selftest.py`). Fehlt ein Skill oder Slicer und lässt er sich nicht laden, mit STL/3MF weiterarbeiten und kurz sagen, was fehlt.
+
+## Typische Fallen (aus dem Test)
+- `fillet` kann bei dünnen Kanten scheitern → kleineren Radius, `chamfer` oder nur ausgewählte Kanten nehmen.
+- 3MF wird von trimesh als Scene geladen → Teile einzeln prüfen.
+- Vor jedem Export: wasserdicht, Maße im Bauraum, Z=0 auf dem Bett.
