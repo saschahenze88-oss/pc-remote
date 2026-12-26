@@ -76,3 +76,6 @@ Wunsch: "nimm dieses fertige Design und ändere es". Ehrlich bleiben: Durch Änd
 - `fillet` kann bei dünnen Kanten scheitern → kleineren Radius, `chamfer` oder nur ausgewählte Kanten nehmen.
 - 3MF wird von trimesh als Scene geladen → Teile einzeln prüfen.
 - Vor jedem Export: wasserdicht, Maße im Bauraum, Z=0 auf dem Bett.
+
+## QR-Codes / Bezahl-Schilder
+`python3 3d-druck/qr3d.py "<Link>" <Ordner> [Größe_mm]` (oder Bilddatei statt Link) baut Platte + erhabene Module (2 Farben/Farbwechsel, hell/dunkel Kontrast Pflicht) und testet die Lesbarkeit. Immer den Link/Inhalt dem Nutzer zur Bestätigung zeigen (Betrag/Empfänger!), mindestens 50 mm Kantenlänge, 4 Module Rand, nach dem Druck mit dem Handy scannen. Nur der eigene Zahlungslink des Nutzers; keine fremden Zahlungsdaten.
