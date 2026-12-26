@@ -55,3 +55,6 @@ Nutzer: spricht Deutsch, kein Entwickler. Antworten einfach und auf Deutsch halt
 
 ## Kaffeemaschine (2.14)
 - `drivers.coffee` in home.js: Gerät = Verweis (`plug`, `ch`) auf eine Shelly-/Tasmota-Steckdose; eigenes Layout (Kaffee kochen, Auto-Aus 15–60 Min per `toggle_after`/`timer` der Shelly-Steckdose, nur Shelly), Automations-Aktionen `on`, `on15/30/60`, `off`. Vollautomaten mit eigener App (Jura, De'Longhi, Thermomix …) sind NICHT unterstützt (kein offener Zugang). PlayStation: nur Bluetooth-Controller-Modus + manuelles Hinzufügen per IP, Sony erlaubt nichts weiter.
+
+## 3D-Druck (automatisch)
+- Schickt der Nutzer ein Foto/Bild oder möchte er etwas Physisches haben, bauen, reparieren oder drucken: sofort den Agenten `3d-druck-meister` (`.claude/agents/`) einsetzen, ohne dass der Nutzer ihn nennen muss. Ergebnis in `3d-druck/<projekt>/`. Nur eigene, lizenzfreie Designs; Setup bei Bedarf `bash 3d-druck/setup.sh`.
