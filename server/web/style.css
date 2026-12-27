@@ -210,3 +210,22 @@ small.mut,.mut{color:var(--mut)}
 .asw span::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s}
 .asw input:checked+span{background:var(--acc,#4c8dff)}
 .asw input:checked+span::after{transform:translateX(20px)}
+
+/* Startbild "Familie Tsairoglou" – erscheint beim Öffnen, blendet sanft aus */
+#bootLogo{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at center,#141414 0%,#070707 70%,#000 100%);
+  animation:blFade 3.4s ease forwards;pointer-events:none}
+#bootLogo .bl-wrap{text-align:center;opacity:0;animation:blIn 1.6s ease .2s forwards;
+  font-family:"Georgia","Times New Roman",serif}
+#bootLogo .bl-mono{width:120px;height:120px;margin:0 auto 22px;border:4px solid #d4af37;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:#d4af37;font-size:66px;font-weight:700;
+  box-shadow:0 0 44px rgba(212,175,55,.35),inset 0 0 26px rgba(212,175,55,.15);
+  background:radial-gradient(circle at 50% 35%,rgba(212,175,55,.12),transparent 70%)}
+#bootLogo .bl-family{font-size:22px;letter-spacing:7px;text-transform:uppercase;color:#cfcfcf;margin-bottom:6px}
+#bootLogo .bl-name{font-size:48px;letter-spacing:3px;
+  background:linear-gradient(180deg,#f7e8b0,#d4af37 55%,#a8842a);-webkit-background-clip:text;background-clip:text;color:transparent}
+#bootLogo .bl-line{width:0;height:3px;margin:22px auto 0;background:linear-gradient(90deg,transparent,#d4af37,transparent);
+  animation:blGrow 1.4s ease .9s forwards}
+@keyframes blIn{to{opacity:1}}
+@keyframes blGrow{to{width:220px}}
+@keyframes blFade{0%,70%{opacity:1}100%{opacity:0;visibility:hidden}}
